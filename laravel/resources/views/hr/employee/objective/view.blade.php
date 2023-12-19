@@ -261,8 +261,8 @@
                         '                                    <td>\n' +
                         '                                        <select class="weight" name="objectives[' + count + '][weight]" required>\n' +
                         '                                            <option>Please select weight</option>\n' +
-                        '                                           <?php for($i = 1; $i <= 10; $i++){?>\n' +
-                        '                                                <option value="<?= 5*$i;?>"><?= 5*$i;?>%</option>\n' +
+                        '                                            <?php for($i = 1; $i <= 40; $i++){?>\n' +
+                        '                                                <option value="<?= 2.5*$i;?>"><?= 2.5*$i;?>%</option>\n' +
                         '                                            <?php } ?>\n' +
                         '                                        </select>\n' +
                         '                                    </td>\n' +
