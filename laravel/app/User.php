@@ -1,0 +1,71 @@
+<?php
+	/**
+	 * Model genrated using LaraAdmin
+	 * Help: http://laraadmin.com
+	 */
+
+	namespace App;
+
+	use Illuminate\Auth\Authenticatable;
+	use Illuminate\Auth\Passwords\CanResetPassword;
+	use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
+	use Illuminate\Contracts\Auth\Access\Authorizable as AuthorizableContract;
+	use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
+
+	use Illuminate\Database\Eloquent\Model;
+
+// use Illuminate\Database\Eloquent\SoftDeletes;
+	use Zizaco\Entrust\Traits\EntrustUserTrait;
+
+	class User extends Model implements AuthenticatableContract, AuthorizableContract, CanResetPasswordContract
+	{
+		use Authenticatable, CanResetPassword;
+
+		// use SoftDeletes;
+		use EntrustUserTrait;
+
+		protected $table = 'users';
+
+		/**
+		 * The attributes that are mass assignable.
+		 *
+		 * @var array
+		 */
+		protected $fillable = [
+			'name', 'email', 'password', "username", "allowed_resource", "status"
+		];
+
+		/**
+		 * The attributes that should be hidden for arrays.
+		 *
+		 * @var array
+		 */
+		protected $hidden = [
+			'password', 'remember_token',
+		];
+
+		// protected $dates = ['deleted_at'];
+
+		/**
+		 * @return mixed
+		 */
+		public function uploads()
+		{
+			return $this->hasMany('App\Upload');
+		}
+
+		public function getAllowedResourceAttribute($value)
+		{
+			return explode(',', $value);
+		}
+
+		public function setAllowedResourceAttribute($value)
+		{
+			$this->attributes['allowed_resource'] = implode(',', $value);
+		}
+
+		public function setPasswordAttribute($value)
+		{
+			$this->attributes['password'] = bcrypt($value);
+		}
+	}

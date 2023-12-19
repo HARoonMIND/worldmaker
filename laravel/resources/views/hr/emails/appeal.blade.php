@@ -1,0 +1,1 @@
+<p><b>Appeal Comment: </b> {{$appeal_comment}}</p>

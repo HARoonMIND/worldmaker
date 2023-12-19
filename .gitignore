@@ -6,3 +6,5 @@ Homestead.json
 .env
 /_assets/
 /csv/
+/files/
+/.htaccess
