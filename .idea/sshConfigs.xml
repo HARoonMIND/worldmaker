@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SshConfigs">
+    <configs>
+      <sshConfig authType="PASSWORD" host="108.167.183.233" id="357c7e47-9f12-42c0-b416-79d32a22ce7b" port="22" customName="Host Gator" nameFormat="CUSTOM" username="bssqatar">
+        <option name="customName" value="Host Gator" />
+      </sshConfig>
+    </configs>
+  </component>
+</project>

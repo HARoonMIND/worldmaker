@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="216e68e5-7340-41b8-9dfc-74291f0dba6f" name="HostGator" url="http://assessment.tbg.qa/hr/employee/dashboard">
+        <fileTransfer rootFolder="/home2/bssqatar/test-assess" accessType="SFTP" host="108.167.183.233" port="22" sshConfigId="357c7e47-9f12-42c0-b416-79d32a22ce7b" sshConfig="Host Gator">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" keepAliveTimeout="0" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+      <webServer id="3097eb6d-ded9-49dd-98cb-e867c1cafd3e" name="DEV FTP Assessment Hostgator" url="http://108.167.183.233">
+        <fileTransfer host="108.167.183.233" port="21">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+      <webServer id="c1650aa3-343b-4b90-8b01-f08511c84628" name="79 |assessment" url="var/www/hydrus.com/html">
+        <fileTransfer rootFolder="/var/www/html" accessType="SFTP" host="192.168.1.79" port="22" sshConfigId="49b0880d-a37d-4634-9faa-de4557efc472" sshConfig="hydrus 79">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+      <webServer id="aff81adb-1e26-4299-9255-aad9f279b029" name="NEW FTP ASSESSMENT" url="http://192.254.227.40">
+        <fileTransfer host="192.254.227.40" port="21">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+    </option>
+  </component>
+</project>
