@@ -1491,7 +1491,8 @@
 			$token = $this->getRandomToken();
 			$employee->rp_token = $token;
 			$employee->save();
-			if (env('MAIL_USERNAME') != null && env('MAIL_USERNAME') != "null" && env('MAIL_USERNAME') != "") {
+
+
 				$emailData = [
 					'employee_name' => $employee->name,
 					'reset_password_url' => url('hr/employee/resetPassword/' . $token)
@@ -1506,8 +1507,7 @@
 					return redirect('/login')->with('success', 'Dummy email is associated with this account.');
 				}
 				return redirect('/login')->with('success', 'You will receive an email if your account is associated with this email.');
-			}
-			return redirect('hr/employee/forgotPassword')->with('error', 'Something wents wrong.');
+
 		}
 
 		private function getRandomToken()
