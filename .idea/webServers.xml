@@ -17,7 +17,7 @@
         </fileTransfer>
       </webServer>
       <webServer id="c1650aa3-343b-4b90-8b01-f08511c84628" name="79 |assessment" url="var/www/hydrus.com/html">
-        <fileTransfer rootFolder="/var/www/html" accessType="SFTP" host="192.168.1.79" port="22" sshConfigId="49b0880d-a37d-4634-9faa-de4557efc472" sshConfig="hydrus 79">
+        <fileTransfer rootFolder="/var/www/html" accessType="SFTP" host="192.168.1.79" port="22" sshConfigId="49b0880d-a37d-4634-9faa-de4557efc472" sshConfig="TBG Server hydrus 79">
           <advancedOptions>
             <advancedOptions dataProtectionLevel="Private" passiveMode="true" shareSSLContext="true" />
           </advancedOptions>
