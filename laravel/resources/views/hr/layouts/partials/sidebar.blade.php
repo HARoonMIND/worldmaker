@@ -2,7 +2,7 @@
 $employeeController = new \App\Http\Controllers\HR\EmployeeController();
 $currentEmployee = Auth::guard('employee')->user();
 if (strpos(Request::url(),'/hr/employee/performance') !== false) {
-    
+
 }
 
 ?>
@@ -20,11 +20,20 @@ if (strpos(Request::url(),'/hr/employee/performance') !== false) {
                     <span>Performance evaluation</span>
                 </a>
             </li>
+            @if($currentEmployee->is_manager == 1 && $currentEmployee->assign_cop_obj == 1)
+                <li <?php if (strpos(Request::url(), '/hr/employee/corporate-objectives') !== false): ?> class="active" <?php endif; ?>>
+                    <a href="{{ url( '/hr/employee/corporate-objectives') }}">
+                        <span>Corporate Objectives</span>
+
+                    </a>
+                </li>
+            @endif
             <li <?php if (strpos(Request::url(),'/hr/employee/objective') !== false):?> class="active" <?php endif; ?>>
                 <a href="{{ url('/hr/employee/objective') }}">
                     <span>Set Objectives</span>
                 </a>
             </li>
+
             <li <?php if (strpos(Request::url(),'/hr/employee/snapshot') !== false):?> class="active" <?php endif; ?> >
                 <a href="{{ url('/hr/employee/snapshot') }}">
                     <span>Performance Snapshot</span>

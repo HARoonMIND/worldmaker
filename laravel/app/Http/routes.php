@@ -27,6 +27,8 @@
 	Route::post('hr/employee/surveySubmit', 'HR\EmployeeController@surveySubmit');
 
 	Route::get('hr/employee/objective', 'HR\EmployeeController@viewObjective');
+Route::get('hr/employee/corporate-objectives', 'HR\EmployeeController@corporateObjective');
+Route::get('hr/employee/corporate_obj_data_ajax', 'HR\EmployeeController@dataAjax');
 	Route::post('hr/employee/objectiveSubmit', 'HR\EmployeeController@objectiveSubmit');
 
 	Route::get('hr/employee/snapshot', 'HR\EmployeeController@viewSnapshot');

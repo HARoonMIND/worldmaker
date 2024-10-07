@@ -80,6 +80,22 @@
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/exportEmployee', 'HR\Admin\EmployeesController@exportEmployee');
 		/* Employees */
 
+
+        /* Corporate Objectives */
+        Route::resource(config('laraadmin.adminRoute') . '/hr/admin/corporate-objectives', 'HR\Admin\CorporateObjectivesController');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate_obj_data_ajax', 'HR\Admin\CorporateObjectivesController@dataAjax');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/add', 'HR\Admin\CorporateObjectivesController@add');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/edit/{id}', 'HR\Admin\CorporateObjectivesController@edit');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/delete/{id}', 'HR\Admin\CorporateObjectivesController@delete');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/password/{id}', 'HR\Admin\CorporateObjectivesController@password');
+        Route::post(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/submit', 'HR\Admin\CorporateObjectivesController@employeeSubmit');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/import', 'HR\Admin\CorporateObjectivesController@import');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/downloadSample', 'HR\Admin\CorporateObjectivesController@downloadImportSample');
+        Route::post(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/import/submit', 'HR\Admin\CorporateObjectivesController@importSubmit');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/export', 'HR\Admin\CorporateObjectivesController@export');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/assignEmployee', 'HR\Admin\CorporateObjectivesController@assignEmployee');
+        /* Corporate Objectives */
+
 		/* Objectives */
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/objectives', 'HR\Admin\EmployeesController@objectiveIndex');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/objective_data_ajax', 'HR\Admin\EmployeesController@objectiveDataAjax');

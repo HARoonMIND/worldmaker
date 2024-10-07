@@ -6,7 +6,8 @@
 
 	namespace App\Http\Controllers\HR;
 
-	use App\Http\Controllers\Controller;
+    use App\CorporateObjective;
+    use App\Http\Controllers\Controller;
 	use App\Http\Controllers\HR\Admin\Resource;
 	use App\Models\HR\AppealAcknowledge;
 	use App\Models\HR\AuthLevel;
@@ -824,6 +825,94 @@
 			return redirect('/hr/employee/viewPerformance/' . $empCode)->with('success', 'Successfully Submitted.');
 		}
 
+        public function corporateObjective()
+        {
+
+            $show_action = false;
+            $listing_cols = ['objective_id', 'bsc_objective', 'objective', 'goal', 'measure'];
+            $listing_column_label = [
+                'objective_id' => 'Id',
+                'bsc_objective' => 'BSC Perspective',
+                'objective' => 'Objective',
+                'goal' => 'Goal',
+                'measure' => 'Measure'
+
+            ];
+            /*'weight' => 'Weight',*/
+            /*, 'weight'*/
+
+
+            $corporateObjectives = CorporateObjective::all();
+            $resource = new Resource();
+            /*  if (!$resource->allowedAdminResource('corporateObjective')) {
+                  return redirect($resource->getDefaultRedirectUrl());
+              }*/
+
+            $employee = $this->getLoggedInEmployee();
+            if (!$employee) {
+                return redirect('/login');
+            }
+
+
+            return View('hr.employee.objective.corporateObjective', [
+                'show_actions' => $show_action,
+                'listing_cols' => $listing_cols,
+                'listing_column_label' => $listing_column_label,
+                'corporate_objectives' => $corporateObjectives
+            ]);
+        }
+
+        public function dataAjax()
+        {
+            $listing_cols = ['objective_id', 'bsc_objective', 'objective', 'goal', 'measure'];
+            $values = DB::table('corporate_objectives')->select($listing_cols);
+            $out = Datatables::of($values)->make();
+            $data = $out->getData();
+            for ($i = 0; $i < count($data->data); $i++) {
+                for ($j = 0; $j < count($listing_cols); $j++) {
+                    $col = $listing_cols[$j];
+                    $data->data[$i][$j] = $data->data[$i][$j];
+                }
+                if (false) {
+                    $output = '';
+                    $output .= '<a href="' . url(config('laraadmin.adminRoute') . '/hr/admin/editEmployee/' . $data->data[$i][0]) . '" class="btn btn-warning btn-xs" style="display:inline;padding:2px 5px 3px 5px;"><i class="fa fa-edit"></i></a>';
+                    $output .= '<a data-toggle="modal" data-target="#delete-user-' . $data->data[$i][0] . '" class="btn btn-danger btn-xs" style="display:inline;padding:2px 5px 3px 5px;margin-left: 5px">
+                                <i style="cursor: pointer" class="fa fa-times"
+                                   aria-hidden="true"></i></a>
+                            <div class="modal fade" id="delete-user-' . $data->data[$i][0] . '"
+                                 tabindex="-1" role="dialog"
+                                 aria-labelledby="exampleModalLabel"
+                                 aria-hidden="true">
+                                <div class="modal-dialog" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="deleteModalLabel">Attention!</h5>
+                                            <button class="close" type="button" data-dismiss="modal"
+                                                    aria-label="Close">
+                                                <span aria-hidden="true">×</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            Are you sure, you want to delete Corporate Objectives?
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button class="btn btn-secondary" type="button"
+                                                    data-dismiss="modal">Cancel
+                                            </button>
+                                            <a class="btn btn-primary"
+                                               onclick="deleteUser(' . $data->data[$i][0] . ')">Delete</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>';
+
+                    $output .= '<a href="' . url(config('laraadmin.adminRoute') . '/hr/admin/setPassword/' . $data->data[$i][0]) . '" class="btn btn-warning btn-xs" style="display:inline;padding:2px 5px 3px 5px;"><i class="fa fa-key"></i></a>';
+                    $data->data[$i][] = (string)$output;
+                }
+            }
+            $out->setData($data);
+            return $out;
+        }
 		public function viewObjective()
 		{
 			$employee = $this->getLoggedInEmployee();

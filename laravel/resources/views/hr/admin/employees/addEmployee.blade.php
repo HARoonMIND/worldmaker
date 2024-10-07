@@ -145,6 +145,7 @@
                         <div class="form-group">
                             <label for="active" class="form-control-label">Assign Manager</label>
                             <select name="manager_emp_code" class="form-control" required="">
+                                <?php asort($managers); ?>
                                 @foreach($managers as $key => $value)
                                     @if(isset($employee) && $employee->emp_code == $key)
                                         @continue;

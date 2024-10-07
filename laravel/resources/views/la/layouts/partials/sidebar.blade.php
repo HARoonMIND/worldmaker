@@ -20,6 +20,13 @@
                         <span>All Employees</span>
                     </a>
                 </li>
+
+                <li <?php if (strpos(Request::url(), '/hr/admin/employees') !== false): ?> class="active" <?php endif; ?>>
+                    <a href="{{ url(config('laraadmin.adminRoute') . '/hr/admin/corporate-objectives') }}">
+                        <i class='fa fa-list'></i>
+                        <span>Corporate Objectives</span>
+                    </a>
+                </li>
             @endif
 
             @if(in_array('performance', $allowedResource))
@@ -71,10 +78,12 @@
             @endif
 
             @if(in_array('objective', $allowedResource))
+
                 <li <?php if (strpos(Request::url(),'/hr/admin/objectives') !== false):?> class="active" <?php endif; ?>>
                     <a href="{{ url(config('laraadmin.adminRoute') . '/hr/admin/objectives') }}">
                         <i class='fa fa-bar-chart'></i>
                         <span>Objectives</span>
+
                     </a>
                 </li>
             @endif
