@@ -72,13 +72,17 @@
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/addEmployee', 'HR\Admin\EmployeesController@addEmployee');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/editEmployee/{id}', 'HR\Admin\EmployeesController@editEmployee');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/deleteEmployee/{id}', 'HR\Admin\EmployeesController@deleteEmployee');
-		Route::get(config('laraadmin.adminRoute') . '/hr/admin/passwordEmployee/{id}', 'HR\Admin\EmployeesController@passwordEmployee');
-		Route::post(config('laraadmin.adminRoute') . '/hr/admin/employeeSubmit', 'HR\Admin\EmployeesController@employeeSubmit');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/passwordEmployee/{id}', 'HR\Admin\EmployeesController@setEmployeePassword');
+        Route::post(config('laraadmin.adminRoute') . '/hr/admin/employeePasswordSubmit', 'HR\Admin\EmployeesController@employeePasswordSubmit');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/importEmployee', 'HR\Admin\EmployeesController@importEmployee');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/employee/downloadSample', 'HR\Admin\EmployeesController@downloadImportSample');
+        Route::post(config('laraadmin.adminRoute') . '/hr/admin/employeeSubmit', 'HR\Admin\EmployeesController@employeeSubmit');
 		Route::post(config('laraadmin.adminRoute') . '/hr/admin/importEmployeeSubmit', 'HR\Admin\EmployeesController@importEmployeeSubmit');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/exportEmployee', 'HR\Admin\EmployeesController@exportEmployee');
-		/* Employees */
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/exportEmployee', 'HR\Admin\EmployeesController@exportEmployee');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/employee/assign-manager', 'HR\Admin\EmployeesController@importAssignAdminManager');
+        Route::post(config('laraadmin.adminRoute') . '/hr/admin/employee/import-assign-manager-submit', 'HR\Admin\EmployeesController@importAssignManagerSubmit');
+        /* Employees */
 
 
         /* Corporate Objectives */
@@ -86,14 +90,16 @@
         Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate_obj_data_ajax', 'HR\Admin\CorporateObjectivesController@dataAjax');
         Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/add', 'HR\Admin\CorporateObjectivesController@add');
         Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/edit/{id}', 'HR\Admin\CorporateObjectivesController@edit');
+        Route::post(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/submit/', 'HR\Admin\CorporateObjectivesController@submit');
         Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/delete/{id}', 'HR\Admin\CorporateObjectivesController@delete');
-        Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/password/{id}', 'HR\Admin\CorporateObjectivesController@password');
-        Route::post(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/submit', 'HR\Admin\CorporateObjectivesController@employeeSubmit');
+        Route::post(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/importAssignSubmit', 'HR\Admin\CorporateObjectivesController@importAssignSubmit');
         Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/import', 'HR\Admin\CorporateObjectivesController@import');
         Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/downloadSample', 'HR\Admin\CorporateObjectivesController@downloadImportSample');
-        Route::post(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/import/submit', 'HR\Admin\CorporateObjectivesController@importSubmit');
+        Route::post(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/import/submit', 'HR\Admin\CorporateObjectivesController@importCOSubmit');
         Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/export', 'HR\Admin\CorporateObjectivesController@export');
         Route::get(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/assignEmployee', 'HR\Admin\CorporateObjectivesController@assignEmployee');
+
+
         /* Corporate Objectives */
 
 		/* Objectives */

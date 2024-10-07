@@ -154,7 +154,7 @@ class EmployeesController extends Controller
                     'password' => $data['password'],
                     'login_url' => url('/login')
                 ];
-                
+
                 if (strpos($data['email'], 'example.com') === false) {
                     Mail::send('hr.emails.newEmployee', $emailData, function ($message) use ($data){
                         $message->from(Resource::MAIL_SENDER_EMAIL, Resource::MAIL_SENDER_NAME);
@@ -164,7 +164,7 @@ class EmployeesController extends Controller
                 return true;
             }
         }catch(\Exception $e){
-            
+
         }
 
         return false;
@@ -244,7 +244,9 @@ class EmployeesController extends Controller
 
                     if (isset($rowData[$headerData['employee_code']])) {
                         if ($this->isEmpCodeExist($rowData[$headerData['employee_code']])) {
+
                             $employee = Employee::where('emp_code', '=', $rowData[$headerData['employee_code']])->first();
+
                             if ($employee) {
                                 if (isset($headerData['name']) && $rowData[$headerData['name']] &&
                                     $rowData[$headerData['name']] != $employee->name
@@ -290,8 +292,8 @@ class EmployeesController extends Controller
                                 ) {
                                     $employee->department = $rowData[$headerData['department']];
                                 }
-                                
-                                
+
+
                                 if (isset($headerData['section']) && $rowData[$headerData['section']] &&
                                     $rowData[$headerData['section']] != $employee->section
                                 ) {
@@ -307,12 +309,12 @@ class EmployeesController extends Controller
 
                                 if (isset($headerData['password']) && $rowData[$headerData['password']])
                                     $employee->password = $rowData[$headerData['password']];
-                                    
-                                
-                                if (isset($headerData['is_active']) && $rowData[$headerData['is_active']] &&
-                                    $rowData[$headerData['is_active']] != $employee->is_active
+
+
+                                if (isset($headerData['is_active']) && $rowData[$headerData['is_active']] != $employee->is_active
                                 ) {
                                     $employee->is_active = $rowData[$headerData['is_active']];
+
                                 }
 
                                 $employee->save();
@@ -346,7 +348,7 @@ class EmployeesController extends Controller
 								  'emp_code' => $rowData[$headerData['employee_code']],
 								  'password' => $rowData[$headerData['password']]
 							  ];
-							  $this->sendCredentialByEmailToEmployee($mailData);
+                              //  $this->sendCredentialByEmailToEmployee($mailData);
 						  }
                         }
                     }
@@ -449,8 +451,8 @@ class EmployeesController extends Controller
                                     </div>
                                 </div>
                             </div>';
-                            
-                 $output .= '<a href="'.url(config('laraadmin.adminRoute') . '/hr/admin/setPassword/'.$data->data[$i][0]).'" class="btn btn-warning btn-xs" style="display:inline;padding:2px 5px 3px 5px;"><i class="fa fa-key"></i></a>';
+
+                $output .= '<a href="' . url(config('laraadmin.adminRoute') . '/hr/admin/passwordEmployee/' . $data->data[$i][0]) . '" class="btn btn-warning btn-xs" style="display:inline;padding:2px 5px 3px 5px;"><i class="fa fa-key"></i></a>';
                 $data->data[$i][] = (string)$output;
             }
         }
@@ -585,6 +587,72 @@ class EmployeesController extends Controller
         return View('hr.admin.employees.objectives.print', $viewParameterArray);
     }
 
+    public function importAssignManagerSubmit(Request $request)
+    {
+        $resource = new Resource();
+        if (!$resource->allowedAdminResource('employee')) {
+            return redirect($resource->getDefaultRedirectUrl());
+        }
+
+        if ($request->hasFile('import_file')) {
+            $fileName = 'MANAGER_ASSING_import_' . date('Y-m-d_H-i-s') . '.csv';
+            $destinationPath = 'uploads/csv/import/';
+
+            $file = $request->file('import_file');
+
+            $file->move(public_path($destinationPath), $fileName);
+
+
+            if (($handle = fopen(public_path($destinationPath . $fileName), 'r')) !== false) {
+                $csvData = [];
+
+
+                while (($data = fgetcsv($handle, 1000, ',')) !== false) {
+                    $csvData[] = array_map('trim', $data);
+                }
+                fclose($handle);
+
+            }
+
+            if (count($csvData) <= 1) {
+                return redirect(config('laraadmin.adminRoute') . "/hr/admin/employees")->with('error', 'No data available.');
+            }
+
+            $headerData = array_flip($csvData[0]);
+
+            foreach ($csvData as $key => $rowData) {
+                if ($key == 0) continue; // Skip header row
+
+                $employee = employee::where('emp_code', '=', $rowData[0])->first();
+
+                if (!$employee) {
+                    $employee = new Employee();
+                }
+
+                if (!empty($rowData[0])) {
+
+                    $employee->is_manager = $rowData[1];
+                    $employee->save();
+                }
+
+
+            }
+            return redirect(config('laraadmin.adminRoute') . "/hr/admin/employees")->with('success', 'Successfully available.');
+        }
+        //
+    }
+
+    public function importAssignAdminManager()
+    {
+        $resource = new Resource();
+
+        return View('hr.admin.employees.importAssignAdminManager');
+
+        /*   if (!$resource->allowedAdminResource('employee')) {
+               return redirect($resource->getDefaultRedirectUrl());
+           }*/
+
+    }
     public function objectiveSubmit(Request $request) {
         $resource = new Resource();
         if (!$resource->allowedAdminResource('objective')) {
@@ -672,7 +740,7 @@ class EmployeesController extends Controller
             $emailData = [
                 'employee_name' => $employee->name
             ];
-            
+
             if (strpos($employee->email, 'example.com') === false) {
                 Mail::send('hr.emails.objective.managerReview', $emailData, function ($message) use ($employee){
                     $message->from(Resource::MAIL_SENDER_EMAIL, Resource::MAIL_SENDER_NAME);
@@ -702,21 +770,21 @@ class EmployeesController extends Controller
         if (!$employee) {
             return redirect(config('laraadmin.adminRoute') . '/hr/admin/objectives')->with('error', 'This employee no longer exist.');
         }
-        
+
         $performanceClosingDate = $this->getPerformanceLastClosingDate();
-        
+
         if($performanceClosingDate->closing_date){
             $performanceClosingDate = (new \DateTime($performanceClosingDate->closing_date))->format('Y-m-d');
         }
-        
+
         $currentDate =  (new \DateTime())->format('Y-m-d');
-        
+
         $performanceActive = true;
-        
+
         if(strtotime($currentDate) > strtotime($performanceClosingDate)){
             $performanceActive = false;
         }
-        
+
         if ($unlockLevel == 'manager') {
             $submittedBy = 2;
             if(!$performanceActive){
@@ -977,8 +1045,8 @@ class EmployeesController extends Controller
         }
         return $status;
     }
-    
-    
+
+
     public function importObjective() {
         $resource = new Resource();
         if (!$resource->allowedAdminResource('objective')) {
@@ -986,7 +1054,7 @@ class EmployeesController extends Controller
         }
         return View('hr.admin.employees.objectives.importObjective');
     }
-    
+
     public function importObjectiveSubmit(Request $request) {
         $resource = new Resource();
         if (!$resource->allowedAdminResource('objective')) {
@@ -996,11 +1064,11 @@ class EmployeesController extends Controller
             $fileName = 'objective_import_'. date('Y-m-d H:i:s').'.csv';
             $destinationPath = 'csv/import/';
             $uploader = $request->file('import_file')->move($destinationPath, $fileName);
-           
-/*            $csvData = array_map('str_getcsv', file($uploader->getRealPath() , FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)); 
-            echo '<pre>';
-            print_r($csvData);die(__FILE__);*/
-            
+
+            /*            $csvData = array_map('str_getcsv', file($uploader->getRealPath() , FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES));
+                        echo '<pre>';
+                        print_r($csvData);die(__FILE__);*/
+
             $csvData = [];
             if (($handle = fopen($uploader->getRealPath(), "r")) !== FALSE) {
               while (($data = fgetcsv($handle)) !== FALSE) {
@@ -1012,7 +1080,7 @@ class EmployeesController extends Controller
                 $csvData[] = $rowData;
               }
             }
-            
+
 
             fclose($handle);
 
@@ -1020,9 +1088,9 @@ class EmployeesController extends Controller
                 return redirect(config('laraadmin.adminRoute')."/hr/admin/importObjective")->with('error', 'No data available.');
             }
             $headerData = [];
-            
+
             $newbjectiveIds = [];
-            
+
             foreach ($csvData as $key => $rowData) {
                 if ($key == 0) {
                     $headerData = array_flip($rowData);
@@ -1030,66 +1098,66 @@ class EmployeesController extends Controller
                     if (isset($rowData[$headerData['employee_code']])) {
                         if ($this->isEmpCodeExist($rowData[$headerData['employee_code']])) {
                             $employee = Employee::where('emp_code', '=', $rowData[$headerData['employee_code']])->first();
-                            
+
                             if ($employee) {
-                                
+
                                 $employeeObjectives = $this->getEmployeeObjectives($employee->emp_code);
 
      /*                           if ($employeeObjectives && $employeeObjectives->assigned_objectives) {
                                     continue;
                                 }*/
-                                
+
                                 $objectiveModel = new Objective();
                                 if (isset($headerData['objective']) && $rowData[$headerData['objective']]) {
                                      $objectiveModel->objective = $rowData[$headerData['objective']];
                                 }
-                                
+
                                 if (isset($headerData['measure']) && $rowData[$headerData['measure']]) {
                                     $objectiveModel->measure = $rowData[$headerData['measure']];
                                 }
-                         
+
 
                                 if (isset($headerData['weight']) && isset($rowData[$headerData['weight']]) && $rowData[$headerData['weight']]) {
                                    $objectiveModel->weight = str_replace('%', '', $rowData[$headerData['weight']]);
                                 }
-                                
+
                                 if($objectiveModel->objective && $objectiveModel->measure && $objectiveModel->weight){
                                     $objectiveModel->save();
                                     $newbjectiveIds[$employee->emp_code][] = $objectiveModel->id;
                                 }
-                               
-                                
+
+
                             }
                         }
                     }
                 }
             }
-            
-           if(!empty($newbjectiveIds)){
+
+            if (!empty($newbjectiveIds)) {
                 foreach ($newbjectiveIds as $employeeCode => $obj) {
-                    
+
                     $employeeObjectives = EmployeeObjective::where('emp_code', '=', $employeeCode)->first();
                     if (!$employeeObjectives) {
                         $employeeObjectives = new EmployeeObjective();
                     }
-                    
+
                     $employeeObjectives->emp_code = $employeeCode;
                     $employeeObjectives->assigned_objectives = json_encode($obj);
                     $employeeObjectives->admin_comment = 'Objectives as agreed for FY -2022';
                     $employeeObjectives->emp_comment = 'Objectives as agreed for FY -2022';
                     $employeeObjectives->submitted_by = 2;
                     $employeeObjectives->save();
-                    
+
                 }
            }
 
-                
+
             return redirect(config('laraadmin.adminRoute')."/hr/admin/objectives")->with('success', 'Successfully Imported.');
         }
         return redirect(config('laraadmin.adminRoute')."/hr/admin/importObjective")->with('error', 'Please upload file.');
     }
-    
-    
+
+
     public function setEmployeePassword($id) {
         $resource = new Resource();
         if (!$resource->allowedAdminResource('employee')) {
@@ -1101,10 +1169,10 @@ class EmployeesController extends Controller
         }
         return View('hr.admin.employees.setPassword')->with('employee', $employee);
     }
-    
-    
-    
-     public function employeePasswordSubmit(Request $request) {
+
+
+    public function employeePasswordSubmit(Request $request)
+    {
         $resource = new Resource();
         if (!$resource->allowedAdminResource('employee')) {
             return redirect($resource->getDefaultRedirectUrl());
@@ -1121,7 +1189,7 @@ class EmployeesController extends Controller
             $employee->save();
             return redirect(config('laraadmin.adminRoute')."/hr/admin/employees")->with('success', $employee->name . ' password successfully updated.');
         }
-        
+
         return redirect(config('laraadmin.adminRoute')."/hr/admin/employees");
     }
 }

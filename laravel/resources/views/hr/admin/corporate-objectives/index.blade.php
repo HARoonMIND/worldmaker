@@ -83,13 +83,10 @@
             window.location.href = $url;
         }
 
-        function deleteUser($id) {
-            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/deleteEmployee')}}' + '/' + $id;
+        function deleteCorporateObjective($id) {
+            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/delete/')}}' + '/' + $id;
         }
 
-        function passwordUser($id) {
-            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/passwordEmployee')}}' + '/' + $id;
-        }
 
         function viewResponse(empCode) {
             window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/employees/viewPerformance')}}' + '/' + empCode;

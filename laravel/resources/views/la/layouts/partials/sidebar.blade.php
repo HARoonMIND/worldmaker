@@ -13,7 +13,7 @@
             <li class="header">HR MANAGEMENT</li>
             <!-- Optionally, you can add icons to the links -->
             <!-- HR Management Menues Start -->
-            @if(count($allowedResource) == 8)
+            @if(count($allowedResource) == 9)
                 <li <?php if (strpos(Request::url(),'/hr/admin/employees') !== false):?> class="active" <?php endif; ?>>
                     <a href="{{ url(config('laraadmin.adminRoute') . '/hr/admin/employees') }}">
                         <i class='fa fa-users'></i>

@@ -1,7 +1,7 @@
 @extends("la.layouts.app")
 
 @section("contentheader_title")
-    {{'Import Objective'}}
+    {{'Import Corporate Objective'}}
 @endsection
 
 
@@ -15,7 +15,7 @@
                 <div class="col-md-8 col-md-offset-2">
                     <form method="POST"
                           autocomplete="off"
-                          action="{{url(config('laraadmin.adminRoute') . '/hr/admin/importObjectiveSubmit')}}"
+                          action="{{url(config('laraadmin.adminRoute') . '/hr/admin/corporate-obj/import/submit')}}"
                           id='user-add-form'
                           accept-charset="UTF-8"
                           enctype="multipart/form-data">
@@ -33,7 +33,7 @@
                         <div class="form-group">
                             {!! Form::submit( 'Submit', ['class'=>'btn btn-success']) !!}
                             <button class="btn btn-default pull-right"><a
-                                        href="{{ url(config('laraadmin.adminRoute') . '/hr/admin/objectives') }}">Cancel</a>
+                                        href="{{ url(config('laraadmin.adminRoute') . '/hr/admin/corporate-objectives') }}">Cancel</a>
                             </button>
                         </div>
                     </form>

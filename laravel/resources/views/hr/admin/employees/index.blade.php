@@ -21,6 +21,13 @@
         <i class="fa fa-plus-square" aria-hidden="true"></i>
         {{'Add New Employee'}}
     </button>
+    <button class="btn btn-success btn-sm pull-right"
+            data-toggle="modal"
+            onclick="openUrl('{{url(config('laraadmin.adminRoute'). '/hr/admin/employee/assign-manager')}}')">
+        <i class="fa fa-plus-square" aria-hidden="true"></i>
+        {{' Assign Manager'}}
+    </button>
+
 @endsection
 
 @section("main-content")
