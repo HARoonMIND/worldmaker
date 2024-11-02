@@ -108,7 +108,7 @@
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/lockObjective', 'HR\Admin\EmployeesController@lockObjective');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/unlockObjective/{id}/{unlockLevel}', 'HR\Admin\EmployeesController@unlockObjective');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/exportObjective', 'HR\Admin\EmployeesController@exportObjective');
-		Route::get(config('laraadmin.adminRoute') . '/hr/admin/employees/viewObjective/{id}', 'HR\Admin\EmployeesController@viewEmployeeObjective');
+		Route::get(config('laraadmin.adminRoute') . '/hr/admin/employees/viewObjective/{id}', 'HR\Admin\EmployxeesController@viewEmployeeObjective');
 		Route::post(config('laraadmin.adminRoute') . '/hr/admin/employees/objectiveSubmit', 'HR\Admin\EmployeesController@objectiveSubmit');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/employees/printObjective/{id}', 'HR\Admin\EmployeesController@printObjective');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/importObjective', 'HR\Admin\EmployeesController@importObjective');

@@ -3,6 +3,23 @@
 @section("contentheader_title", "Objectives")
 
 @section("headerElems")
+
+    <select class="objective-year" name="objective-year">
+
+        <option value="0">Select Year</option>
+        <option value="" @if ((double)$value['weight'] == (2.5*$i)  )
+            {{'selected'}}
+                @endif> {{2.5*$i}} %
+        </option>
+
+        @for ($i = 1; $i <= 40; $i++)
+            <option value="{{ (2.5*$i) }}" @if ((double)$value['weight'] == (2.5*$i)  )
+                {{'selected'}}
+                    @endif> {{2.5*$i}} %
+            </option>
+        @endfor
+    </select>
+
     <a href="{{url(config('laraadmin.adminRoute') . '/hr/admin/employees/printObjective/' . $employee->id)}}"
        class="pull-right"
        target="_blank" style="color: #000;font-size: 18px;"><i class="fa fa-print" aria-hidden="true"></i> {{'Print'}}

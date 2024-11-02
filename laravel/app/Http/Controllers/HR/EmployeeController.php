@@ -1369,10 +1369,21 @@
 			if (!$employee) {
 				return redirect('/login');
 			}
+            $objectData=[];
+            $values = DB::table('employees')
+                ->where('manager_emp_code', $employee->emp_code)
+                ->where('is_active', '=', 1)
+                ->select($this->listing_cols)
+                ->join('departments', 'employees.department_id', '=', 'departments.id')
+                ->where('employees.status', '=', 'active');
+            $out = Datatables::of($values)->make();
+            $data = $out->getData();
+
 			return View('hr.employee.assigned.index', [
 				'show_actions' => $this->show_action,
 				'listing_cols' => $this->listing_cols,
-				'listing_column_label' => $this->listing_column_label
+				'listing_column_label' => $this->listing_column_label,
+				'listing_column_label' => $objectData
 			]);
 		}
 
