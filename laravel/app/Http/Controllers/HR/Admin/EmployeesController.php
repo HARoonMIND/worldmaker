@@ -933,6 +933,75 @@ class EmployeesController extends Controller
         return ['self_rating' => ceil($endyearavg), 'manager_rating' => ceil($finalyearavg)];
     }
 
+    public function exportBulkObjective()
+    {
+        $resource = new Resource();
+        if (!$resource->allowedAdminResource('objective')) {
+            return redirect($resource->getDefaultRedirectUrl());
+        }
+
+
+        try {
+            //  $fp = fopen('objectives.csv', 'w');
+
+            //   $sql = "SELECT employees.name,employees.email,employees.emp_code, employee_objectives.assigned_objectives, employee_objectives.updated_at  FROM employees  JOIN employee_objectives ON employees.emp_code = employee_objectives.emp_code where employee_objectives.updated_at >='2024-01-01'";
+            $currentYearDate = date('Y') . '-01-01';
+            $exportQuery = "SELECT employees.name,employees.email,employees.emp_code, employee_objectives.assigned_objectives, max(employee_objectives.updated_at) as updated FROM employees JOIN employee_objectives ON employees.emp_code = employee_objectives.emp_code where employee_objectives.updated_at >='" . $currentYearDate . "' group by(employees.emp_code) ORDER BY `updated` DESC";
+            $exportData = DB::select($exportQuery);
+            $path = 'csv/export';
+            if (!File::isDirectory($path)) {
+                File::makeDirectory($path, 0777, true, true);
+            }
+            $filename = 'employee_Bulk_objectives_' . date('YmdHis') . '.csv';
+            $handle = fopen('csv/export/' . $filename, 'w+');
+            $csvHeaders = [
+                'Employee Name',
+                'Email ID',
+                'Employee Code',
+                'Objective Code',
+                'Date Time',
+                'Objective',
+                'Measure',
+                'Weightage'
+
+            ];
+            fputcsv($handle, $csvHeaders);
+
+            for ($i = 0; $i < count($exportData); $i++) {
+                // var_dump($row);
+
+                $array = json_decode($exportData[$i]->assigned_objectives);
+
+                foreach ($array as $ojective_id) {
+
+                    $sql = " select `measure`,`objective`,`weight` from objectives where objective_id= $ojective_id ";
+                    $result2 = DB::select($sql);
+
+                    if (count($result2) > 0) {
+
+                        $exportData[$i]->measure = $result2[0]->measure;
+                        $exportData[$i]->objective = $result2[0]->objective;
+                        $exportData[$i]->weight = $result2[0]->weight;
+                    }
+
+                    /*echo json_encode($res);*/
+                    fputcsv($handle, array($exportData[$i]->name, $exportData[$i]->email, $exportData[$i]->emp_code, $exportData[$i]->assigned_objectives, $exportData[$i]->updated, $exportData[$i]->measure, $exportData[$i]->objective, $exportData[$i]->weight));
+                    /* exit();*/
+                }
+            }
+            fclose($handle);
+            $headers = array(
+                'Content-Type' => 'text/csv',
+            );
+            return response()->download('csv/export/' . $filename, $filename, $headers);
+
+        } catch (PDOException $exception) {
+
+            return json_encode(["res" => 0, "msg" => "Connection error: " . $exception->getMessage()]);
+
+        }
+
+    }
     public function exportObjective() {
         $resource = new Resource();
         if (!$resource->allowedAdminResource('objective')) {

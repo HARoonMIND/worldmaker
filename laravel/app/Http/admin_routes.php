@@ -79,7 +79,6 @@
         Route::post(config('laraadmin.adminRoute') . '/hr/admin/employeeSubmit', 'HR\Admin\EmployeesController@employeeSubmit');
 		Route::post(config('laraadmin.adminRoute') . '/hr/admin/importEmployeeSubmit', 'HR\Admin\EmployeesController@importEmployeeSubmit');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/exportEmployee', 'HR\Admin\EmployeesController@exportEmployee');
-        Route::get(config('laraadmin.adminRoute') . '/hr/admin/exportEmployee', 'HR\Admin\EmployeesController@exportEmployee');
         Route::get(config('laraadmin.adminRoute') . '/hr/admin/employee/assign-manager', 'HR\Admin\EmployeesController@importAssignAdminManager');
         Route::post(config('laraadmin.adminRoute') . '/hr/admin/employee/import-assign-manager-submit', 'HR\Admin\EmployeesController@importAssignManagerSubmit');
         /* Employees */
@@ -108,7 +107,8 @@
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/lockObjective', 'HR\Admin\EmployeesController@lockObjective');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/unlockObjective/{id}/{unlockLevel}', 'HR\Admin\EmployeesController@unlockObjective');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/exportObjective', 'HR\Admin\EmployeesController@exportObjective');
-		Route::get(config('laraadmin.adminRoute') . '/hr/admin/employees/viewObjective/{id}', 'HR\Admin\EmployxeesController@viewEmployeeObjective');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/exportBulkObjective', 'HR\Admin\EmployeesController@exportBulkObjective');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/employees/viewObjective/{id}', 'HR\Admin\EmployeesController@viewEmployeeObjective');
 		Route::post(config('laraadmin.adminRoute') . '/hr/admin/employees/objectiveSubmit', 'HR\Admin\EmployeesController@objectiveSubmit');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/employees/printObjective/{id}', 'HR\Admin\EmployeesController@printObjective');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/importObjective', 'HR\Admin\EmployeesController@importObjective');
@@ -149,6 +149,7 @@
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/performanceReport/view/{id}', 'HR\Admin\PerformanceReportController@viewReport');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/performance_report_view_data_ajax/{reportId}', 'HR\Admin\PerformanceReportController@viewReportDataAjax');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/performance/view/{reportId}/{employeeId}', 'HR\Admin\PerformanceReportController@viewEmployeePerformance');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin/performance/delete/{reportId}/{employeeId}', 'HR\Admin\PerformanceReportController@deleteEmployeePerformance');
 		Route::post(config('laraadmin.adminRoute') . '/hr/employee/employeePerformanceSubmit', 'HR\Admin\PerformanceReportController@employeePerformanceSubmit');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/employees/viewPerformance/{employeeId}', 'HR\Admin\PerformanceReportController@viewRecentEmployeePerformance');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/performanceReport/download/{reportId}', 'HR\Admin\PerformanceReportController@downloadPerformancePointReport');

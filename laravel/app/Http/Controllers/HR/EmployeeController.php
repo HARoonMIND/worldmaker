@@ -1370,20 +1370,24 @@
 				return redirect('/login');
 			}
             $objectData=[];
-            $values = DB::table('employees')
+            /*$values = DB::table('employees')
                 ->where('manager_emp_code', $employee->emp_code)
                 ->where('is_active', '=', 1)
                 ->select($this->listing_cols)
                 ->join('departments', 'employees.department_id', '=', 'departments.id')
-                ->where('employees.status', '=', 'active');
-            $out = Datatables::of($values)->make();
-            $data = $out->getData();
+                ->where('employees.is_active', '=', 'active');
+            $out = Datatables::of($values)->make();*/
+            /*$data = $out->getData();
+            $objectData=$data;*/
 
+            /*
+             'listing_column_label' => $this->listing_column_label,
+				'listing_column_label' => $objectData
+            */
 			return View('hr.employee.assigned.index', [
 				'show_actions' => $this->show_action,
 				'listing_cols' => $this->listing_cols,
-				'listing_column_label' => $this->listing_column_label,
-				'listing_column_label' => $objectData
+                'listing_column_label' => $this->listing_column_label
 			]);
 		}
 
@@ -2034,14 +2038,14 @@
 			if (!$employee) {
 				return redirect('/login');
 			}
-			$viewParameterArray = [];
-			$viewParameterArray['employee'] = $employee;
+            /*$viewParameterArray = [];
+            $viewParameterArray['employee'] = $employee;
 
-			$viewParameterArray['manager'] = '';
-			if ($employee->manager_emp_code) {
-				$lineManager = $this->getLineManager($employee->manager_emp_code);
-				$viewParameterArray['manager'] = $lineManager;
-			}
+            $viewParameterArray['manager'] = '';
+            if ($employee->manager_emp_code) {
+                $lineManager = $this->getLineManager($employee->manager_emp_code);
+                $viewParameterArray['manager'] = $lineManager;
+            }*/
 			$objectivesSubmittedby = 0;
 			$viewParameterArray = [];
 			$viewParameterArray['employee'] = $employee;

@@ -5,6 +5,13 @@
 @section("headerElems")
     <button class="btn btn-success btn-sm pull-right"
             data-toggle="modal"
+            onclick="openUrl('{{url(config('laraadmin.adminRoute'). '/hr/admin/exportBulkObjective')}}')">
+        <i class="fa fa-bullseye" aria-hidden="true"></i>
+        {{'Download Bulk Objective'}}
+    </button>
+
+    <button class="btn btn-success btn-sm pull-right"
+            data-toggle="modal"
             onclick="openUrl('{{url(config('laraadmin.adminRoute'). '/hr/admin/lockObjective')}}')">
         <i class="fa fa-bullseye" aria-hidden="true"></i>
         {{'Lock Objective'}}

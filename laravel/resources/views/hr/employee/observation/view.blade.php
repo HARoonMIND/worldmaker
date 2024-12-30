@@ -33,8 +33,10 @@
                     </tbody>
                 </table>
             </div>
-            <?php foreach($employeeObservations as $observation): ?>
             <h3><?php //echo 'List Name- '. $observation['name'];  ?></h3>
+            <table class="table w-100 tablemanager observationDataTable"></table>
+            <?php foreach ($employeeObservations as $observation): ?>
+
 
             <table class="table w-100" id="observationTable" style="margin-top:20px;">
                 <thead>
@@ -104,7 +106,7 @@
                 </tbody>
             </table>
             <?php endforeach; ?>
-            
+
             <?php if($appeal_count ===0 && $employee->is_manager!=1):?>
             <div class="modal fade" id="appealModal" tabindex="-1" role="dialog" aria-labelledby="appealModalLabel"
                  aria-hidden="true">

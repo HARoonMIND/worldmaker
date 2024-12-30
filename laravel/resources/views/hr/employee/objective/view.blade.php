@@ -7,7 +7,7 @@
     <div class="box box-success">
         <!--<div class="box-header"></div>-->
         <div class="box-body">
-            <!--            <div class="table-responsive">
+            <div class="table-responsive">
                 <table class="table table-bordered">
                     <tbody>
                         <tr>
@@ -33,7 +33,7 @@
             </tr>
         </tbody>
     </table>
-</div>-->
+            </div> <!---->
             @if ($objectivesSubmittedby == 0 || $objectivesSubmittedby == 5)
                 <legend style="color: red;">* Total weight of all the objectives must be 100%.</legend>
             @endif
