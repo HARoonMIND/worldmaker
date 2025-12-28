@@ -22,6 +22,13 @@
         <i class="fa fa-plus-square" aria-hidden="true"></i>
         {{'Assign to Manager'}}
     </button>
+
+    <button class="btn btn-success btn-sm pull-right"
+            data-toggle="modal"
+            onclick="openUrl('{{url(config('laraadmin.adminRoute'). '/hr/admin/corporate-obj/assignEmployee')}}')">
+        <i class="fa fa-plus-square" aria-hidden="true"></i>
+        {{'Bulk Employees Objective'}}
+    </button>
 @endsection
 
 @section("main-content")

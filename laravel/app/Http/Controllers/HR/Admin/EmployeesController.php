@@ -5,7 +5,7 @@
  */
 
 namespace App\Http\Controllers\HR\Admin;
-
+use Illuminate\Database\QueryException;
 use App\Http\Controllers\Controller;
 use App\Models\HR\EmployeeObjective;
 use App\Models\HR\Objective;
@@ -39,11 +39,12 @@ class EmployeesController extends Controller
         'is_active' => 'Is Active'
     ];
 
-    public $objective_listing_cols = ['id', 'emp_code', 'name', 'email', 'manager_emp_code', 'rp_token'];
+    public $objective_listing_cols = ['id', 'emp_code', 'name', 'gender','email', 'manager_emp_code', 'rp_token'];
     public $objective_listing_column_label = [
         'id' => 'Id',
         'emp_code' => 'Employee Code',
-        'name' => 'Name',
+        'name' => 'Emp Name ',
+        'gender' => 'Gender ',
         'email' => 'Email',
         'manager_emp_code' => 'Manager',
         'rp_token' => 'View',
@@ -320,7 +321,8 @@ class EmployeesController extends Controller
                                 $employee->save();
                             }
                         } else {
-						  if(0){
+						  if(1){
+                              try {
 							  $employee = new Employee();
 							  $employee->emp_code = $rowData[$headerData['employee_code']];
 							  $employee->name = (isset($headerData['name']))?$rowData[$headerData['name']]:"";
@@ -342,13 +344,27 @@ class EmployeesController extends Controller
 							  $employee->password = $rowData[$headerData['password']];
 							  $employee->is_active = $rowData[$headerData['is_active']];
 							  $employee->save();
-							  $mailData = [
-								  'name' => $rowData[$headerData['name']],
-								  'email' => $rowData[$headerData['email']],
-								  'emp_code' => $rowData[$headerData['employee_code']],
-								  'password' => $rowData[$headerData['password']]
-							  ];
-                              //  $this->sendCredentialByEmailToEmployee($mailData);
+
+                                  $mailData = [
+                                      'name' => $rowData[$headerData['name']],
+                                      'email' => $rowData[$headerData['email']],
+                                      'emp_code' => $rowData[$headerData['employee_code']],
+                                      'password' => $rowData[$headerData['password']]
+                                  ];
+                                  $this->sendCredentialByEmailToEmployee($mailData);
+
+                              } catch (QueryException $e) {
+                                  if ($e->getCode() == 23000) { // 23000 is the SQLSTATE code for integrity constraint violation
+                                 //     return back()->with('error', 'Duplicate email entry detected.');
+                                      return redirect(config('laraadmin.adminRoute')."/hr/admin/importEmployee")->with('error', 'Duplicate email entry detected.');
+                                  }
+                                  //return back()->with('error', 'Something went wrong.');
+                                  return redirect(config('laraadmin.adminRoute')."/hr/admin/importEmployee")->with('error', 'Something went wrong.');
+
+
+                              }
+
+
 						  }
                         }
                     }
@@ -490,6 +506,39 @@ class EmployeesController extends Controller
         return $this->getObjectiveStatus($submittedBy);
     }
 
+    public function emailNotificationObjectiveAll($id)
+    {
+        $employee = Employee::find($id);
+
+        if (!$employee) {
+            return redirect(config('laraadmin.adminRoute') . '/hr/admin/objectives')->with('error', 'This employee no longer exist.');
+        }
+
+        $values = DB::table('employees')->whereIn('submitted_by', [0,1,2, 4])->where('is_active', '=', 1)->select(['emp_code', 'name', 'email']);
+        $out = Datatables::of($values)->make();
+        $dataArray = json_decode(json_encode($out->getData()->data), true);
+
+        for($i=0; $i < count($dataArray); $i++) {
+
+
+            if (strpos($dataArray[$i][1], 'example.com') === false) {
+                \Illuminate\Support\Facades\Mail::raw("Dear {$employee->name},\n\nThis is a reminder to complete your objective setting for FY 2025 in the Performance System. Please ensure your objectives are submitted at your earliest convenience to meet the necessary deadlines.\n\nIf you need any assistance, feel free to reach out.\n\nBest regards,\nTalent Development Team",function ($message) use ($dataArray, $i) {
+                        $message->from(Resource::MAIL_SENDER_EMAIL, Resource::MAIL_SENDER_NAME);
+                        $message->to($dataArray[2])->subject('Reminder: Complete Your FY 2025 Objective Setting');
+                    });
+
+            }
+
+        }
+
+        return redirect('/login')->with('success', 'You will receive an email, if your account is associated with this email.');
+
+    }
+
+    public function emailNotificationObjective()
+    {
+
+    }
     public function objectiveDataAjax()
     {
         $managers = $this->getManagerOptions();
@@ -933,8 +982,7 @@ class EmployeesController extends Controller
         return ['self_rating' => ceil($endyearavg), 'manager_rating' => ceil($finalyearavg)];
     }
 
-    public function exportBulkObjective()
-    {
+    public function exportBulkObjective() {
         $resource = new Resource();
         if (!$resource->allowedAdminResource('objective')) {
             return redirect($resource->getDefaultRedirectUrl());
@@ -942,17 +990,17 @@ class EmployeesController extends Controller
 
 
         try {
-            //  $fp = fopen('objectives.csv', 'w');
+          //  $fp = fopen('objectives.csv', 'w');
 
-            //   $sql = "SELECT employees.name,employees.email,employees.emp_code, employee_objectives.assigned_objectives, employee_objectives.updated_at  FROM employees  JOIN employee_objectives ON employees.emp_code = employee_objectives.emp_code where employee_objectives.updated_at >='2024-01-01'";
+         //   $sql = "SELECT employees.name,employees.email,employees.emp_code, employee_objectives.assigned_objectives, employee_objectives.updated_at  FROM employees  JOIN employee_objectives ON employees.emp_code = employee_objectives.emp_code where employee_objectives.updated_at >='2024-01-01'";
             $currentYearDate = date('Y') . '-01-01';
-            $exportQuery = "SELECT employees.name,employees.email,employees.emp_code, employee_objectives.assigned_objectives, max(employee_objectives.updated_at) as updated FROM employees JOIN employee_objectives ON employees.emp_code = employee_objectives.emp_code where employee_objectives.updated_at >='" . $currentYearDate . "' group by(employees.emp_code) ORDER BY `updated` DESC";
+            $exportQuery = "SELECT employees.name,employees.email,employees.emp_code, employee_objectives.assigned_objectives, max(employee_objectives.updated_at) as updated FROM employees JOIN employee_objectives ON employees.emp_code = employee_objectives.emp_code where employee_objectives.updated_at >='".$currentYearDate."' group by(employees.emp_code) ORDER BY `updated` DESC";
             $exportData = DB::select($exportQuery);
             $path = 'csv/export';
             if (!File::isDirectory($path)) {
                 File::makeDirectory($path, 0777, true, true);
             }
-            $filename = 'employee_Bulk_objectives_' . date('YmdHis') . '.csv';
+            $filename = 'employee_Bulk_objectives_'.date('YmdHis').'.csv';
             $handle = fopen('csv/export/' . $filename, 'w+');
             $csvHeaders = [
                 'Employee Name',
@@ -967,7 +1015,7 @@ class EmployeesController extends Controller
             ];
             fputcsv($handle, $csvHeaders);
 
-            for ($i = 0; $i < count($exportData); $i++) {
+            for ($i=0 ; $i < count($exportData); $i++) {
                 // var_dump($row);
 
                 $array = json_decode($exportData[$i]->assigned_objectives);
@@ -979,21 +1027,21 @@ class EmployeesController extends Controller
 
                     if (count($result2) > 0) {
 
-                        $exportData[$i]->measure = $result2[0]->measure;
-                        $exportData[$i]->objective = $result2[0]->objective;
-                        $exportData[$i]->weight = $result2[0]->weight;
+                        $exportData[$i]->measure =$result2[0]->measure;
+                        $exportData[$i]->objective =$result2[0]->objective;
+                        $exportData[$i]->weight =$result2[0]->weight;
                     }
 
                     /*echo json_encode($res);*/
-                    fputcsv($handle, array($exportData[$i]->name, $exportData[$i]->email, $exportData[$i]->emp_code, $exportData[$i]->assigned_objectives, $exportData[$i]->updated, $exportData[$i]->measure, $exportData[$i]->objective, $exportData[$i]->weight));
-                    /* exit();*/
+                    fputcsv($handle, array( $exportData[$i]->name,$exportData[$i]->email,$exportData[$i]->emp_code,$exportData[$i]->assigned_objectives,$exportData[$i]->updated,$exportData[$i]->measure,$exportData[$i]->objective,$exportData[$i]->weight ));
+                   /* exit();*/
                 }
             }
             fclose($handle);
             $headers = array(
                 'Content-Type' => 'text/csv',
             );
-            return response()->download('csv/export/' . $filename, $filename, $headers);
+            return response()->download('csv/export/'.$filename, $filename, $headers);
 
         } catch (PDOException $exception) {
 
@@ -1212,8 +1260,8 @@ class EmployeesController extends Controller
 
                     $employeeObjectives->emp_code = $employeeCode;
                     $employeeObjectives->assigned_objectives = json_encode($obj);
-                    $employeeObjectives->admin_comment = 'Objectives as agreed for FY -2022';
-                    $employeeObjectives->emp_comment = 'Objectives as agreed for FY -2022';
+                    $employeeObjectives->admin_comment = 'Objectives as agreed for FY - 2022';
+                    $employeeObjectives->emp_comment = 'Objectives as agreed for FY - 2022';
                     $employeeObjectives->submitted_by = 2;
                     $employeeObjectives->save();
 

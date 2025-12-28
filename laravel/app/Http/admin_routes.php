@@ -113,6 +113,8 @@
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/employees/printObjective/{id}', 'HR\Admin\EmployeesController@printObjective');
 		Route::get(config('laraadmin.adminRoute') . '/hr/admin/importObjective', 'HR\Admin\EmployeesController@importObjective');
 		Route::post(config('laraadmin.adminRoute') . '/hr/admin/importObjectiveSubmit', 'HR\Admin\EmployeesController@importObjectiveSubmit');
+		Route::post(config('laraadmin.adminRoute') . '/hr/admin/email-notification-objective-all', 'HR\Admin\EmployeesController@emailNotificationObjectiveAll');
+        Route::get(config('laraadmin.adminRoute') . '/hr/admin//hr/admin/email-notification-objective/{id}', 'HR\Admin\EmployeesController@emailNotificationObjective');
 		/* Objectives */
 
 		/* Users */

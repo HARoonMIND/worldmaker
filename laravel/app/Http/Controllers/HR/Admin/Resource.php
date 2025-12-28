@@ -1,18 +1,18 @@
 <?php
+namespace App\Http\Controllers\HR\Admin;
 
-	namespace App\Http\Controllers\HR\Admin;
-
-	use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Auth;
 
 	class Resource
 	{
 		const MAIL_SENDER_NAME = 'Talent Development';
 
-		const MAIL_SENDER_EMAIL = 'talent.development@tbg.qa';
+//		const MAIL_SENDER_EMAIL = 'talent.development@tbg.qa';
+		const MAIL_SENDER_EMAIL = 'helpdesk@tbg.qa';
 
 		const ADMIN_NAME = 'Talent Development';
 
-		const ADMIN_EMAIL = 'talent.development@tbg.qa';
+		const ADMIN_EMAIL = 'helpdesk@tbg.qa';
 
 		private $allowedResource = [];
 

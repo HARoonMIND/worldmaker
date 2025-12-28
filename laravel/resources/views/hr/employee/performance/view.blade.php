@@ -167,7 +167,7 @@
                              class="collapse"
                             @endif
                     >
-                        <table class="table w-100">
+                        <table class="table w-100 objectives">
                             <tbody>
                             @foreach($performance['points'] as $pos => $posValue)
                                 <tr>
@@ -239,7 +239,7 @@
                         </table>
                     </div>
                 @endforeach
-                <table class="table w-100">
+                <table class="table w-100 comments">
                     <tbody style="background-color: #f7f7f7; color: #696969">
                     <tr>
                         <th scope="col" class="text-center">
@@ -287,6 +287,7 @@
                                                       name="admin_comment"
                                                       aria-describedby="employeecomment"
                                                       required
+                                                       {{$disabled}}
                                                       {{$manager_disable}}
                                                     >@if($admin_comment)
                                                     {{$admin_comment}}
@@ -298,7 +299,8 @@
                     @endif
                     </tbody>
                 </table>
-                @if($is_manager_submit)
+                {{--$is_manager_submit--}}
+                @if(false)
                     <table class="table w-100">
                         <tbody style="background-color: #f7f7f7; color: #696969">
                         <tr>

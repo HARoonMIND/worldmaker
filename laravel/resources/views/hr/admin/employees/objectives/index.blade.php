@@ -31,6 +31,13 @@
         <i class="fa fa-file-excel-o" aria-hidden="true"></i>
         {{'Export Objective'}}
     </button>
+{{--Create new Route here Send email for Employee Complete Their Objectives--}}
+    <button class="btn btn-success btn-sm pull-right"
+            data-toggle="modal"
+            onclick="openUrl('{{url(config('laraadmin.adminRoute'). '/hr/admin/email-notification-objective-all')}}')">
+        <i class="fa fa-file-excel-o" aria-hidden="true"></i>
+        {{'Send Notification To Employee'}}
+    </button>
 @endsection
 
 @section("main-content")
@@ -97,6 +104,10 @@
 
         function unlockObjective(id, unlockLevel) {
             window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/unlockObjective')}}' + '/' + id + '/' + unlockLevel;
+        }
+
+        function sendEmailPendingObjective(id) {
+            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/email-notification-objective')}}' + '/' + id ;
         }
     </script>
 @endpush
