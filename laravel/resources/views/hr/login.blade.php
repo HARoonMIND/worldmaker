@@ -19,8 +19,8 @@
         @endif
         @include("hr.message")
         <div class="login-box-body">
-            <p class="login-box-msg"><img src="https://img0cf.b8cdn.com/images/logo/14/1853414_20161121130049.png"
-                                          alt="Blue Group"></p>
+            <p class="login-box-msg"><img src="{{ asset('la-assets/img/WORLD-MAKERS.png') }}"
+                                          alt="WorldMaker"></p>
             <form action="{{ url('/employeeLogin') }}" method="post">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <div class="form-group has-feedback">

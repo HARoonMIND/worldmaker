@@ -9,7 +9,7 @@ if (strpos(Request::url(),'/hr/employee/performance') !== false) {
 <aside class="main-sidebar">
     <section class="sidebar">
         <ul class="sidebar-menu">
-            <li class="header">HR MANAGEMENT</li>
+            <li class="header">worldmakers.in</li>
             <li <?php if (strpos(Request::url(),'/hr/employee/dashboard') !== false):?> class="active" <?php endif; ?>>
                 <a href="{{ url('/hr/employee/dashboard') }}">
                     <span>My Profile</span>
