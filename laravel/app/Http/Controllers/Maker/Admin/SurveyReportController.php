@@ -1,6 +1,6 @@
 <?php
 
-	namespace App\Http\Controllers\HR\Admin;
+namespace App\Http\Controllers\Maker\Admin;
 
 	use App\Models\HR\Employee;
 	use App\Models\HR\Survey\ClosingDate;

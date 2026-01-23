@@ -8,7 +8,7 @@
 	use Illuminate\Contracts\Queue\ShouldQueue;
 	use App\Models\HR\Employee;
 	use Mail;
-	use App\Http\Controllers\HR\Admin\Resource;
+    use App\Http\Controllers\Maker\Admin\Resource;
 
 	class SendBulkQueueEmail extends Job implements ShouldQueue
 	{

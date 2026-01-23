@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Http\Controllers\HR\Admin\Resource;
+use App\Http\Controllers\Maker\Admin\Resource;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Mail;
 use App\Models\HR\Objective;

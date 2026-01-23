@@ -4,7 +4,7 @@
 	 * Help: http://laraadmin.com
 	 */
 
-	namespace App\Http\Controllers\HR\Admin;
+namespace App\Http\Controllers\Maker\Admin;
 
 	use App\Http\Controllers\Controller;
 	use App\Models\HR\AuthLevel;

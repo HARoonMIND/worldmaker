@@ -1,13 +1,13 @@
 <?php
 
-	namespace App\Http\Controllers\HR;
+namespace App\Http\Controllers\Maker;
 
 	use App\Http\Controllers\Controller;
 	use Illuminate\Foundation\Auth\AuthenticatesUsers;
 	use Auth;
 	use Illuminate\Http\Request;
 
-	class EmployeeLogin extends Controller
+    class StudentLogin extends Controller
 	{
 		/*
 		|--------------------------------------------------------------------------

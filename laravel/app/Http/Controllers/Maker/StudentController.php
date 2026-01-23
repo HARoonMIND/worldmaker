@@ -4,11 +4,11 @@
 	 * Help: http://laraadmin.com
 	 */
 
-	namespace App\Http\Controllers\HR;
+namespace App\Http\Controllers\Maker;
 
     use App\CorporateObjective;
     use App\Http\Controllers\Controller;
-	use App\Http\Controllers\HR\Admin\Resource;
+    use App\Http\Controllers\Maker\Admin\Resource;
 	use App\Models\HR\AppealAcknowledge;
 	use App\Models\HR\AuthLevel;
 	use App\Models\HR\EmployeeObjective;
@@ -41,7 +41,7 @@
 	use App\Models\HR\Observation\Appeal;
 	use App\Models\HR\Observation\ObservationComments;
 
-	class EmployeeController extends Controller
+    class StudentController extends Controller
 	{
 		public $show_action = true;
 

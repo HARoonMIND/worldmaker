@@ -1,6 +1,6 @@
 <?php
 
-	namespace App\Http\Controllers\HR\Admin;
+namespace App\Http\Controllers\Maker\Admin;
 
 	use App\Http\Controllers\Controller;
 	use App\Models\HR\Observation\ObservationComments;
