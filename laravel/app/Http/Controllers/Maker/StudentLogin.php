@@ -28,7 +28,7 @@ namespace App\Http\Controllers\Maker;
 		 *
 		 * @var string
 		 */
-		protected $redirectTo = 'hr/employee/dashboard';
+		protected $redirectTo = 'maker/student/dashboard';
 
 		protected $username = 'emp_code';
 
@@ -51,7 +51,7 @@ namespace App\Http\Controllers\Maker;
 
 		public function showLoginForm()
 		{
-			return $this->view('hr.login');
+			return $this->view('maker.login');
 		}
 
 		public function logout(Request $request)

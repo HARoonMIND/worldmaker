@@ -79,14 +79,14 @@ namespace App\Http\Controllers\Maker;
 			}
 			if ($employee->manager_emp_code) {
 				$lineManager = $this->getLineManager($employee->manager_emp_code);
-				return View('hr.employee.dashboard',
+				return View('maker.employee.dashboard',
 					[
 						'employee' => $employee,
 						'manager' => $lineManager
 					]
 				);
 			}
-			return View('hr.employee.dashboard',
+			return View('maker.employee.dashboard',
 				[
 					'employee' => $employee,
 					'manager' => ''

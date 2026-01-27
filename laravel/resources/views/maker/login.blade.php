@@ -349,17 +349,17 @@
                 </div>
             @endif
 
-            <form action="{{ url('/studentLogin') }}" method="post">
+            <form action="{{ url('/action-login') }}" method="post">
                 {{ csrf_field() }}
 
                 <div class="form-group">
-                    <label for="student_code" class="form-label">User Name</label>
+                    <label for="emp_code" class="form-label">User Name</label>
                     <input type="text"
-                           id="student_code"
-                           name="student_code"
+                           id="emp_code"
+                           name="emp_code"
                            class="form-control"
                            placeholder="Enter your student ID"
-                           value="{{ old('student_code') }}"
+                           value="{{ old('emp_code') }}"
                            required>
                 </div>
 

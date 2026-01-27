@@ -16,10 +16,10 @@
         return view('home/home');
 	});
 	Route::get('/login', function () {
-		return view('hr.login');
+		return view('maker.login');
 	});
 
-Route::post('/action-login', 'Maker\StudentLogin@login');
+    Route::post('/action-login', 'Maker\StudentLogin@login');
 Route::get('/action-logout', 'Maker\StudentLogin@logout'); /* Employee Routing HR MANAGEMENT */
 $employeeController = new \App\Http\Controllers\Maker\StudentController();
 	$currentEmployee = Auth::guard('employee')->user();
