@@ -1,28 +1,50 @@
 <?php
 
-	/*
-	|--------------------------------------------------------------------------
-	| Application Routes
-	|--------------------------------------------------------------------------
-	|
-	| Here is where you can register all of the routes for an application.
-	| It's a breeze. Simply tell Laravel the URIs it should respond to
-	| and give it the controller to call when that URI is requested.
-	|
-	*/
+/*
+|--------------------------------------------------------------------------
+| Application Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register all of the routes for an application.
+| It's a breeze. Simply tell Laravel the URIs it should respond to
+| and give it the controller to call when that URI is requested.
+|
+*/
 
-	Route::get('/', function () {
-        //	return view('hr.login');
-        return view('home/home');
-	});
-	Route::get('/login', function () {
-		return view('maker.login');
-	});
+Route::get('/', function () {
+    //	return view('hr.login');
+    return view('home/home');
+});
 
-    Route::post('/action-login', 'Maker\StudentLogin@login');
+
+// Student Registration Routes
+Route::get('/register/student', 'HomeController@studentRegistration');
+Route::post('/register/student/submit', 'HomeController@studentRegistrationSubmit');
+
+// Student CRUD Routes (for admin or authenticated users)
+Route::group(['prefix' => 'admin/students'], function () {
+    Route::get('/', 'StudentManagementController@index')->name('students.index');
+    Route::get('/create', 'StudentManagementController@create')->name('students.create');
+    Route::post('/store', 'StudentManagementController@store')->name('students.store');
+    Route::get('/{id}/edit', 'StudentManagementController@edit')->name('students.edit');
+    Route::put('/{id}/update', 'StudentManagementController@update')->name('students.update');
+    Route::delete('/{id}/delete', 'StudentManagementController@destroy')->name('students.destroy');
+    Route::get('/{id}/show', 'StudentManagementController@show')->name('students.show');
+});
+
+
+// Registration Routes
+Route::get('/register/student', 'HomeController@studentRegistration');
+Route::get('/register/supplier', 'HomeController@supplierRegistration');
+Route::get('/register/company', 'HomeController@companyRegistration');
+Route::get('/login', function () {
+    return view('maker.login');
+});
+
+Route::post('/action-login', 'Maker\StudentLogin@login');
 Route::get('/action-logout', 'Maker\StudentLogin@logout'); /* Employee Routing HR MANAGEMENT */
 $employeeController = new \App\Http\Controllers\Maker\StudentController();
-	$currentEmployee = Auth::guard('employee')->user();
+$currentEmployee = Auth::guard('employee')->user();
 
 // Contact Page Routes
 Route::get('/contact', 'HR\ContactController@index');
@@ -83,9 +105,9 @@ Route::get('hr/employee/viewObservation/{empCode}', 'Maker\StudentController@vie
 
 
 Route::post('hr/employee/observationAppealSubmit', 'Maker\StudentController@observationAppealSubmit');
-	/* Employee Routing HR MANAGEMENT */
+/* Employee Routing HR MANAGEMENT */
 
 
 /* ================== Homepage + Admin Routes ================== */
 
-	require __DIR__ . '/admin_routes.php';
+require __DIR__ . '/admin_routes.php';

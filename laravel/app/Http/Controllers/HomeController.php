@@ -45,4 +45,20 @@
 				]);
 			}
 		}
+
+
+        public function studentRegistration()
+        {
+            return view('nav.student_registration');
+        }
+
+        public function supplierRegistration()
+        {
+            return view('nav.supplier_registration');
+        }
+
+        public function companyRegistration()
+        {
+            return view('nav.company_registration');
+        }
 	}

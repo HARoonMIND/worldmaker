@@ -351,6 +351,19 @@
                 <li class="nav-item">
                     <a class="nav-link" href="#">Contact</a>
                 </li>
+                <!-- Registration Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        Register With Us
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="{{ url('/register/student') }}">Student Registration</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/register/supplier') }}">Supplier Registration</a>
+                        </li>
+                        <li><a class="dropdown-item" href="{{ url('/register/company') }}">Company Registration</a></li>
+                    </ul>
+                </li>
                 <li class="nav-item">
                     <a class="btn btn-primary ms-2" href="#">Post a Job</a>
                 </li>
