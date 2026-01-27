@@ -10,7 +10,7 @@
         ?>
                 <!-- Sidebar Menu -->
         <ul class="sidebar-menu">
-            <li class="header">HR MANAGEMENT</li>
+            <li class="header">worldmakers.in</li>
             <!-- Optionally, you can add icons to the links -->
             <!-- HR Management Menues Start -->
             @if(count($allowedResource) == 9)

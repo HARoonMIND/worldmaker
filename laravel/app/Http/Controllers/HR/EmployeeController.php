@@ -278,12 +278,14 @@
 			$viewParameterArray['disabled'] = '';
 			$viewParameterArray['manager_disable'] = '';
 			$viewParameterArray['admin_comment'] = '';
-			$viewParameterArray['is_manager_submit'] = false;
 			if ($formResponse) {
 				if ($formResponse->emp_submit) {
 					$viewParameterArray['emp_submitted'] = true;
+                    $viewParameterArray['is_manager_submit'] = true;
 				}
 				$viewParameterArray['emp_comment'] = $formResponse->emp_comment;
+				$viewParameterArray['admin_comment'] = $formResponse->admin_comment;
+
 				$closingDate = $this->getPerformanceLastClosingDate();
 				if ($closingDate) {
 					if ($closingDate->closing_date < date('Y-m-d')) {
@@ -294,7 +296,7 @@
 
 
 			$viewParameterArray['performancearray'] = $this->prepareDefaultConfiguration($employee);
-			return View('hr.employee.performance.view', $viewParameterArray);
+		return View('hr.employee.performance.view', $viewParameterArray);
 		}
 
 		private function getFormResponse($employee)
@@ -1607,10 +1609,11 @@
 						$message->from(Resource::MAIL_SENDER_EMAIL, Resource::MAIL_SENDER_NAME);
 						$message->to($employee->email, $employee->name)->subject('Change Password Request');
 					});
+                    return redirect('/login')->with('success', 'You will receive an email, if your account is associated with this email.');
 				} else {
 					return redirect('/login')->with('success', 'Dummy email is associated with this account.');
 				}
-				return redirect('/login')->with('success', 'You will receive an email if your account is associated with this email.');
+
 
 		}
 

@@ -278,12 +278,14 @@
 			$viewParameterArray['disabled'] = '';
 			$viewParameterArray['manager_disable'] = '';
 			$viewParameterArray['admin_comment'] = '';
-			$viewParameterArray['is_manager_submit'] = false;
 			if ($formResponse) {
 				if ($formResponse->emp_submit) {
 					$viewParameterArray['emp_submitted'] = true;
+                    $viewParameterArray['is_manager_submit'] = true;
 				}
 				$viewParameterArray['emp_comment'] = $formResponse->emp_comment;
+				$viewParameterArray['admin_comment'] = $formResponse->admin_comment;
+
 				$closingDate = $this->getPerformanceLastClosingDate();
 				if ($closingDate) {
 					if ($closingDate->closing_date < date('Y-m-d')) {
@@ -294,7 +296,7 @@
 
 
 			$viewParameterArray['performancearray'] = $this->prepareDefaultConfiguration($employee);
-			return View('hr.employee.performance.view', $viewParameterArray);
+		return View('hr.employee.performance.view', $viewParameterArray);
 		}
 
 		private function getFormResponse($employee)
@@ -1370,15 +1372,24 @@
 				return redirect('/login');
 			}
             $objectData=[];
-            $values = DB::table('employees')->where('manager_emp_code', $employee->emp_code)->where('is_active', '=', 1)->select($this->listing_cols);
-            $out = Datatables::of($values)->make();
-            $data = $out->getData();
+            /*$values = DB::table('employees')
+                ->where('manager_emp_code', $employee->emp_code)
+                ->where('is_active', '=', 1)
+                ->select($this->listing_cols)
+                ->join('departments', 'employees.department_id', '=', 'departments.id')
+                ->where('employees.is_active', '=', 'active');
+            $out = Datatables::of($values)->make();*/
+            /*$data = $out->getData();
+            $objectData=$data;*/
 
+            /*
+             'listing_column_label' => $this->listing_column_label,
+				'listing_column_label' => $objectData
+            */
 			return View('hr.employee.assigned.index', [
 				'show_actions' => $this->show_action,
 				'listing_cols' => $this->listing_cols,
-				'listing_column_label' => $this->listing_column_label,
-				'listing_column_label' => $objectData
+                'listing_column_label' => $this->listing_column_label
 			]);
 		}
 
@@ -1598,10 +1609,11 @@
 						$message->from(Resource::MAIL_SENDER_EMAIL, Resource::MAIL_SENDER_NAME);
 						$message->to($employee->email, $employee->name)->subject('Change Password Request');
 					});
+                    return redirect('/login')->with('success', 'You will receive an email if your account is associated with this email.');
 				} else {
 					return redirect('/login')->with('success', 'Dummy email is associated with this account.');
 				}
-				return redirect('/login')->with('success', 'You will receive an email if your account is associated with this email.');
+            
 
 		}
 
@@ -2029,14 +2041,14 @@
 			if (!$employee) {
 				return redirect('/login');
 			}
-			$viewParameterArray = [];
-			$viewParameterArray['employee'] = $employee;
+            /*$viewParameterArray = [];
+            $viewParameterArray['employee'] = $employee;
 
-			$viewParameterArray['manager'] = '';
-			if ($employee->manager_emp_code) {
-				$lineManager = $this->getLineManager($employee->manager_emp_code);
-				$viewParameterArray['manager'] = $lineManager;
-			}
+            $viewParameterArray['manager'] = '';
+            if ($employee->manager_emp_code) {
+                $lineManager = $this->getLineManager($employee->manager_emp_code);
+                $viewParameterArray['manager'] = $lineManager;
+            }*/
 			$objectivesSubmittedby = 0;
 			$viewParameterArray = [];
 			$viewParameterArray['employee'] = $employee;

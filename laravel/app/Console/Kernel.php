@@ -12,9 +12,9 @@
 		 *
 		 * @var array
 		 */
-		protected $commands = [
-			// Commands\Inspire::class,
-		];
+        protected $commands = [
+            \App\Console\Commands\SendObjectiveReminders::class,
+        ];
 
 		/**
 		 * Define the application's command schedule.
@@ -27,5 +27,7 @@
 		{
 			// $schedule->command('inspire')
 			//          ->hourly();
+
+        //    $schedule->command('reminders:objectives')->weeklyOn(0, '08:00');
 		}
 	}
