@@ -17,7 +17,7 @@
                 <table class="table table-bordered">
                     <tbody>
                     <tr>
-                        <th>Employee Id</th>
+                        <th>Student Id</th>
                         <td>{{$employee->emp_code}}</td>
                         <th>Name</th>
                         <td>{{$employee->name}}</td>
@@ -156,7 +156,7 @@
                     </tr>
                     <tr>
                         <td colspane="2">
-                            <label>Have you met the employee and discussed the performance feedback ?</label>
+                            <label>Have you met the student and discussed the performance feedback ?</label>
                         </td>
                         <td>
                             <select class="metemp" id="is_met_employee" name="is_met_employee" required {{'disabled'}}>

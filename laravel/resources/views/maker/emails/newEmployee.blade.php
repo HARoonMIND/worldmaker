@@ -3,7 +3,7 @@
 <div>
     <div>Dear {{ $employee_name }},</div>
     </br>
-    <div>You are successfully registered as an employee.</div>
+    <div>You are successfully registered as an student.</div>
     </br>
     <div>Credentials:</div>
     <div>Username - {{$emp_code}}</div>

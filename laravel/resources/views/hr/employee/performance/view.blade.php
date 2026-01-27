@@ -8,7 +8,7 @@
     if(!isset($_GET['id'])):?>
     <button class="btn btn-success btn-sm pull-right"
             data-toggle="modal"
-            onclick="openUrl('{{url(config('laraadmin.route'). '/hr/employee/viewOldPerformance')}}?id={{$employee->id}}')">
+            onclick="openUrl('{{url(config('laraadmin.route'). '/hr/student/viewOldPerformance')}}?id={{$employee->id}}')">
         <i class="fa fa-file-excel-o" aria-hidden="true"></i>
         {{'View Old Performance'}}
     </button>
@@ -23,7 +23,7 @@
                 <table class="table table-bordered">
                     <tbody>
                     <tr>
-                        <th>Employee Id</th>
+                        <th>Student Id</th>
                         <td>{{$employee->emp_code}}</td>
                         <th>Name</th>
                         <td>{{$employee->name}}</td>
@@ -48,9 +48,9 @@
     </div>-->
             <form id="performanceForm"
                   @if($is_manager_submit)
-                      action="{{url('/hr/employee/employeePerformanceSubmit')}}"
+                      action="{{url('/hr/student/employeePerformanceSubmit')}}"
                   @else
-                      action="{{url('/hr/employee/performanceSubmit')}}"
+                      action="{{url('/hr/student/performanceSubmit')}}"
                   @endif
                   method="POST"
                   autocomplete="off">
@@ -245,7 +245,7 @@
                         <th scope="col" class="text-center">
                             <h4>
                                 @if($is_manager_submit)
-                                    Employee Comments
+                                    Student Comments
                                 @else
                                     Comments
                                 @endif

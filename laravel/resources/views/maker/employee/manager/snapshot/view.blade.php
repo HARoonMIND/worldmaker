@@ -4,7 +4,7 @@
 @section("headerElems")
     <button class="btn btn-success btn-sm pull-right"
             data-toggle="modal"
-            onclick="openUrl('{{url(config('laraadmin.route'). '/hr/employee/viewOldSnapshot')}}?id={{$employee->id}}')">
+            onclick="openUrl('{{url(config('laraadmin.route'). '/hr/student/viewOldSnapshot')}}?id={{$employee->id}}')">
         <i class="fa fa-file-excel-o" aria-hidden="true"></i>
         {{'View Old Snapshots'}}
     </button>
@@ -18,7 +18,7 @@
                 <table class="table table-bordered">
                     <tbody>
                     <tr>
-                        <th>Employee Id</th>
+                        <th>Student Id</th>
                         <td>{{$employee->emp_code}}</td>
                         <th>Name</th>
                         <td>{{$employee->name}}</td>
@@ -40,7 +40,7 @@
                     </tbody>
                 </table>
             </div>
-            <form action="{{url('hr/employee/snapshotSubmit')}}" method="post" autocomplete="off">
+            <form action="{{url('hr/student/snapshotSubmit')}}" method="post" autocomplete="off">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="employee_id" value="{{$employee->id}}">
                 <table class="table w-100" id="objectivesTable">
@@ -155,7 +155,7 @@
                     </tr>
                     <tr>
                         <td colspane="2">
-                            <label>Have you met the employee and discussed the performance feedback ?</label>
+                            <label>Have you met the student and discussed the performance feedback ?</label>
                         </td>
                         <td>
                             <select class="metemp" id="is_met_employee" name="is_met_employee"

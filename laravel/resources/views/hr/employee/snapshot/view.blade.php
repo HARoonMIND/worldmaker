@@ -5,7 +5,7 @@
     <?php if(!isset($_GET['id'])):?>
     <button class="btn btn-success btn-sm pull-right"
             data-toggle="modal"
-            onclick="openUrl('{{url(config('laraadmin.route'). '/hr/employee/viewOldSnapshot')}}')">
+            onclick="openUrl('{{url(config('laraadmin.route'). '/hr/student/viewOldSnapshot')}}')">
         <i class="fa fa-file-excel-o" aria-hidden="true"></i>
         {{'View Old Snapshots'}}
     </button>
@@ -20,7 +20,7 @@
                 <table class="table table-bordered">
                     <tbody>
                         <tr>
-                            <th>Employee Id</th>
+                            <th>Student Id</th>
                             <td>{{$employee->emp_code}}</td>
                             <th>Name</th>
                             <td>{{$employee->name}}</td>
@@ -45,7 +45,7 @@
 </div>-->
 
 
-            <form action="{{url('hr/employee/snapshotSubmit')}}" method="post" autocomplete="off">
+            <form action="{{url('hr/student/snapshotSubmit')}}" method="post" autocomplete="off">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <table class="table w-100" id="objectivesTable">
                     <thead>

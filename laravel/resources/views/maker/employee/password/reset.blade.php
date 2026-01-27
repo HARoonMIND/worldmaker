@@ -8,7 +8,7 @@
     @include("hr.message")
     <div class="login-box">
         <div class="login-box-body">
-            <form action="{{ url('/hr/employee/resetPasswordSubmit') }}" method="post">
+            <form action="{{ url('/hr/student/resetPasswordSubmit') }}" method="post">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="token" value="{{$token}}">
                 <div class="form-group has-feedback">

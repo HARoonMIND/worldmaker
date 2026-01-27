@@ -5,15 +5,15 @@
 <body>
 
 <style>
-    .employee-info-wrapper {
+    .student-info-wrapper {
         border: 1px solid #333;
     }
 
-    .employee-info-inner-wrapper > tbody > tr > td, .employee-info-wrapper > tbody > tr > td, .objective-wrapper, .remarks-wrapper {
+    .student-info-inner-wrapper > tbody > tr > td, .student-info-wrapper > tbody > tr > td, .objective-wrapper, .remarks-wrapper {
         border: 1px solid #333 !important;
     }
 
-    table.employee-info-inner-wrapper {
+    table.student-info-inner-wrapper {
         border: 1px solid #333;
         margin-top: 10px;
         margin-bottom: 10px;
@@ -30,7 +30,7 @@
         width: 20%;
     }
 
-    .employee-info-wrapper table tr td:first-child {
+    .student-info-wrapper table tr td:first-child {
         font-weight: bold;
     }
 
@@ -43,12 +43,12 @@
         border-bottom: 2px solid #ddd;
     }
 
-    .objective-wrapper thead tr td, .remarks-wrapper thead tr td, .employee-info-wrapper thead tr td {
+    .objective-wrapper thead tr td, .remarks-wrapper thead tr td, .student-info-wrapper thead tr td {
         border: 1px solid #333 !important;
         font-weight: bold;
     }
 
-    .employee-info-inner-wrapper tr td {
+    .student-info-inner-wrapper tr td {
         font-size: 12px;
         padding-top: 5px !important;
         padding-bottom: 5px !important;
@@ -78,16 +78,16 @@
     </div>
     <div class="row">
         <div class="col-md-12">
-            <table class="table employee-info-wrapper">
+            <table class="table student-info-wrapper">
                 <thead>
                 <tr>
-                    <td align="center">Employee Information</td>
+                    <td align="center">Student Information</td>
                 </tr>
                 </thead>
                 <tbody>
                 <tr>
                     <td>
-                        <table class="employee-info-inner-wrapper table">
+                        <table class="student-info-inner-wrapper table">
                             <tr>
                                 <td>
                                     Name
@@ -98,7 +98,7 @@
                             </tr>
                             <tr>
                                 <td>
-                                    Employee Id
+                                    Student Id
                                 </td>
                                 <td>
                                     {{$employee->emp_code}}
@@ -213,7 +213,7 @@
                 <tr>
                     <td colspan="2">
                         <div class="question">
-                            <p style="font-weight:bold">Have you met and discussed the objectives with the employee?</p>
+                            <p style="font-weight:bold">Have you met and discussed the objectives with the student?</p>
                             <p><?php
 
                                         if(isset($employeeObjectivesComment['met_employee']) && $employeeObjectivesComment['met_employee'] == "1"){
@@ -247,7 +247,7 @@
             <table class="table remarks-wrapper">
                 <thead>
                 <tr>
-                    <td align="center">Employee Remarks</td>
+                    <td align="center">Student Remarks</td>
                 </tr>
                 </thead>
                 <tbody>

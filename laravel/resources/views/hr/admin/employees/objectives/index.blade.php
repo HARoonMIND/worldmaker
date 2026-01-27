@@ -31,12 +31,12 @@
         <i class="fa fa-file-excel-o" aria-hidden="true"></i>
         {{'Export Objective'}}
     </button>
-{{--Create new Route here Send email for Employee Complete Their Objectives--}}
+{{--Create new Route here Send email for Student Complete Their Objectives--}}
     <button class="btn btn-success btn-sm pull-right"
             data-toggle="modal"
             onclick="openUrl('{{url(config('laraadmin.adminRoute'). '/hr/admin/email-notification-objective-all')}}')">
         <i class="fa fa-file-excel-o" aria-hidden="true"></i>
-        {{'Send Notification To Employee'}}
+        {{'Send Notification To Student'}}
     </button>
 @endsection
 
@@ -99,7 +99,7 @@
         }
 
         function setObjective(empCode) {
-            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/employees/viewObjective')}}' + '/' + empCode;
+            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/students/viewObjective')}}' + '/' + empCode;
         }
 
         function unlockObjective(id, unlockLevel) {

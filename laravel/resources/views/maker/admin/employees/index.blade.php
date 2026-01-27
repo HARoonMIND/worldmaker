@@ -1,29 +1,29 @@
 @extends("la.layouts.app")
 
-@section("contentheader_title", "Employees")
+@section("contentheader_title", "Students")
 
 @section("headerElems")
     <button class="btn btn-success btn-sm pull-right"
             data-toggle="modal"
             onclick="openUrl('{{url(config('laraadmin.adminRoute'). '/hr/admin/exportEmployee')}}')">
         <i class="fa fa-file-excel-o" aria-hidden="true"></i>
-        {{'Export Employee'}}
+        {{'Export Student'}}
     </button>
     <button class="btn btn-success btn-sm pull-right"
             data-toggle="modal"
             onclick="openUrl('{{url(config('laraadmin.adminRoute'). '/hr/admin/importEmployee')}}')">
         <i class="fa fa-download" aria-hidden="true"></i>
-        {{'Import Employee'}}
+        {{'Import Student'}}
     </button>
     <button class="btn btn-success btn-sm pull-right"
             data-toggle="modal"
             onclick="openUrl('{{url(config('laraadmin.adminRoute'). '/hr/admin/addEmployee')}}')">
         <i class="fa fa-plus-square" aria-hidden="true"></i>
-        {{'Add New Employee'}}
+        {{'Add New Student'}}
     </button>
     <button class="btn btn-success btn-sm pull-right"
             data-toggle="modal"
-            onclick="openUrl('{{url(config('laraadmin.adminRoute'). '/hr/admin/employee/assign-manager')}}')">
+            onclick="openUrl('{{url(config('laraadmin.adminRoute'). '/hr/admin/student/assign-manager')}}')">
         <i class="fa fa-plus-square" aria-hidden="true"></i>
         {{' Assign Manager'}}
     </button>
@@ -98,11 +98,11 @@
         }
 
         function viewResponse(empCode) {
-            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/employees/viewPerformance')}}' + '/' + empCode;
+            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/students/viewPerformance')}}' + '/' + empCode;
         }
 
         function setObjective(empCode) {
-            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/employees/viewObjective')}}' + '/' + empCode;
+            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/students/viewObjective')}}' + '/' + empCode;
         }
 
         function unlockObjective(id, unlockLevel) {

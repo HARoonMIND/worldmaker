@@ -4,7 +4,7 @@
         <!-- User Account Menu -->
         <li class="user-menu username">
             <div>
-                <span class="hidden-xs">{{Auth::guard('employee')->user()->name}}</span>
+                <span class="hidden-xs">{{Auth::guard('student')->user()->name}}</span>
             </div>
         </li>
         <li class="user-menu sign-out">

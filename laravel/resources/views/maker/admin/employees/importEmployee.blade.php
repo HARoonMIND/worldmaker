@@ -1,12 +1,12 @@
 @extends("la.layouts.app")
 
 @section("contentheader_title")
-    {{'Import Employee'}}
+    {{'Import Student'}}
 @endsection
 
 @section("headerElems")
     <button class="btn btn-success btn-sm pull-right" data-toggle="modal"
-            onclick="openUrl('{{url(config('laraadmin.adminRoute'). '/hr/admin/employee/downloadSample')}}')">
+            onclick="openUrl('{{url(config('laraadmin.adminRoute'). '/hr/admin/student/downloadSample')}}')">
         <i class="fa fa-download" aria-hidden="true"></i>
         {{'Download Sample File'}}
     </button>
@@ -41,7 +41,7 @@
                         <div class="form-group">
                             {!! Form::submit( 'Submit', ['class'=>'btn btn-success']) !!}
                             <button class="btn btn-default pull-right"><a
-                                        href="{{ url(config('laraadmin.adminRoute') . '/hr/admin/employees') }}">Cancel</a>
+                                        href="{{ url(config('laraadmin.adminRoute') . '/hr/admin/students') }}">Cancel</a>
                             </button>
                         </div>
                     </form>

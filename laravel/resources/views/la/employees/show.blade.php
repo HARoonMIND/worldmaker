@@ -1,7 +1,7 @@
 @extends('la.layouts.app')
 
 @section('htmlheader_title')
-    Employee View
+    Student View
 @endsection
 
 
@@ -68,13 +68,13 @@
 
             </div>
             <div class="col-md-1 actions">
-                @la_access("Employees", "edit")
-                <a href="{{ url(config('laraadmin.adminRoute') . '/employees/'.$employee->id.'/edit') }}"
+                @la_access("Students", "edit")
+                <a href="{{ url(config('laraadmin.adminRoute') . '/students/'.$employee->id.'/edit') }}"
                    class="btn btn-xs btn-edit btn-default"><i class="fa fa-pencil"></i></a><br>
                 @endla_access
 
-                @la_access("Employees", "delete")
-                {{ Form::open(['route' => [config('laraadmin.adminRoute') . '.employees.destroy', $employee->id], 'method' => 'delete', 'style'=>'display:inline']) }}
+                @la_access("Students", "delete")
+                {{ Form::open(['route' => [config('laraadmin.adminRoute') . '.students.destroy', $employee->id], 'method' => 'delete', 'style'=>'display:inline']) }}
                 <button class="btn btn-default btn-delete btn-xs" type="submit"><i class="fa fa-times"></i></button>
                 {{ Form::close() }}
                 @endla_access
@@ -82,8 +82,8 @@
         </div>
 
         <ul data-toggle="ajax-tab" class="nav nav-tabs profile" role="tablist">
-            <li class=""><a href="{{ url(config('laraadmin.adminRoute') . '/employees') }}" data-toggle="tooltip"
-                            data-placement="right" title="Back to Employees"><i class="fa fa-chevron-left"></i></a></li>
+            <li class=""><a href="{{ url(config('laraadmin.adminRoute') . '/students') }}" data-toggle="tooltip"
+                            data-placement="right" title="Back to Students"><i class="fa fa-chevron-left"></i></a></li>
             <li class="active"><a role="tab" data-toggle="tab" class="active" href="#tab-info"
                                   data-target="#tab-info"><i class="fa fa-bars"></i> General Info</a></li>
             <li class=""><a role="tab" data-toggle="tab" href="#tab-timeline" data-target="#tab-timeline"><i

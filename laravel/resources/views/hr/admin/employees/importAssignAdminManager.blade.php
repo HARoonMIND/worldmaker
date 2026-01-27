@@ -22,7 +22,7 @@
                 <div class="col-md-8 col-md-offset-2">
                     <form method="POST"
                           autocomplete="off"
-                          action="{{url(config('laraadmin.adminRoute') . '/hr/admin/employee/import-assign-manager-submit')}}"
+                          action="{{url(config('laraadmin.adminRoute') . '/hr/admin/student/import-assign-manager-submit')}}"
                           id='user-add-form'
                           accept-charset="UTF-8"
                           enctype="multipart/form-data">
@@ -41,7 +41,7 @@
                         <div class="form-group">
                             {!! Form::submit( 'Submit', ['class'=>'btn btn-success']) !!}
                             <button class="btn btn-default pull-right"><a
-                                        href="{{ url(config('laraadmin.adminRoute') . '/hr/admin/employee') }}">Cancel</a>
+                                        href="{{ url(config('laraadmin.adminRoute') . '/hr/admin/student') }}">Cancel</a>
                             </button>
                         </div>
                     </form>

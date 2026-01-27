@@ -14,13 +14,13 @@
     <!-- Profile Section -->
     <div class="box">
         <div class="box-header">
-            <h3 class="box-title">Employee Profile</h3>
+            <h3 class="box-title">Student Profile</h3>
         </div>
         <div class="box-body">
             <div class="row">
                 <div class="col-md-4">
                     <div class="profile-item">
-                        <strong>Employee Id:</strong>
+                        <strong>Student Id:</strong>
                         <p>{{$employee->emp_code}}</p>
                     </div>
                 </div>

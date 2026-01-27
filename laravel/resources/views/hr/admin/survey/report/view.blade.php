@@ -1,6 +1,6 @@
 @extends("la.layouts.app")
 
-@section("contentheader_title", "Employees")
+@section("contentheader_title", "Students")
 
 @section("main-content")
     @include("hr.message")

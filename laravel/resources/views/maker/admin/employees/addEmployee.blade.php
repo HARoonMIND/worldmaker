@@ -4,7 +4,7 @@
     @if(isset($employee))
         {{$employee->name}}
     @else
-        {{'Add New Employee'}}
+        {{'Add New Student'}}
     @endif
 @endsection
 
@@ -22,7 +22,7 @@
                           id='user-add-form' accept-charset="UTF-8">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         <div class="form-group">
-                            <label for="name" class="form-control-label">Employee Id</label>
+                            <label for="name" class="form-control-label">Student Id</label>
                             <input type="text"
                                    class="form-control"
                                    name="emp_code"
@@ -31,11 +31,11 @@
                                    @else
                                        value=""
                                    @endif
-                                   placeholder="Enter Employee Id"
+                                   placeholder="Enter Student Id"
                                    required="">
                         </div>
                         <div class="form-group">
-                            <label for="name" class="form-control-label">Employee Name</label>
+                            <label for="name" class="form-control-label">Student Name</label>
                             <input type="text"
                                    class="form-control"
                                    name="name"
@@ -44,7 +44,7 @@
                                    @else
                                        value=""
                                    @endif
-                                   placeholder="Enter Employee Name"
+                                   placeholder="Enter Student Name"
                                    required="">
                         </div>
                         <div class="form-group">
@@ -196,7 +196,7 @@
                         <div class="form-group">
                             {!! Form::submit( 'Submit', ['class'=>'btn btn-success']) !!}
                             <button class="btn btn-default pull-right"><a
-                                        href="{{ url(config('laraadmin.adminRoute') . '/hr/admin/employees') }}">Cancel</a>
+                                        href="{{ url(config('laraadmin.adminRoute') . '/hr/admin/students') }}">Cancel</a>
                             </button>
                         </div>
                     </form>

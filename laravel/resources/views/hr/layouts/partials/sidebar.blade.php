@@ -1,7 +1,7 @@
 <?php
 $employeeController = new \App\Http\Controllers\Maker\StudentController();
-$currentEmployee = Auth::guard('employee')->user();
-if (strpos(Request::url(), '/hr/employee/performance') !== false) {
+$currentEmployee = Auth::guard('student')->user();
+if (strpos(Request::url(), '/hr/student/performance') !== false) {
 
 }
 
@@ -10,63 +10,63 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
     <section class="sidebar">
         <ul class="sidebar-menu">
             <li class="header">worldmakers.in</li>
-            <li <?php if (strpos(Request::url(), '/hr/employee/dashboard') !== false): ?> class="active" <?php endif; ?>>
-                <a href="{{ url('/hr/employee/dashboard') }}">
+            <li <?php if (strpos(Request::url(), '/hr/student/dashboard') !== false): ?> class="active" <?php endif; ?>>
+                <a href="{{ url('/hr/student/dashboard') }}">
                     <span>My Profile</span>
                 </a>
             </li>
-            <li <?php if (strpos(Request::url(), '/hr/employee/performance') !== false): ?> class="active" <?php endif; ?>>
-                <a href="{{ url('/hr/employee/performance') }}">
+            <li <?php if (strpos(Request::url(), '/hr/student/performance') !== false): ?> class="active" <?php endif; ?>>
+                <a href="{{ url('/hr/student/performance') }}">
                     <span>Performance evaluation</span>
                 </a>
             </li>
             @if($currentEmployee->is_manager == 1 && $currentEmployee->assign_cop_obj == 1)
-                <li <?php if (strpos(Request::url(), '/hr/employee/corporate-objectives') !== false): ?> class="active" <?php endif; ?>>
-                    <a href="{{ url( '/hr/employee/corporate-objectives') }}">
+                <li <?php if (strpos(Request::url(), '/hr/student/corporate-objectives') !== false): ?> class="active" <?php endif; ?>>
+                    <a href="{{ url( '/hr/student/corporate-objectives') }}">
                         <span>Corporate Objectives</span>
 
                     </a>
                 </li>
             @endif
-            <li <?php if (strpos(Request::url(), '/hr/employee/objective') !== false): ?> class="active" <?php endif; ?>>
-                <a href="{{ url('/hr/employee/objective') }}">
+            <li <?php if (strpos(Request::url(), '/hr/student/objective') !== false): ?> class="active" <?php endif; ?>>
+                <a href="{{ url('/hr/student/objective') }}">
                     <span>Set Objectives</span>
                 </a>
             </li>
 
-            <li <?php if (strpos(Request::url(), '/hr/employee/snapshot') !== false): ?> class="active" <?php endif; ?> >
-                <a href="{{ url('/hr/employee/snapshot') }}">
+            <li <?php if (strpos(Request::url(), '/hr/student/snapshot') !== false): ?> class="active" <?php endif; ?> >
+                <a href="{{ url('/hr/student/snapshot') }}">
                     <span>Performance Snapshot</span>
                 </a>
             </li>
             @if($employeeController->canAllowSurvey($currentEmployee))
-                <li <?php if (strpos(Request::url(), '/hr/employee/viewSurvey') !== false): ?> class="active" <?php endif; ?> >
-                    <a href="{{ url('/hr/employee/viewSurvey') }}">
+                <li <?php if (strpos(Request::url(), '/hr/student/viewSurvey') !== false): ?> class="active" <?php endif; ?> >
+                    <a href="{{ url('/hr/student/viewSurvey') }}">
                         <span>Survey</span>
                     </a>
                 </li>
             @endif
-            <li <?php if (strpos(Request::url(), '/hr/employee/evaluation') !== false): ?> class="active" <?php endif; ?>>
-                <a href="{{ url('/hr/employee/evaluation') }}">
+            <li <?php if (strpos(Request::url(), '/hr/student/evaluation') !== false): ?> class="active" <?php endif; ?>>
+                <a href="{{ url('/hr/student/evaluation') }}">
                     <span>Final Results</span>
                 </a>
             </li>
             @if($currentEmployee->is_manager)
-                <li <?php if (strpos(Request::url(), '/hr/employee/assignedEmployees') !== false): ?> class="active" <?php endif; ?>>
-                    <a href="{{ url('/hr/employee/assignedEmployees') }}">
-                        <span>Assigned Employees</span>
+                <li <?php if (strpos(Request::url(), '/hr/student/assignedEmployees') !== false): ?> class="active" <?php endif; ?>>
+                    <a href="{{ url('/hr/student/assignedEmployees') }}">
+                        <span>Assigned Students</span>
                     </a>
                 </li>
             @endif
-            <li <?php if (strpos(Request::url(), '/hr/employee/observation') !== false): ?> class="active" <?php endif; ?>>
-                <a href="{{ url('/hr/employee/observation') }}">
+            <li <?php if (strpos(Request::url(), '/hr/student/observation') !== false): ?> class="active" <?php endif; ?>>
+                <a href="{{ url('/hr/student/observation') }}">
                     <span>Observation</span>
                 </a>
             </li>
 
 
-            <li <?php if (strpos(Request::url(), '/hr/employee/changePassword') !== false): ?> class="active" <?php endif; ?>>
-                <a href="{{ url('/hr/employee/changePassword') }}">
+            <li <?php if (strpos(Request::url(), '/hr/student/changePassword') !== false): ?> class="active" <?php endif; ?>>
+                <a href="{{ url('/hr/student/changePassword') }}">
                     <span>Change Password</span>
                 </a>
             </li>

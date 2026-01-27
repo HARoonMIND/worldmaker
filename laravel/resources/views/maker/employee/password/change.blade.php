@@ -13,7 +13,7 @@
         <div class="box-body">
             <div class="row">
                 <div class="col-md-8 col-md-offset-2">
-                    <form method="POST" autocomplete="off" action="{{url('/hr/employee/changePasswordSubmit')}}"
+                    <form method="POST" autocomplete="off" action="{{url('/hr/student/changePasswordSubmit')}}"
                           accept-charset="UTF-8">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         <div class="form-group">

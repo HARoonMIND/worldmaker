@@ -1,14 +1,14 @@
 @extends("la.layouts.app")
 
 @section("contentheader_title")
-    <a href="{{ url(config('laraadmin.adminRoute') . '/employees') }}">Employees</a> :
+    <a href="{{ url(config('laraadmin.adminRoute') . '/students') }}">Students</a> :
 @endsection
 @section("contentheader_description", $employee->$view_col)
-@section("section", "Employees")
-@section("section_url", url(config('laraadmin.adminRoute') . '/employees'))
+@section("section", "Students")
+@section("section_url", url(config('laraadmin.adminRoute') . '/students'))
 @section("sub_section", "Edit")
 
-@section("htmlheader_title", "Employee Edit : ".$employee->$view_col)
+@section("htmlheader_title", "Student Edit : ".$employee->$view_col)
 
 @section("main-content")
 
@@ -29,7 +29,7 @@
         <div class="box-body">
             <div class="row">
                 <div class="col-md-8 col-md-offset-2">
-                    {!! Form::model($employee, ['route' => [config('laraadmin.adminRoute') . '.employees.update', $employee->id ], 'method'=>'PUT', 'id' => 'employee-edit-form']) !!}
+                    {!! Form::model($employee, ['route' => [config('laraadmin.adminRoute') . '.students.update', $employee->id ], 'method'=>'PUT', 'id' => 'student-edit-form']) !!}
                     @la_form($module)
 
                     {{--
@@ -68,7 +68,7 @@
                     <div class="form-group">
                         {!! Form::submit( 'Update', ['class'=>'btn btn-success']) !!}
                         <button class="btn btn-default pull-right"><a
-                                    href="{{ url(config('laraadmin.adminRoute') . '/employees') }}">Cancel</a></button>
+                                    href="{{ url(config('laraadmin.adminRoute') . '/students') }}">Cancel</a></button>
                     </div>
                     {!! Form::close() !!}
 
@@ -82,7 +82,7 @@
 @push('scripts')
     <script>
         $(function () {
-            $("#employee-edit-form").validate({});
+            $("#student-edit-form").validate({});
         });
     </script>
 @endpush

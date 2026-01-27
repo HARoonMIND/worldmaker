@@ -85,7 +85,7 @@
         }
 
         function setObjective(empCode) {
-            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/employees/viewObjective')}}' + '/' + empCode;
+            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/students/viewObjective')}}' + '/' + empCode;
         }
 
         function unlockObjective(id, unlockLevel) {

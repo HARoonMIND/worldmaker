@@ -11,7 +11,7 @@
                 <table class="table table-bordered">
                     <tbody>
                     <tr>
-                        <th>Employee Id</th>
+                        <th>Student Id</th>
                         <td>{{$employee->emp_code}}</td>
                         <th>Name</th>
                         <td>{{$employee->name}}</td>
@@ -37,7 +37,7 @@
 
             <?php foreach($employeeObservations as $observation): ?>
             <h3><?php //echo 'List Name- '. $observation['name'];  ?></h3>
-            <form onsubmit="return validate(this);" action="{{url('hr/employee/observationSubmit')}}" method="post"
+            <form onsubmit="return validate(this);" action="{{url('hr/student/observationSubmit')}}" method="post"
                   autocomplete="off">
                 <table class="table w-100" id="observationTable">
                     <thead>

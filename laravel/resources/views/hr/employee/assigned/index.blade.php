@@ -1,6 +1,6 @@
 @extends("hr.layouts.app")
 
-@section("contentheader_title", "Assigned Employees")
+@section("contentheader_title", "Assigned Students")
 
 @section("main-content")
     @include("hr.message")
@@ -43,7 +43,7 @@
             $("#example1").DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ url('/hr/employee/employee_data_ajax') }}",
+                ajax: "{{ url('/hr/student/employee_data_ajax') }}",
                 language: {
                     lengthMenu: "_MENU_",
                     search: "_INPUT_",
@@ -57,19 +57,19 @@
         });
 
         function viewResponse(id) {
-            window.location.href = '{{url('/hr/employee/viewPerformance')}}' + '/' + id;
+            window.location.href = '{{url('/hr/student/viewPerformance')}}' + '/' + id;
         }
 
         function viewSnapshot(id) {
-            window.location.href = '{{url('/hr/employee/viewSnapshot')}}' + '/' + id;
+            window.location.href = '{{url('/hr/student/viewSnapshot')}}' + '/' + id;
         }
 
         function setObjective(id) {
-            window.location.href = '{{url('/hr/employee/viewObjective')}}' + '/' + id;
+            window.location.href = '{{url('/hr/student/viewObjective')}}' + '/' + id;
         }
 
         function setObservation(id) {
-            window.location.href = '{{url('/hr/employee/viewObservation')}}' + '/' + id;
+            window.location.href = '{{url('/hr/student/viewObservation')}}' + '/' + id;
         }
     </script>
 @endpush

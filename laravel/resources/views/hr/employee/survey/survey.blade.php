@@ -18,7 +18,7 @@ $maxRowCount = 20;
                 <table class="table table-bordered">
                     <tbody>
                     <tr>
-                        <th>Employee Id</th>
+                        <th>Student Id</th>
                         <td>{{$employee->emp_code}}</td>
                         <th>Name</th>
                         <td>{{$employee->name}}</td>
@@ -44,7 +44,7 @@ $maxRowCount = 20;
                     </tbody>
                 </table>
             </div>
-            <form action="{{url('hr/employee/surveySubmit')}}" method="POST" autocomplete="off" accept-charset="UTF-8">
+            <form action="{{url('hr/student/surveySubmit')}}" method="POST" autocomplete="off" accept-charset="UTF-8">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <table class="table w-100" id="surveyTable">
                     <thead>

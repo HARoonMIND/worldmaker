@@ -14,14 +14,14 @@
             <!-- Optionally, you can add icons to the links -->
             <!-- HR Management Menues Start -->
             @if(count($allowedResource) == 9)
-                <li <?php if (strpos(Request::url(),'/hr/admin/employees') !== false):?> class="active" <?php endif; ?>>
-                    <a href="{{ url(config('laraadmin.adminRoute') . '/hr/admin/employees') }}">
+                <li <?php if (strpos(Request::url(),'/hr/admin/students') !== false):?> class="active" <?php endif; ?>>
+                    <a href="{{ url(config('laraadmin.adminRoute') . '/hr/admin/students') }}">
                         <i class='fa fa-users'></i>
-                        <span>All Employees</span>
+                        <span>All Students</span>
                     </a>
                 </li>
 
-                <li <?php if (strpos(Request::url(), '/hr/admin/employees') !== false): ?> class="active" <?php endif; ?>>
+                <li <?php if (strpos(Request::url(), '/hr/admin/students') !== false): ?> class="active" <?php endif; ?>>
                     <a href="{{ url(config('laraadmin.adminRoute') . '/hr/admin/corporate-objectives') }}">
                         <i class='fa fa-list'></i>
                         <span>Corporate Objectives</span>

@@ -1,9 +1,9 @@
 <html>
 <body>
 <div>
-    <div>Employee with following details has submitted the survey,</div>
+    <div>Student with following details has submitted the survey,</div>
     </br>
-    <div>Employee Id: {{$emp_code}}</div>
+    <div>Student Id: {{$emp_code}}</div>
     </br>
     <div>Name: {{$employee_name}}</div>
     </br></br>

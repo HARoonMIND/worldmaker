@@ -11,7 +11,7 @@
                 <table class="table table-bordered">
                     <tbody>
                     <tr>
-                        <th>Employee Id</th>
+                        <th>Student Id</th>
                         <td>{{$employee->emp_code}}</td>
                         <th>Name</th>
                         <td>{{$employee->name}}</td>
@@ -36,7 +36,7 @@
             @if ($objectivesSubmittedby == 0)
                 <legend style="color: red;">* Total weight of all the objectives must be 100%.</legend>
             @endif
-            <form action="{{url('hr/employee/objectiveSubmit')}}" method="post" autocomplete="off">
+            <form action="{{url('hr/student/objectiveSubmit')}}" method="post" autocomplete="off">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="emp_code" value="{{$employee->emp_code}}">
                 <table class="table w-100" id="objectivesTable">
@@ -165,7 +165,7 @@
                     <tr>
                         <th scope="col" class="text-center">
                             <h4>
-                                Employee Comments
+                                Student Comments
                             </h4>
                         </th>
                         <th scope="col" colspan="2">
@@ -205,7 +205,7 @@
                     </tr>
                     <tr>
                         <td colspane="2">
-                            <label>Have you met the employee and discussed these objectives?</label>
+                            <label>Have you met the student and discussed these objectives?</label>
                         </td>
                         <td>
                             <select class="metemp" id="met_employee" name="met_employee"

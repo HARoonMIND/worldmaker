@@ -66,7 +66,7 @@
             $("#example1").DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ url( 'hr/employee/corporate_obj_data_ajax') }}",
+                ajax: "{{ url( 'hr/student/corporate_obj_data_ajax') }}",
                 language: {
                     lengthMenu: "_MENU_",
                     search: "_INPUT_",

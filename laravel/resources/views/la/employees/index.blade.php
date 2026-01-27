@@ -1,14 +1,14 @@
 @extends("la.layouts.app")
 
-@section("contentheader_title", "Employees")
-@section("contentheader_description", "employees listing")
-@section("section", "Employees")
+@section("contentheader_title", "Students")
+@section("contentheader_description", "students listing")
+@section("section", "Students")
 @section("sub_section", "Listing")
-@section("htmlheader_title", "Employees Listing")
+@section("htmlheader_title", "Students Listing")
 
 @section("headerElems")
-    @la_access("Employees", "create")
-    <button class="btn btn-success btn-sm pull-right" data-toggle="modal" data-target="#AddModal">Add Employee</button>
+    @la_access("Students", "create")
+    <button class="btn btn-success btn-sm pull-right" data-toggle="modal" data-target="#AddModal">Add Student</button>
     @endla_access
 @endsection
 
@@ -45,16 +45,16 @@
         </div>
     </div>
 
-    @la_access("Employees", "create")
+    @la_access("Students", "create")
     <div class="modal fade" id="AddModal" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
                                 aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title" id="myModalLabel">Add Employee</h4>
+                    <h4 class="modal-title" id="myModalLabel">Add Student</h4>
                 </div>
-                {!! Form::open(['action' => 'LA\EmployeesController@store', 'id' => 'employee-add-form']) !!}
+                {!! Form::open(['action' => 'LA\EmployeesController@store', 'id' => 'student-add-form']) !!}
                 <div class="modal-body">
                     <div class="box-body">
                         @la_form($module)
@@ -122,7 +122,7 @@
                 columnDefs: [{orderable: false, targets: [-1]}],
                 @endif
             });
-            $("#employee-add-form").validate({});
+            $("#student-add-form").validate({});
         });
     </script>
 @endpush

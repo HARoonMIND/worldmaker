@@ -27,7 +27,7 @@
             data-toggle="modal"
             onclick="openUrl('{{url(config('laraadmin.adminRoute'). '/hr/admin/corporate-obj/assignEmployee')}}')">
         <i class="fa fa-plus-square" aria-hidden="true"></i>
-        {{'Bulk Employees Objective'}}
+        {{'Bulk Students Objective'}}
     </button>
 @endsection
 
@@ -96,11 +96,11 @@
 
 
         function viewResponse(empCode) {
-            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/employees/viewPerformance')}}' + '/' + empCode;
+            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/students/viewPerformance')}}' + '/' + empCode;
         }
 
         function setObjective(empCode) {
-            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/employees/viewObjective')}}' + '/' + empCode;
+            window.location.href = '{{url(config('laraadmin.adminRoute') . '/hr/admin/students/viewObjective')}}' + '/' + empCode;
         }
 
         function unlockObjective(id, unlockLevel) {

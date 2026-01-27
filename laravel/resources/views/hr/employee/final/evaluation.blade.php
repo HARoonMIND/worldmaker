@@ -14,7 +14,7 @@
                 <table class="table table-bordered text-center">
                     <tbody>
                     <tr>
-                        <th>Employee Id</th>
+                        <th>Student Id</th>
                         <td>{{$employee->emp_code}}</td>
                         <th>Name</th>
                         <td>{{$employee->name}}</td>
@@ -91,7 +91,7 @@
                     @endif
                 </table>
                 <form id="appeal-form"
-                      action="{{url('/hr/employee/appealSubmit')}}"
+                      action="{{url('/hr/student/appealSubmit')}}"
                       method="POST"
                       enctype="multipart/form-data"
                       autocomplete="off"
@@ -156,7 +156,7 @@
 
         function acknowledgeSubmit() {
             $('.acknowledge-button').attr('disabled', true);
-            window.location.href = '{{url('/hr/employee/acknowledgeSubmit')}}';
+            window.location.href = '{{url('/hr/student/acknowledgeSubmit')}}';
         }
     </script>
 @endpush

@@ -20,7 +20,7 @@ $pieChartUtilizedColor = 'blue';
                 <table class="table table-bordered">
                     <tbody>
                     <tr>
-                        <th>Name of Employee</th>
+                        <th>Name of Student</th>
                         <td class="text-center">{{$employee->name}}</td>
                         <th>Company/BU</th>
                         <td class="text-center">{{$employee->company_bu}}</td>

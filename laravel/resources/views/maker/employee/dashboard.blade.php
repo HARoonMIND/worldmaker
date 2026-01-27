@@ -7,20 +7,20 @@
 @section("main-content")
 
     @include("hr.message")
-    <!-- Font Awesome 4.7 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-          integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw=="
-          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+    <!-- Bootstrap Icons (Free) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
     <!-- Profile Section -->
     <div class="box">
         <div class="box-header">
-            <h3 class="box-title">Employee Profile</h3>
+            <h3 class="box-title">Student Profile</h3>
         </div>
         <div class="box-body">
             <div class="row">
                 <div class="col-md-4">
                     <div class="profile-item">
-                        <strong>Employee Id:</strong>
+                        <strong>Student Id:</strong>
                         <p>{{$employee->emp_code}}</p>
                     </div>
                 </div>
@@ -92,7 +92,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-building fa-3x"></i>
+                            <i class="bi bi-buildings" style="font-size: 3rem;"></i>
                         </div>
                         <p>Other<br>Companies</p>
                     </a>
@@ -100,7 +100,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-hard-hat fa-3x"></i>
+                            <i class="bi bi-person-badge" style="font-size: 3rem;"></i>
                         </div>
                         <p>Contractors</p>
                     </a>
@@ -108,7 +108,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-hammer fa-3x"></i>
+                            <i class="bi bi-hammer" style="font-size: 3rem;"></i>
                         </div>
                         <p>Builders</p>
                     </a>
@@ -116,7 +116,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-clipboard-check fa-3x"></i>
+                            <i class="bi bi-clipboard-check" style="font-size: 3rem;"></i>
                         </div>
                         <p>Valuers</p>
                     </a>
@@ -124,7 +124,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-pencil-ruler fa-3x"></i>
+                            <i class="bi bi-pencil-square" style="font-size: 3rem;"></i>
                         </div>
                         <p>Designers &<br>Planners</p>
                     </a>
@@ -132,7 +132,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-file-invoice-dollar fa-3x"></i>
+                            <i class="bi bi-file-earmark-text" style="font-size: 3rem;"></i>
                         </div>
                         <p>Tender</p>
                     </a>
@@ -142,7 +142,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6 col-md-offset-3">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-handshake fa-3x"></i>
+                            <i class="bi bi-house-door" style="font-size: 3rem;"></i>
                         </div>
                         <p>Property<br>Dealers</p>
                     </a>
@@ -150,7 +150,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-recycle fa-3x"></i>
+                            <i class="bi bi-three-dots" style="font-size: 3rem;"></i>
                         </div>
                         <p>Other</p>
                     </a>
@@ -169,7 +169,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-tools fa-3x"></i>
+                            <i class="bi bi-tools" style="font-size: 3rem;"></i>
                         </div>
                         <p>Machinery /<br>Tools</p>
                     </a>
@@ -177,7 +177,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-th fa-3x"></i>
+                            <i class="bi bi-grid-3x3" style="font-size: 3rem;"></i>
                         </div>
                         <p>Tiles</p>
                     </a>
@@ -185,7 +185,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-wrench fa-3x"></i>
+                            <i class="bi bi-wrench" style="font-size: 3rem;"></i>
                         </div>
                         <p>Plumbing<br>Accessories</p>
                     </a>
@@ -193,7 +193,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-tint fa-3x"></i>
+                            <i class="bi bi-droplet" style="font-size: 3rem;"></i>
                         </div>
                         <p>Water Tank<br>& Pipes</p>
                     </a>
@@ -201,7 +201,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-plug fa-3x"></i>
+                            <i class="bi bi-plug" style="font-size: 3rem;"></i>
                         </div>
                         <p>Electric<br>Fitting</p>
                     </a>
@@ -209,7 +209,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-tv fa-3x"></i>
+                            <i class="bi bi-tv" style="font-size: 3rem;"></i>
                         </div>
                         <p>Electronics</p>
                     </a>
@@ -219,7 +219,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-cubes fa-3x"></i>
+                            <i class="bi bi-bricks" style="font-size: 3rem;"></i>
                         </div>
                         <p>Building<br>Materials</p>
                     </a>
@@ -227,7 +227,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-window-maximize fa-3x"></i>
+                            <i class="bi bi-window" style="font-size: 3rem;"></i>
                         </div>
                         <p>Shuttering</p>
                     </a>
@@ -235,7 +235,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-paint-brush fa-3x"></i>
+                            <i class="bi bi-paint-bucket" style="font-size: 3rem;"></i>
                         </div>
                         <p>Paints</p>
                     </a>
@@ -243,7 +243,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-couch fa-3x"></i>
+                            <i class="bi bi-chair" style="font-size: 3rem;"></i>
                         </div>
                         <p>Furnitures</p>
                     </a>
@@ -251,7 +251,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-utensils fa-3x"></i>
+                            <i class="bi bi-cup-straw" style="font-size: 3rem;"></i>
                         </div>
                         <p>Kitchen<br>Accessories</p>
                     </a>
@@ -259,7 +259,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-leaf fa-3x"></i>
+                            <i class="bi bi-flower1" style="font-size: 3rem;"></i>
                         </div>
                         <p>Interior<br>(objects)</p>
                     </a>
@@ -269,7 +269,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-gem fa-3x"></i>
+                            <i class="bi bi-gem" style="font-size: 3rem;"></i>
                         </div>
                         <p>Marble/Stone</p>
                     </a>
@@ -277,7 +277,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-seedling fa-3x"></i>
+                            <i class="bi bi-tree" style="font-size: 3rem;"></i>
                         </div>
                         <p>Gardening</p>
                     </a>
@@ -285,7 +285,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-lightbulb fa-3x"></i>
+                            <i class="bi bi-lightbulb" style="font-size: 3rem;"></i>
                         </div>
                         <p>Fancy Light</p>
                     </a>
@@ -293,7 +293,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-door-open fa-3x"></i>
+                            <i class="bi bi-door-open" style="font-size: 3rem;"></i>
                         </div>
                         <p>Gate/grills</p>
                     </a>
@@ -301,7 +301,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-square fa-3x"></i>
+                            <i class="bi bi-square-fill" style="font-size: 3rem;"></i>
                         </div>
                         <p>Carpets/Foam</p>
                     </a>
@@ -309,7 +309,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-tent fa-3x"></i>
+                            <i class="bi bi-house" style="font-size: 3rem;"></i>
                         </div>
                         <p>Tin/Fibers</p>
                     </a>
@@ -319,7 +319,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-bars fa-3x"></i>
+                            <i class="bi bi-layers" style="font-size: 3rem;"></i>
                         </div>
                         <p>Ceiling/POP</p>
                     </a>
@@ -327,7 +327,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-cut fa-3x"></i>
+                            <i class="bi bi-scissors" style="font-size: 3rem;"></i>
                         </div>
                         <p>Curtain /<br>Door / Win...</p>
                     </a>
@@ -335,7 +335,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-fire fa-3x"></i>
+                            <i class="bi bi-fire" style="font-size: 3rem;"></i>
                         </div>
                         <p>Gas<br>accessorie</p>
                     </a>
@@ -343,7 +343,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-mobile-alt fa-3x"></i>
+                            <i class="bi bi-phone" style="font-size: 3rem;"></i>
                         </div>
                         <p>Glass<br>accessorie</p>
                     </a>
@@ -351,7 +351,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-solar-panel fa-3x"></i>
+                            <i class="bi bi-brightness-high" style="font-size: 3rem;"></i>
                         </div>
                         <p>Solar<br>light/tank</p>
                     </a>
@@ -359,7 +359,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-industry fa-3x"></i>
+                            <i class="bi bi-building" style="font-size: 3rem;"></i>
                         </div>
                         <p>Iron/Steel</p>
                     </a>
@@ -369,7 +369,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-image fa-3x"></i>
+                            <i class="bi bi-image" style="font-size: 3rem;"></i>
                         </div>
                         <p>Wallpapers</p>
                     </a>
@@ -377,7 +377,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-door-closed fa-3x"></i>
+                            <i class="bi bi-door-closed" style="font-size: 3rem;"></i>
                         </div>
                         <p>Door /<br>Windows</p>
                     </a>
@@ -385,7 +385,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-water fa-3x"></i>
+                            <i class="bi bi-water" style="font-size: 3rem;"></i>
                         </div>
                         <p>Water Pump</p>
                     </a>
@@ -393,7 +393,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-shield-alt fa-3x"></i>
+                            <i class="bi bi-shield-check" style="font-size: 3rem;"></i>
                         </div>
                         <p>Security<br>accessories</p>
                     </a>
@@ -401,7 +401,7 @@
                 <div class="col-md-2 col-sm-4 col-xs-6 col-md-offset-3">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="fa fa-recycle fa-3x"></i>
+                            <i class="bi bi-grid" style="font-size: 3rem;"></i>
                         </div>
                         <p>Others</p>
                     </a>
@@ -458,12 +458,17 @@
             border-color: #3c8dbc;
         }
 
+        .dashboard-card:hover .icon-box i {
+            color: #3c8dbc;
+        }
+
         .icon-box {
             margin-bottom: 10px;
         }
 
         .icon-box i {
-            color: #333;
+            color: #555;
+            transition: color 0.3s;
         }
 
         .dashboard-card p {

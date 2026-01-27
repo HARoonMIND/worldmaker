@@ -35,9 +35,9 @@
     <script src="{{ asset('la-assets/plugins/datatables/datatables.min.js') }}"></script>
     <script>
         $(function () {
-            var ajaxUrl = "{{ url(config('laraadmin.route') . '/hr/employee/old_snapshot_report_data_ajax') }}";
+            var ajaxUrl = "{{ url(config('laraadmin.route') . '/hr/student/old_snapshot_report_data_ajax') }}";
             <?php if(isset($_GET['id'])):?>
-            var ajaxUrl = "{{ url(config('laraadmin.route') . '/hr/employee/old_snapshot_report_data_ajax') }}?id={{$_GET['id']}}";
+            var ajaxUrl = "{{ url(config('laraadmin.route') . '/hr/student/old_snapshot_report_data_ajax') }}?id={{$_GET['id']}}";
             <?php endif;?>
 
             $("#example1").DataTable({

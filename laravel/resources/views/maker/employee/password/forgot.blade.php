@@ -12,7 +12,7 @@
             <p class="login-box-msg"><img src="https://img0cf.b8cdn.com/images/logo/14/1853414_20161121130049.png"
                                           alt="Blue Group"></p>
             <p>Enter your registered email address to reset password.</p>
-            <form action="{{ url('/hr/employee/forgotPasswordSubmit') }}" method="post">
+            <form action="{{ url('/hr/student/forgotPasswordSubmit') }}" method="post">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <div class="form-group has-feedback">
                     <input type="email" required class="form-control" placeholder="Enter Email Address" name="email"/>
