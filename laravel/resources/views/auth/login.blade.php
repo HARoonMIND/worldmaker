@@ -19,8 +19,10 @@
         @endif
 
         <div class="login-box-body">
-            <p class="login-box-msg"><img src="https://img0cf.b8cdn.com/images/logo/14/1853414_20161121130049.png"
-                                          alt="Blue Group"></p>
+            <p class="login-box-msg">
+                <img src="https://worldmakers.in/wp-content/uploads/2021/12/WORLD-MAKERS.png"
+                                          alt="World Makers">
+            </p>
             <form action="{{ url('admin/login') }}" method="post">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <div class="form-group has-feedback">
