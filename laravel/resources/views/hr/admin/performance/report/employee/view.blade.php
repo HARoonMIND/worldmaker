@@ -10,7 +10,7 @@
                 <table class="table table-bordered">
                     <tbody>
                     <tr>
-                        <th>Student Id</th>
+                        <th>employee Id</th>
                         <td>{{$employee->emp_code}}</td>
                         <th>Name</th>
                         <td>{{$employee->name}}</td>
@@ -40,9 +40,9 @@
             </div>
             <form id="performanceForm"
                   @if($is_manager_submit)
-                      action="{{url(config('laraadmin.adminRoute') . '/hr/student/employeePerformanceSubmit')}}"
+                      action="{{url(config('laraadmin.adminRoute') . '/hr/employee/employeePerformanceSubmit')}}"
                   @else
-                      action="{{url(config('laraadmin.adminRoute') . '/hr/student/performanceSubmit')}}"
+                      action="{{url(config('laraadmin.adminRoute') . '/hr/employee/performanceSubmit')}}"
                   @endif
                   method="POST"
                   autocomplete="off">
@@ -246,7 +246,7 @@
                             <th scope="col" class="text-center">
                                 <h4>
                                     @if($is_manager_submit)
-                                        Student Comments
+                                        employee Comments
                                     @else
                                         Comments
                                     @endif

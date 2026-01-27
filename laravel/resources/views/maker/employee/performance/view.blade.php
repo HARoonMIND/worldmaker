@@ -48,9 +48,9 @@
     </div>-->
             <form id="performanceForm"
                   @if($is_manager_submit)
-                      action="{{url('/hr/student/employeePerformanceSubmit')}}"
+                      action="{{url('/hr/employee/employeePerformanceSubmit')}}"
                   @else
-                      action="{{url('/hr/student/performanceSubmit')}}"
+                      action="{{url('/hr/employee/performanceSubmit')}}"
                   @endif
                   method="POST"
                   autocomplete="off">

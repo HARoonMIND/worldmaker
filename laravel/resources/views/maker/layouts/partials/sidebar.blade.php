@@ -1,7 +1,7 @@
 <?php
 $employeeController = new \App\Http\Controllers\Maker\StudentController();
-$currentEmployee = Auth::guard('student')->user();
-if (strpos(Request::url(), '/hr/student/performance') !== false) {
+$currentEmployee = Auth::guard('employee')->user();
+if (strpos(Request::url(), '/hr/employee/performance') !== false) {
 
 }
 
@@ -15,8 +15,8 @@ if (strpos(Request::url(), '/hr/student/performance') !== false) {
                     <span>My Profile</span>
                 </a>
             </li>
-            <li <?php if (strpos(Request::url(), '/hr/student/performance') !== false): ?> class="active" <?php endif; ?>>
-                <a href="{{ url('/hr/student/performance') }}">
+            <li <?php if (strpos(Request::url(), '/hr/employee/performance') !== false): ?> class="active" <?php endif; ?>>
+                <a href="{{ url('/hr/employee/performance') }}">
                     <span>Performance evaluation</span>
                 </a>
             </li>

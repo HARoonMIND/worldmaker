@@ -42,7 +42,7 @@
                   @if($is_manager_submit)
                       action="{{url(config('laraadmin.adminRoute') . '/hr/student/employeePerformanceSubmit')}}"
                   @else
-                      action="{{url(config('laraadmin.adminRoute') . '/hr/student/performanceSubmit')}}"
+                      action="{{url(config('laraadmin.adminRoute') . '/hr/employee/performanceSubmit')}}"
                   @endif
                   method="POST"
                   autocomplete="off">
@@ -246,7 +246,7 @@
                             <th scope="col" class="text-center">
                                 <h4>
                                     @if($is_manager_submit)
-                                        Student Comments
+                                        employee Comments
                                     @else
                                         Comments
                                     @endif

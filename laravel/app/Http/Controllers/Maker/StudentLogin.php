@@ -28,7 +28,7 @@ namespace App\Http\Controllers\Maker;
 		 *
 		 * @var string
 		 */
-		protected $redirectTo = 'maker/student/dashboard';
+		protected $redirectTo = 'hr/employee/dashboard';
 
 		protected $username = 'emp_code';
 
