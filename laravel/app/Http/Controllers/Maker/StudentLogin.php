@@ -18,7 +18,7 @@ class StudentLogin extends Controller
      */
     protected $redirectTo = 'hr/employee/dashboard';
 
-    protected $username = 'emp_code';   // 👈 important
+    //   protected $username = 'emp_code';   // 👈 important
 
     protected $guard = 'student';
 
@@ -53,6 +53,8 @@ class StudentLogin extends Controller
             'password' => $request->password,
             'status' => 1
         ];
+
+
     }
 
     public function login(Request $request)
@@ -64,10 +66,10 @@ class StudentLogin extends Controller
         ]);
 
         // Determine if login is email or emp_code
-        $loginField = filter_var($request->input('emp_code'), FILTER_VALIDATE_EMAIL) ? 'email' : 'emp_code';
+        $loginField = filter_var($request->input('emp_code'), FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
         // Attempt to log the user in
-        if (Auth::guard('employee')->attempt([
+        if (Auth::guard('student')->attempt([
             $loginField => $request->input('emp_code'),
             'password' => $request->input('password')
         ], $request->has('remember'))) {
