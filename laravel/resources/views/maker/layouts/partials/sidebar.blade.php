@@ -34,6 +34,12 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                 </a>
             </li>
 
+            <li>
+                <a href="{{ route('students.index') }}">
+                    <i class="fa fa-users"></i> <span>Students</span>
+                </a>
+            </li>
+
             <li <?php if (strpos(Request::url(), '/hr/student/snapshot') !== false): ?> class="active" <?php endif; ?> >
                 <a href="{{ url('/hr/student/snapshot') }}">
                     <span>Performance Snapshot</span>

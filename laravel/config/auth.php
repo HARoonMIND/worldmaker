@@ -40,7 +40,10 @@
 				'driver' => 'session',
 				'provider' => 'users',
 			],
-
+            'student' => [
+                'driver' => 'session',
+                'provider' => 'students',
+            ],
 			'employee' => [
 				'driver' => 'session',
 				'provider' => 'employees',
@@ -79,6 +82,10 @@
 				'driver' => 'eloquent',
 				'model' => App\Employee::class,
 			],
+            'students' => [
+                'driver' => 'eloquent',
+                'model' => App\Models\Student::class,
+            ],
 
 			// 'users' => [
 			//     'driver' => 'database',

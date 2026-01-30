@@ -353,14 +353,15 @@
                 {{ csrf_field() }}
 
                 <div class="form-group">
-                    <label for="emp_code" class="form-label">User Name</label>
+                    <label for="emp_code" class="form-label">Employee Code</label>
                     <input type="text"
                            id="emp_code"
                            name="emp_code"
                            class="form-control"
-                           placeholder="Enter your student ID"
+                           placeholder="Enter your employee code"
                            value="{{ old('emp_code') }}"
-                           required>
+                           required
+                           autofocus>
                 </div>
 
                 <div class="form-group">

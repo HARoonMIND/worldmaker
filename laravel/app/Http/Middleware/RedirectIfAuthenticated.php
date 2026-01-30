@@ -19,7 +19,7 @@
 		public function handle($request, Closure $next, $guard = null)
 		{
 			if (Auth::guard($guard)->check()) {
-				if ($guard == 'employee') {
+                if ($guard == 'student') {
 					return redirect('hr/employee/dashboard');
 				}
 				return redirect('/');

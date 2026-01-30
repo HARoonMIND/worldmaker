@@ -26,7 +26,7 @@
             <form action="{{ url('admin/login') }}" method="post">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <div class="form-group has-feedback">
-                    <input type="text" class="form-control" placeholder="Username" name="username"/>
+                    <input type="text" class="form-control" placeholder="Email or Username" name="login"/>
                     <span class="glyphicon glyphicon-user form-control-feedback"></span>
                 </div>
                 <div class="form-group has-feedback">
