@@ -16,71 +16,111 @@
         <div class="box-header">
             <h3 class="box-title">Student Profile</h3>
         </div>
+
         <div class="box-body">
+
+            {{-- Profile Photo --}}
             <div class="row">
-                <div class="col-md-4">
-                    <div class="profile-item">
-                        <strong>Student Id:</strong>
-                        <p>{{$employee->emp_code}}</p>
+                <div class="col-md-12 text-center">
+                    <div class="col-md-12 text-center">
+
+                        @php
+                            $photo = $student->photo
+                                ? asset('storage/'.$student->photo)
+                                : 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
+                        @endphp
+
+                        <img src="{{ $photo }}"
+                             style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #ddd;">
+                        <br><br>
+
                     </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="profile-item">
-                        <strong>Name:</strong>
-                        <p>{{$employee->name}}</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="profile-item">
-                        <strong>Email:</strong>
-                        <p>{{$employee->email}}</p>
-                    </div>
+                    <br><br>
                 </div>
             </div>
+
             <div class="row">
                 <div class="col-md-4">
-                    <div class="profile-item">
-                        <strong>Job Title:</strong>
-                        <p>{{$employee->job_title}}</p>
-                    </div>
+                    <strong>Name:</strong>
+                    <p>{{ $student->student_name }}</p>
                 </div>
+
                 <div class="col-md-4">
-                    <div class="profile-item">
-                        <strong>Hiring Date:</strong>
-                        <p>{{$employee->date_hire}}</p>
-                    </div>
+                    <strong>Username:</strong>
+                    <p>{{ $student->username }}</p>
                 </div>
+
                 <div class="col-md-4">
-                    <div class="profile-item">
-                        <strong>Work Location:</strong>
-                        <p>{{$employee->work_location}}</p>
-                    </div>
+                    <strong>Email:</strong>
+                    <p>{{ $student->email }}</p>
                 </div>
             </div>
+
             <div class="row">
                 <div class="col-md-4">
-                    <div class="profile-item">
-                        <strong>Company/BU:</strong>
-                        <p>{{$employee->company_bu}}</p>
-                    </div>
+                    <strong>Mobile:</strong>
+                    <p>{{ $student->mobile }}</p>
                 </div>
+
                 <div class="col-md-4">
-                    <div class="profile-item">
-                        <strong>Department:</strong>
-                        <p>{{$employee->department}}</p>
-                    </div>
+                    <strong>Gender:</strong>
+                    <p>{{ ucfirst($student->gender) }}</p>
                 </div>
-                @if($manager)
-                    <div class="col-md-4">
-                        <div class="profile-item">
-                            <strong>Manager:</strong>
-                            <p>{{$manager}}</p>
-                        </div>
-                    </div>
-                @endif
+
+                <div class="col-md-4">
+                    <strong>Date of Birth:</strong>
+                    <p>{{ $student->dob ? $student->dob->format('d M Y') : '' }}</p>
+                </div>
             </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <strong>Course:</strong>
+                    <p>{{ $student->course }}</p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Qualification:</strong>
+                    <p>{{ $student->qualification }}</p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Experience:</strong>
+                    <p>{{ $student->experience }}</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <strong>City:</strong>
+                    <p>{{ $student->city }}</p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Nationality:</strong>
+                    <p>{{ $student->nationality }}</p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Marital Status:</strong>
+                    <p>{{ $student->marital_status }}</p>
+                </div>
+            </div>
+
+            {{-- Resume Link --}}
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    @if($student->resume)
+                        <a href="{{ asset('storage/'.$student->resume) }}" target="_blank" class="btn btn-primary">
+                            View CV / Resume
+                        </a>
+                    @endif
+                </div>
+            </div>
+
         </div>
     </div>
+
 
     <!-- Companies Section -->
     <div class="box">

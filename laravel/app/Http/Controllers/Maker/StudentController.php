@@ -71,7 +71,7 @@ namespace App\Http\Controllers\Maker;
 			'closing_date' => 'Closing Date'
 		];
 
-		public function viewDashboard()
+        public function viewDashboard_Old()
 		{
 			$employee = $this->getLoggedInEmployee();
 			if (!$employee) {
@@ -93,6 +93,19 @@ namespace App\Http\Controllers\Maker;
 				]
 			);
 		}
+
+        public function viewDashboard()
+        {
+            $student = Auth::guard('student')->user();
+
+            if (!$student) {
+                return redirect('/login');
+            }
+
+            return view('maker.employee.dashboard', [
+                'student' => $student
+            ]);
+        }
 
 		private function getLoggedInEmployee()
 		{
