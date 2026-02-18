@@ -1,2 +1,0 @@
-employee_code,name,email,job_title,hiring_date,work_location,company_bu,department,section,manager_employee_code,password,is_active
-EMPCODE123,"Firstname Lastname",employee.email@example.com,"Sales Person",2020-01-01,Qatar,"Company Name","Sales Department","Sales Operations",MANEMPCODE123,Password@123,1

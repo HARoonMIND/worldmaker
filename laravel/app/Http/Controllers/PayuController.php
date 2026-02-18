@@ -97,7 +97,7 @@ class PayuController extends Controller
             $verification = $this->payuService->verifyPaymentByTxnId($response['txnid']);
             
             if ($verification && isset($verification['status']) && $verification['status'] == 1) {
-                $transactionDetails = $verification['transaction_details'][$response['txnid']]] ?? [];
+                $transactionDetails = $verification['transaction_details'][$response['txnid']] ?? [];
                 
                 // Payment successful
                 // Here you can update your database, send confirmation emails, etc.
