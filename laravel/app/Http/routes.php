@@ -11,10 +11,7 @@
 |
 */
 
-Route::get('/', function () {
-    //	return view('hr.login');
-    return view('home/home');
-});
+// Homepage route is now handled in homepage_routes.php
 
 
 // Student Registration Routes
@@ -110,4 +107,5 @@ Route::group(['middleware' => 'auth:student'], function () {
 
 /* ================== Homepage + Admin Routes ================== */
 
+require __DIR__ . '/routes/homepage_routes.php';
 require __DIR__ . '/admin_routes.php';

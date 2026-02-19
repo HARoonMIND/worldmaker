@@ -10,6 +10,6 @@ DB::table('users')
     ->where('id', 2)
     ->update(['password' => Hash::make('password')]);
 
-echo "Password reset successfully!2";
+echo "Password reset successfully!";
 
 echo password_hash('password', PASSWORD_BCRYPT);

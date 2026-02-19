@@ -156,5 +156,8 @@
 				$module->is_gen = true;
 				$module->save();
 			}
+
+            /* ================ Homepage Seeder ================ */
+            $this->call(HomepageSeeder::class);
 		}
 	}
