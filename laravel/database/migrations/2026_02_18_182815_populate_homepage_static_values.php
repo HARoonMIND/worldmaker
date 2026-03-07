@@ -9,7 +9,7 @@ class PopulateHomepageStaticValues extends Migration
     /**
      * Run the migrations.
      *
-     * @ret qurn void
+     * @return void
      */
     public function up()
     {
