@@ -5,6 +5,7 @@
       <sshConfig authType="PASSWORD" host="108.167.183.233" id="357c7e47-9f12-42c0-b416-79d32a22ce7b" port="22" customName="Host Gator" nameFormat="CUSTOM" username="bssqatar">
         <option name="customName" value="Host Gator" />
       </sshConfig>
+      <sshConfig authType="PASSWORD" host="77.95.113.11" id="7df3184d-1486-49d9-a8c4-57762eef205a" port="22" nameFormat="DESCRIPTIVE" username="cationd" useOpenSSHConfig="true" />
     </configs>
   </component>
 </project>

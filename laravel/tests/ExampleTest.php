@@ -1,23 +1,23 @@
 <?php
 
-	use Illuminate\Foundation\Testing\WithoutMiddleware;
-	use Illuminate\Foundation\Testing\DatabaseMigrations;
-	use Illuminate\Foundation\Testing\DatabaseTransactions;
+namespace Tests\Feature;
 
-	class ExampleTest extends TestCase
-	{
-		use DatabaseMigrations;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
-		/**
-		 * A basic functional test example.
-		 *
-		 * @return void
-		 */
-		public function testBasicExample()
-		{
-			$this->artisan('db:seed');
+class ExampleTest extends TestCase
+{
+    use RefreshDatabase;
 
-			$this->visit('/')
-				->see('LaraAdmin');
-		}
-	}
+    /**
+     * A basic test example.
+     *
+     * @return void
+     */
+    public function test_the_application_returns_a_successful_response(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+    }
+}

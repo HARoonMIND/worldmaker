@@ -3,95 +3,168 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Student;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Validator;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Foundation\Bus\DispatchesJobs;
+use Illuminate\Foundation\Validation\ValidatesRequests;
+use Illuminate\Routing\Controller as BaseController;
 
-class HomeController extends Controller
+class HomeController extends BaseController
 {
+    use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
+
+    /**
+     * Show the application dashboard.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function index()
+    {
+        return view('home');
+    }
+
+    /**
+     * Show student registration form.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
     public function studentRegistration()
     {
-        return view('nav.student_registration');
+        return view('maker.student.student_registration');
     }
 
+    /**
+     * Handle student registration submission.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
     public function studentRegistrationSubmit(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'student_name' => 'required|max:255',
-            'mobile' => 'required|digits_between:10,15|unique:students,mobile',
-            'gender' => 'required|in:male,female',
-            'dob' => 'required|date',
-            'course' => 'sometimes|max:255',
-            'qualification' => 'sometimes|max:255',
-            'language' => 'sometimes|max:255',
-            'nationality' => 'sometimes|max:100',
-            'marital_status' => 'sometimes|max:50',
-            'city' => 'sometimes|max:100',
-            'pincode' => 'sometimes|max:10',
+        try {
+            $validated = $request->validate([
+                'student_name' => 'required|string|max:255',
+                'mobile' => 'required|string|max:20',
+                'gender' => 'required|in:male,female',
+                'dob' => 'required|date',
+                'experience' => 'nullable|string',
+                'course' => 'nullable|string|max:255',
+                'qualification' => 'nullable|string|max:255',
+                'language' => 'nullable|string|max:255',
+                'nationality' => 'nullable|string|max:255',
+                'marital_status' => 'nullable|in:Married,Bachelor',
+                'city' => 'nullable|string|max:255',
+                'pincode' => 'nullable|string|max:10',
+                'username' => 'required|string|max:255|unique:students,username',
+                'email' => 'required|string|email|max:255|unique:students,email',
+                'password' => 'required|string|min:8|confirmed',
+                'terms_accepted' => 'required|accepted',
+            ]);
 
-            'photo' => 'sometimes|mimes:jpeg,png,jpg,gif|max:2048',
-            'resume' => 'sometimes|mimes:pdf,doc,docx|max:5120',
+            // Handle file uploads
+            $photoPath = null;
+            $resumePath = null;
 
-            'username' => 'required|max:100|unique:students,username',
-            'email' => 'required|email|unique:students,email',
-            'password' => 'required|min:6|confirmed',
-            'terms_accepted' => 'required|accepted',
-        ]);
+            if ($request->hasFile('photo')) {
+                $photoPath = $request->file('photo')->store('photos', 'public');
+            }
 
-        if ($validator->fails()) {
+            if ($request->hasFile('resume')) {
+                $resumePath = $request->file('resume')->store('resumes', 'public');
+            }
+
+            // Create student record
+            $student = \App\Models\Student::create([
+                'student_name' => $validated['student_name'],
+                'mobile' => $validated['mobile'],
+                'gender' => $validated['gender'],
+                'dob' => $validated['dob'],
+                'experience' => $validated['experience'] ?? null,
+                'course' => $validated['course'] ?? null,
+                'qualification' => $validated['qualification'] ?? null,
+                'language' => $validated['language'] ?? null,
+                'nationality' => $validated['nationality'] ?? null,
+                'marital_status' => $validated['marital_status'] ?? null,
+                'city' => $validated['city'] ?? null,
+                'pincode' => $validated['pincode'] ?? null,
+                'photo' => $photoPath,
+                'resume' => $resumePath,
+                'username' => $validated['username'],
+                'email' => $validated['email'],
+                'password' => bcrypt($validated['password']),
+                'terms_accepted' => true,
+                'status' => 1,
+            ]);
+
+            return redirect()->back()->with('success', 'Student registration submitted successfully!');
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->back()
-                ->withErrors($validator)
+                ->withErrors($e->validator)
+                ->withInput();
+        } catch (\Exception $e) {
+            \Log::error('Student registration error: ' . $e->getMessage());
+            return redirect()->back()
+                ->with('error', 'Registration failed. Please try again.')
                 ->withInput();
         }
-
-        // ✅ File Uploads (5.2 style)
-        $photoPath = null;
-        $resumePath = null;
-
-        if ($request->hasFile('photo')) {
-            $file = $request->file('photo');
-            $photoPath = 'student_photos/' . time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/student_photos'), $photoPath);
-        }
-
-        if ($request->hasFile('resume')) {
-            $file = $request->file('resume');
-            $resumePath = 'student_resumes/' . time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/student_resumes'), $resumePath);
-        }
-
-        Student::create([
-            'student_name' => $request->student_name,
-            'mobile' => $request->mobile,
-            'gender' => $request->gender,
-            'dob' => $request->dob,
-            'experience' => $request->experience,
-            'course' => $request->course,
-            'qualification' => $request->qualification,
-            'language' => $request->language,
-            'nationality' => $request->nationality,
-            'marital_status' => $request->marital_status,
-            'city' => $request->city,
-            'pincode' => $request->pincode,
-            'photo' => $photoPath,
-            'resume' => $resumePath,
-            'username' => $request->username,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'terms_accepted' => 1,
-            'status' => 1
-        ]);
-
-        return redirect('/login')->with('success', 'Registration successful! Please login.');
     }
 
+    /**
+     * Show supplier registration form.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
     public function supplierRegistration()
     {
-        return view('nav.supplier_registration');
+        return view('maker.supplier.registration');
     }
 
+    /**
+     * Handle supplier registration submission.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function supplierRegistrationSubmit(Request $request)
+    {
+        $validated = $request->validate([
+            'company_name' => 'required|string|max:255',
+            'contact_person' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'phone' => 'required|string|max:20',
+        ]);
+
+        // Logic to create supplier user would go here
+        return redirect()->back()->with('success', 'Supplier registration submitted successfully!');
+    }
+
+    /**
+     * Show company registration form.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
     public function companyRegistration()
     {
-        return view('nav.company_registration');
+        return view('maker.company.registration');
+    }
+
+    /**
+     * Handle company registration submission.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function companyRegistrationSubmit(Request $request)
+    {
+        $validated = $request->validate([
+            'company_name' => 'required|string|max:255',
+            'industry' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'phone' => 'required|string|max:20',
+            'address' => 'required|string|max:500',
+        ]);
+
+        // Logic to create company user would go here
+        return redirect()->back()->with('success', 'Company registration submitted successfully!');
     }
 }

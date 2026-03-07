@@ -1,83 +1,116 @@
-@extends('la.layouts.auth')
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - WorldMakers.in</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
 
-@section('htmlheader_title')
-    Register
-@endsection
+        .register-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
 
-@section('content')
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
 
-    <body class="hold-transition register-page">
-    <div class="register-box">
-        <div class="register-logo">
-            <a href="{{ url('/home') }}"><b>{{ LAConfigs::getByKey('sitename_part1') }} </b>{{ LAConfigs::getByKey('sitename_part2') }}
-            </a>
+        .register-header h2 {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="register-container">
+        <div class="register-header">
+            <h2>Create Your Account</h2>
+            <p class="text-muted">Join WorldMakers.in today</p>
         </div>
 
-        @if (count($errors) > 0)
-            <div class="alert alert-danger">
-                <strong>Whoops!</strong> There were some problems with your input.<br><br>
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+        <form method="POST" action="{{ route('register') }}">
+            @csrf
+            <div class="mb-3">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" class="form-control @error('name', 'is-invalid')" id="name" name="name"
+                       value="{{ old('name') }}" required autocomplete="name" autofocus>
+                @error('name')
+                <div class="invalid-feedback d-block">
+                    <span>{{ $message }}</span>
+                </div>
+                @enderror
             </div>
-        @endif
 
-        <div class="register-box-body">
-            <p class="login-box-msg">Register Super Admin</p>
-            <form action="{{ url('/register') }}" method="post">
-                <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                <div class="form-group has-feedback">
-                    <input type="text" class="form-control" placeholder="Full name" name="name"
-                           value="{{ old('name') }}"/>
-                    <span class="glyphicon glyphicon-user form-control-feedback"></span>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" class="form-control @error('email', 'is-invalid')" id="email" name="email"
+                       value="{{ old('email') }}" required autocomplete="email">
+                @error('email')
+                <div class="invalid-feedback d-block">
+                    <span>{{ $message }}</span>
                 </div>
-                <div class="form-group has-feedback">
-                    <input type="email" class="form-control" placeholder="Email" name="email"
-                           value="{{ old('email') }}"/>
-                    <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
+                @enderror
                 </div>
-                <div class="form-group has-feedback">
-                    <input type="password" class="form-control" placeholder="Password" name="password"/>
-                    <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control @error('password', 'is-invalid')" id="password"
+                       name="password" required autocomplete="new-password">
+                @error('password')
+                <div class="invalid-feedback d-block">
+                    <span>{{ $message }}</span>
                 </div>
-                <div class="form-group has-feedback">
-                    <input type="password" class="form-control" placeholder="Retype password"
-                           name="password_confirmation"/>
-                    <span class="glyphicon glyphicon-log-in form-control-feedback"></span>
+                @enderror
                 </div>
-                <div class="row">
-                    <div class="col-xs-8">
-                        <div class="checkbox icheck">
-                            <label>
-                                <input type="checkbox"> I agree to the terms
-                            </label>
-                        </div>
-                    </div><!-- /.col -->
-                    <div class="col-xs-4">
-                        <button type="submit" class="btn btn-primary btn-block btn-flat">Register</button>
-                    </div><!-- /.col -->
+
+            <div class="mb-3">
+                <label for="password_confirmation" class="form-label">Confirm Password</label>
+                <input type="password" class="form-control @error('password_confirmation', 'is-invalid')"
+                       id="password_confirmation" name="password_confirmation" required autocomplete="new-password">
+                @error('password_confirmation')
+                <div class="invalid-feedback d-block">
+                    <span>{{ $message }}</span>
+                </div>
+                @enderror
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary">
+                    Register
+                </button>
+            </div>
+
+            <div class="mt-3 text-center">
+                <span>Already have an account? </span>
+                <a href="{{ route('login') }}" class="text-decoration-none">
+                    Login here
+                </a>
                 </div>
             </form>
-
-            @include('auth.partials.social_login')
-            <hr>
-            <center><a href="{{ url('/login') }}" class="text-center">Login</a></center>
-        </div><!-- /.form-box -->
-    </div><!-- /.register-box -->
-
-    @include('la.layouts.partials.scripts_auth')
-
-    <script>
-        $(function () {
-            $('input').iCheck({
-                checkboxClass: 'icheckbox_square-blue',
-                radioClass: 'iradio_square-blue',
-                increaseArea: '20%' // optional
-            });
-        });
-    </script>
-    </body>
-
-@endsection
+    </div>
+</div>
+</body>
+</html>
