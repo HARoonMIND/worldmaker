@@ -5,15 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - WorldMakers.in</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Poppins', sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
         }
-
         .login-container {
             display: flex;
             align-items: center;
@@ -21,7 +19,6 @@
             min-height: 100vh;
             padding: 20px;
         }
-
         .login-card {
             background: white;
             border-radius: 20px;
@@ -32,7 +29,6 @@
             display: flex;
             min-height: 550px;
         }
-
         .welcome-section {
             background: linear-gradient(135deg, #4dd0e1 0%, #42a5f5 100%);
             padding: 60px 50px;
@@ -44,7 +40,6 @@
             position: relative;
             overflow: hidden;
         }
-
         .login-section {
             flex: 1;
             padding: 60px 50px;
@@ -52,7 +47,6 @@
             flex-direction: column;
             justify-content: center;
         }
-
         .btn-login {
             width: 100%;
             padding: 14px;
@@ -67,16 +61,13 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
-
         .btn-login:hover {
             transform: translateY(-2px);
             box-shadow: 0 5px 20px rgba(66, 165, 245, 0.4);
         }
-
         .form-group {
             margin-bottom: 25px;
         }
-
         .form-label {
             display: block;
             margin-bottom: 8px;
@@ -84,7 +75,6 @@
             font-weight: 500;
             font-size: 14px;
         }
-
         .form-control {
             width: 100%;
             padding: 12px 15px;
@@ -94,19 +84,16 @@
             transition: all 0.3s;
             font-family: 'Poppins', sans-serif;
         }
-
         .form-control:focus {
             outline: none;
             border-color: #42a5f5;
             box-shadow: 0 0 0 3px rgba(66, 165, 245, 0.1);
         }
-
         .form-check {
             display: flex;
             align-items: center;
             margin-bottom: 25px;
         }
-
         .form-check-input {
             width: 18px;
             height: 18px;
@@ -115,19 +102,16 @@
             border: 2px solid #ddd;
             border-radius: 4px;
         }
-
         .form-check-input:checked {
             background-color: #42a5f5;
             border-color: #42a5f5;
         }
-
         .form-check-label {
             color: #7f8c8d;
             font-size: 14px;
             cursor: pointer;
             user-select: none;
         }
-
         .form-footer {
             margin-top: 25px;
             display: flex;
@@ -135,37 +119,31 @@
             align-items: center;
             font-size: 14px;
         }
-
         .form-footer a {
             color: #42a5f5;
             text-decoration: none;
             transition: color 0.3s;
         }
-
         .form-footer a:hover {
             color: #2196f3;
             text-decoration: underline;
         }
-
         .alert {
             border-radius: 8px;
             margin-bottom: 20px;
             padding: 12px 15px;
             font-size: 14px;
         }
-
         .alert-danger {
             background-color: #ffebee;
             border: 1px solid #ef5350;
             color: #c62828;
         }
-
         .alert-success {
             background-color: #e8f5e9;
             border: 1px solid #66bb6a;
             color: #2e7d32;
         }
-
         .alert ul {
             margin: 0;
             padding-left: 20px;
@@ -182,8 +160,7 @@
             </div>
             <div class="welcome-content">
                 <h1>Welcome to WorldMakers</h1>
-                <p>Your gateway to amazing opportunities in civil engineering. Connect with top employers and advance
-                    your career today.</p>
+                <p>Your gateway to amazing opportunities in civil engineering. Connect with top employers and advance your career today.</p>
             </div>
             <div class="welcome-footer">
                 Find your dream job with WorldMakers

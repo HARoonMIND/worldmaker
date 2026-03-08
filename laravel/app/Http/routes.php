@@ -1,28 +1,26 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Application Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register all of the routes for an application.
-| It's a breeze. Simply tell Laravel the URIs it should respond to
-| and give it the controller to call when that URI is requested.
-|
-*/
+	/*
+	|--------------------------------------------------------------------------
+	| Application Routes
+	|--------------------------------------------------------------------------
+	|
+	| Here is where you can register all of the routes for an application.
+	| It's a breeze. Simply tell Laravel the URIs it should respond to
+	| and give it the controller to call when that URI is requested.
+	|
+	*/
 
-Route::get('/', function () {
-    //	return view('hr.login');
-    return view('home/home');
-});
-Route::get('/login', function () {
-    return view('hr.login');
-});
+	Route::get('/', function () {
+        //	return view('hr.login');
+        return view('home/home');
+	});
+	Route::get('/login', function () {
+		return view('hr.login');
+	});
 
 Route::post('/action-login', 'Maker\StudentLogin@login');
 Route::get('/action-logout', 'Maker\StudentLogin@logout'); /* Employee Routing HR MANAGEMENT */
-$employeeController = new \App\Http\Controllers\Maker\StudentController();
-$currentEmployee = Auth::guard('employee')->user();
 
 // Contact Page Routes
 Route::get('/contact', 'HR\ContactController@index');
@@ -83,9 +81,9 @@ Route::get('maker/student/viewObservation/{empCode}', 'Maker\StudentController@v
 
 
 Route::post('maker/student/observationAppealSubmit', 'Maker\StudentController@observationAppealSubmit');
-/* Employee Routing HR MANAGEMENT */
+	/* Employee Routing HR MANAGEMENT */
 
 
 /* ================== Homepage + Admin Routes ================== */
 
-require __DIR__ . '/admin_routes.php';
+	require __DIR__ . '/admin_routes.php';

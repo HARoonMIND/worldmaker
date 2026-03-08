@@ -35,7 +35,7 @@ class HomeController extends BaseController
     /**
      * Handle student registration submission.
      *
-     * @param \Illuminate\Http\Request $request
+     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function studentRegistrationSubmit(Request $request)
@@ -122,7 +122,7 @@ class HomeController extends BaseController
     /**
      * Handle supplier registration submission.
      *
-     * @param \Illuminate\Http\Request $request
+     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function supplierRegistrationSubmit(Request $request)
@@ -151,7 +151,7 @@ class HomeController extends BaseController
     /**
      * Handle company registration submission.
      *
-     * @param \Illuminate\Http\Request $request
+     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function companyRegistrationSubmit(Request $request)

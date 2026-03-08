@@ -7,8 +7,8 @@
 	Route::get('/admin/login', function () {
 		return view('auth.login');
 	});
-Route::post('admin/login', 'Auth\AuthController@login');
-Route::get('logout', 'Auth\AuthController@logout');
+	Route::post('admin/login', 'Auth\AuthController@login');
+	Route::get('logout', 'Auth\AuthController@logout');
 	/* ================== Login Page Redirection ================== */
 
 	$as = "";
