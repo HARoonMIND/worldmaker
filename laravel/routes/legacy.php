@@ -6,6 +6,8 @@ use App\Http\Controllers\StudentManagementController;
 use App\Http\Controllers\Maker\StudentLogin;
 use App\Http\Controllers\Maker\StudentController;
 use App\Http\Controllers\HR\ContactController;
+use App\Http\Controllers\Maker\CompanyController;
+use App\Http\Controllers\Maker\SupplierController;
 
 /*
 |--------------------------------------------------------------------------
@@ -89,3 +91,15 @@ Route::middleware('auth:student')->group(function () {
     Route::get('hr/employee/viewObservation/{empCode}', [StudentController::class, 'viewEmployeeObservation']);
     Route::post('hr/employee/observationAppealSubmit', [StudentController::class, 'observationAppealSubmit']);
 });
+
+// Company Routes
+Route::get('/companies', [CompanyController::class, 'index']);
+Route::get('/companies/category/{categoryId}', [CompanyController::class, 'index']);
+Route::get('/api/companies/{companyId}', [CompanyController::class, 'getCompanyDetails']);
+Route::get('/api/company-categories', [CompanyController::class, 'getCategories']);
+
+// Supplier Routes
+Route::get('/suppliers', [SupplierController::class, 'index']);
+Route::get('/suppliers/category/{categoryId}', [SupplierController::class, 'index']);
+Route::get('/api/suppliers/{supplierId}', [SupplierController::class, 'getSupplierDetails']);
+Route::get('/api/supplier-categories', [SupplierController::class, 'getCategories']);
