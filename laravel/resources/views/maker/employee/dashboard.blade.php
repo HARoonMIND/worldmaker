@@ -114,7 +114,7 @@
                         <a href="{{ asset('storage/'.$student->resume) }}" target="_blank" class="btn btn-primary">
                             View CV / Resume
                         </a>
-                    
+                    @endif
                 </div>
             </div>
 
@@ -133,8 +133,8 @@
             @endphp
 
             <div class="row text-center">
-                @foreach($categories as $index $category)
-                    @if($index < 6)
+                @foreach($categories as $index => $category)
+
                         <div class="col-md-2 col-sm-4 col-xs-6">
                             <a href="{{ url('/companies/category/' . $category->id) }}" class="dashboard-card">
                                 <div class="icon-box">
@@ -146,28 +146,7 @@
                     
                 @endforeach
             </div>
-            <div class="row text-center" style="margin-top: 20px;">
-                @if($categories->count() > 6)
-                    <div class="col-md-2 col-sm-4 col-xs-6 col-md-offset-3">
-                        <a href="{{ url('/companies/category/' . $categories[6]->id) }}" class="dashboard-card">
-                            <div class="icon-box">
-                                <i class="bi {{ $categories[6]->icon }}" style="font-size: 3rem;"></i>
-                            </div>
-                            <p>{{ $categories[6]->name }}</p>
-                        </a>
-                    </div>
-                
-                @if($categories->count() > 7)
-                    <div class="col-md-2 col-sm-4 col-xs-6">
-                        <a href="{{ url('/companies/category/' . $categories[7]->id) }}" class="dashboard-card">
-                            <div class="icon-box">
-                                <i class="bi {{ $categories[7]->icon }}" style="font-size: 3rem;"></i>
-                            </div>
-                            <p>{{ $categories[7]->name }}</p>
-                        </a>
-                    </div>
-                
-            </div>
+
         </div>
     </div>
 

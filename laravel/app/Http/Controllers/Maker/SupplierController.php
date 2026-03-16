@@ -69,7 +69,20 @@ class SupplierController extends Controller
 
         // In a real application, you would query your database here
         // For now, return mock data or empty collection if no data exists
-        $suppliers = collect($mockSuppliers[$categoryId] ?? []);
+        $categorySuppliers = $mockSuppliers[$categoryId] ?? [];
+        
+        // If no specific data for this category, add some default suppliers
+        if (empty($categorySuppliers)) {
+            $categorySuppliers = [
+                ['id' => 2000 + $categoryId, 'name' => "Supplier for Category {$categoryId}", 'email' => "info@category{$categoryId}.com", 'website' => "www.category{$categoryId}.com", 'opening_time' => '9:00 AM', 'closing_time' => '6:00 PM', 'address' => "Address for Category {$categoryId}", 'city' => 'Sample City', 'pin' => '12345', 'telephone' => '1234567890', 'mobile' => '9876543210', 'type' => $categoryId, 'status' => 'active'],
+                ['id' => 3000 + $categoryId, 'name' => "Another Supplier {$categoryId}", 'email' => "contact@supplier{$categoryId}.com", 'website' => "www.supplier{$categoryId}.com", 'opening_time' => '8:00 AM', 'closing_time' => '7:00 PM', 'address' => "Another Address {$categoryId}", 'city' => 'Another City', 'pin' => '54321', 'telephone' => '0987654321', 'mobile' => '9876543211', 'type' => $categoryId, 'status' => 'active'],
+            ];
+        }
+        
+        $suppliers = collect($categorySuppliers)
+            ->map(function ($supplier) {
+                return (object) $supplier;
+            });
 
         // Get current page from request
         $currentPage = request()->get('page', 1);
@@ -131,6 +144,9 @@ class SupplierController extends Controller
         return DB::table('supplier_categories')
             ->where('is_active', true)
             ->orderBy('sort_order')
-            ->get();
+            ->get()
+            ->map(function ($item) {
+                return (object) $item;
+            });
     }
 }

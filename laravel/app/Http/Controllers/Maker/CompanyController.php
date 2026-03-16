@@ -137,6 +137,9 @@ class CompanyController extends Controller
         return DB::table('company_categories')
             ->where('is_active', true)
             ->orderBy('sort_order')
-            ->get();
+            ->get()
+            ->map(function ($item) {
+                return (object) $item;
+            });
     }
 }

@@ -9,8 +9,8 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="profile-header">
-                    <h3>Welcome, {{ auth()->guard('student')->user()->name }}!</h3>
-                    <p class="text-muted">Suppliers by Category</p>
+                    <h3>{{ $category->name ?? 'Suppliers' }}</h3>
+                    <p class="text-muted">Suppliers in {{ $category->name ?? 'this category' }}</p>
                 </div>
             </div>
         </div>
@@ -34,9 +34,9 @@
                                             <tr>
                                                 <th>Name</th>
                                                 <th>Category</th>
-                                                <th>Contact</th>
+                                                <th>Telephone</th>
                                                 <th>Email</th>
-                                                <th>Phone</th>
+                                                <th>Mobile</th>
                                                 <th>Actions</th>
                                             </tr>
                                         </thead>
@@ -44,10 +44,10 @@
                                             @foreach($suppliers as $supplier)
                                                 <tr>
                                                     <td>{{ $supplier->name }}</td>
-                                                    <td>{{ $supplier->category ? $supplier->category->name : 'N/A' }}</td>
-                                                    <td>{{ $supplier->contact_person ?: 'N/A' }}</td>
+                                                    <td>{{ $category ? $category->name : 'N/A' }}</td>
+                                                    <td>{{ $supplier->telephone ?: 'N/A' }}</td>
                                                     <td>{{ $supplier->email ?: 'N/A' }}</td>
-                                                    <td>{{ $supplier->phone ?: 'N/A' }}</td>
+                                                    <td>{{ $supplier->mobile ?: 'N/A' }}</td>
                                                     <td>
                                                         <a href="{{ url('/suppliers/' . $supplier->id . '/edit') }}" class="btn btn-sm btn-info">
                                                             <i class="fa fa-edit"></i> Edit
