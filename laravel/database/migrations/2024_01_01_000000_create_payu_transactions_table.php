@@ -12,7 +12,8 @@ class CreatePayuTransactionsTable extends Migration
      */
     public function up()
     {
-        Schema::create('payu_transactions', function (Blueprint $table) {
+        if (!Schema::hasTable('payu_transactions')) {
+            Schema::create('payu_transactions', function (Blueprint $table) {
             $table->increments('id');
             
             // Transaction identifiers
@@ -82,6 +83,7 @@ class CreatePayuTransactionsTable extends Migration
             $table->index('email');
             $table->index('created_at');
         });
+        }
     }
 
     /**

@@ -12,7 +12,8 @@ class CreateSupplierCategoriesTable extends Migration
      */
     public function up()
     {
-        Schema::create('supplier_categories', function (Blueprint $table) {
+        if (!Schema::hasTable('supplier_categories')) {
+            Schema::create('supplier_categories', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('icon');
@@ -23,6 +24,7 @@ class CreateSupplierCategoriesTable extends Migration
             $table->index('is_active');
             $table->index('sort_order');
         });
+        }
     }
 
     /**

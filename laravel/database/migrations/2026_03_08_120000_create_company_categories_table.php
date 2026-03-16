@@ -12,7 +12,8 @@ class CreateCompanyCategoriesTable extends Migration
      */
     public function up()
     {
-        Schema::create('company_categories', function (Blueprint $table) {
+        if (!Schema::hasTable('company_categories')) {
+            Schema::create('company_categories', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('icon');
@@ -23,6 +24,7 @@ class CreateCompanyCategoriesTable extends Migration
             $table->index('is_active');
             $table->index('sort_order');
         });
+        }
     }
 
     /**
