@@ -1,7 +1,7 @@
 @extends("hr.layouts.app")
 
 @section("contentheader_title")
-    {{'My Profile'}}
+    {{'Student Profile'}}
 @endsection
 
 @section("main-content")
@@ -13,9 +13,9 @@
 
     <!-- Profile Section -->
     <div class="box">
-        <div class="box-header">
+       {{-- <div class="box-header">
             <h3 class="box-title">Student Profile</h3>
-        </div>
+        </div>--}}
 
         <div class="box-body">
 
@@ -128,73 +128,45 @@
             <h2 class="section-title">COMPANIES</h2>
         </div>
         <div class="box-body">
+            @php
+                $categories = \App\Http\Controllers\Maker\CompanyController::getCategoriesForDashboard();
+            @endphp
+
             <div class="row text-center">
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-buildings" style="font-size: 3rem;"></i>
+                @foreach($categories as $index => $category)
+                    @if($index < 6)
+                        <div class="col-md-2 col-sm-4 col-xs-6">
+                            <a href="{{ url('/companies/category/' . $category->id) }}" class="dashboard-card">
+                                <div class="icon-box">
+                                    <i class="bi {{ $category->icon }}" style="font-size: 3rem;"></i>
+                                </div>
+                                <p>{{ $category->name }}</p>
+                            </a>
                         </div>
-                        <p>Other<br>Companies</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-person-badge" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Contractors</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-hammer" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Builders</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-clipboard-check" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Valuers</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-pencil-square" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Designers &<br>Planners</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-file-earmark-text" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Tender</p>
-                    </a>
-                </div>
+                    @endif
+                @endforeach
             </div>
             <div class="row text-center" style="margin-top: 20px;">
-                <div class="col-md-2 col-sm-4 col-xs-6 col-md-offset-3">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-house-door" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Property<br>Dealers</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-three-dots" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Other</p>
-                    </a>
-                </div>
+                @if($categories->count() > 6)
+                    <div class="col-md-2 col-sm-4 col-xs-6 col-md-offset-3">
+                        <a href="{{ url('/companies/category/' . $categories[6]->id) }}" class="dashboard-card">
+                            <div class="icon-box">
+                                <i class="bi {{ $categories[6]->icon }}" style="font-size: 3rem;"></i>
+                            </div>
+                            <p>{{ $categories[6]->name }}</p>
+                        </a>
+                    </div>
+                @endif
+                @if($categories->count() > 7)
+                    <div class="col-md-2 col-sm-4 col-xs-6">
+                        <a href="{{ url('/companies/category/' . $categories[7]->id) }}" class="dashboard-card">
+                            <div class="icon-box">
+                                <i class="bi {{ $categories[7]->icon }}" style="font-size: 3rem;"></i>
+                            </div>
+                            <p>{{ $categories[7]->name }}</p>
+                        </a>
+                    </div>
+                @endif
             </div>
         </div>
     </div>
@@ -205,247 +177,45 @@
             <h2 class="section-title">SUPPLIERS</h2>
         </div>
         <div class="box-body">
+            @php
+                $supplierCategories = \App\Http\Controllers\Maker\SupplierController::getCategoriesForDashboard();
+            @endphp
+
             <div class="row text-center">
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-tools" style="font-size: 3rem;"></i>
+                @foreach($supplierCategories as $index => $category)
+                    @if($index < 6)
+                        <div class="col-md-2 col-sm-4 col-xs-6">
+                            <a href="{{ url('/suppliers/category/' . $category->id) }}" class="dashboard-card">
+                                <div class="icon-box">
+                                    <i class="bi {{ $category->icon }}" style="font-size: 3rem;"></i>
+                                </div>
+                                <p>{{ $category->name }}</p>
+                            </a>
                         </div>
-                        <p>Machinery /<br>Tools</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-grid-3x3" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Tiles</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-wrench" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Plumbing<br>Accessories</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-droplet" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Water Tank<br>& Pipes</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-plug" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Electric<br>Fitting</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-tv" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Electronics</p>
-                    </a>
-                </div>
+                    @endif
+                @endforeach
             </div>
             <div class="row text-center" style="margin-top: 20px;">
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-bricks" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Building<br>Materials</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-window" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Shuttering</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-paint-bucket" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Paints</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-chair" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Furnitures</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-cup-straw" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Kitchen<br>Accessories</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-flower1" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Interior<br>(objects)</p>
-                    </a>
-                </div>
-            </div>
-            <div class="row text-center" style="margin-top: 20px;">
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-gem" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Marble/Stone</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-tree" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Gardening</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-lightbulb" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Fancy Light</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-door-open" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Gate/grills</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-square-fill" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Carpets/Foam</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-house" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Tin/Fibers</p>
-                    </a>
-                </div>
-            </div>
-            <div class="row text-center" style="margin-top: 20px;">
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-layers" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Ceiling/POP</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-scissors" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Curtain /<br>Door / Win...</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-fire" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Gas<br>accessorie</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-phone" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Glass<br>accessorie</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-brightness-high" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Solar<br>light/tank</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-building" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Iron/Steel</p>
-                    </a>
-                </div>
-            </div>
-            <div class="row text-center" style="margin-top: 20px;">
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-image" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Wallpapers</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-door-closed" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Door /<br>Windows</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-water" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Water Pump</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-shield-check" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Security<br>accessories</p>
-                    </a>
-                </div>
-                <div class="col-md-2 col-sm-4 col-xs-6 col-md-offset-3">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-grid" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>Others</p>
-                    </a>
-                </div>
+                @if($supplierCategories->count() > 6)
+                    <div class="col-md-2 col-sm-4 col-xs-6">
+                        <a href="{{ url('/suppliers/category/' . $supplierCategories[6]->id) }}" class="dashboard-card">
+                            <div class="icon-box">
+                                <i class="bi {{ $supplierCategories[6]->icon }}" style="font-size: 3rem;"></i>
+                            </div>
+                            <p>{{ $supplierCategories[6]->name }}</p>
+                        </a>
+                    </div>
+                @endif
+                @if($supplierCategories->count() > 7)
+                    <div class="col-md-2 col-sm-4 col-xs-6">
+                        <a href="{{ url('/suppliers/category/' . $supplierCategories[7]->id) }}" class="dashboard-card">
+                            <div class="icon-box">
+                                <i class="bi {{ $supplierCategories[7]->icon }}" style="font-size: 3rem;"></i>
+                            </div>
+                            <p>{{ $supplierCategories[7]->name }}</p>
+                        </a>
+                    </div>
+                @endif
             </div>
         </div>
     </div>

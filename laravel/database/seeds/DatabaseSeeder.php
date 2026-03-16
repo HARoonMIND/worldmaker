@@ -159,5 +159,8 @@
 
             /* ================ Homepage Seeder ================ */
             $this->call(HomepageSeeder::class);
+            
+            /* ================ Company Categories Seeder ================ */
+            $this->call(CompanyCategoriesSeeder::class);
 		}
 	}

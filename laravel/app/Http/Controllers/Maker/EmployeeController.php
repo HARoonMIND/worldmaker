@@ -128,7 +128,7 @@
 
 		private function getSurveyId($employee)
 		{
-			if ($this->canAllowSurvey($employee)) {
+			/*if ($this->canAllowSurvey($employee)) {
 				$surveyModel = SurveyClosingDate::where('is_lock', '!=', 1)->orderBy('id', 'desc')->first();
 				if ($surveyModel && isset($surveyModel->closing_date, $surveyModel->id)) {
 					if (date('Y-m-d') <= $surveyModel->closing_date) {
@@ -136,14 +136,15 @@
 					}
 				}
 			}
-			return false;
+			return false;*/
+            return 1;
 		}
 
 		public function canAllowSurvey($employee)
 		{
-			if (in_array($employee->emp_code, $this->notIncoudeEmployeesInSurvey)) {
+			/*if (in_array($employee->emp_code, $this->notIncoudeEmployeesInSurvey)) {
 				return false;
-			}
+			}*/
 			return true;
 		}
 

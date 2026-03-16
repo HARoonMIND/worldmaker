@@ -20,14 +20,14 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                     <span>Performance evaluation</span>
                 </a>
             </li> -->
-            @if($currentEmployee->is_manager == 1 && $currentEmployee->assign_cop_obj == 1)
+           {{-- @if($currentEmployee->is_manager == 1 && $currentEmployee->assign_cop_obj == 1)
                 <li <?php if (strpos(Request::url(), '/hr/employee/corporate-objectives') !== false): ?> class="active" <?php endif; ?>>
                     <a href="{{ url( '/hr/employee/corporate-objectives') }}">
                         <span>Corporate Objectives</span>
 
                     </a>
                 </li>
-            @endif
+            @endif--}}
             <!-- <li <?php if (strpos(Request::url(), '/hr/employee/objective') !== false): ?> class="active" <?php endif; ?>>
                 <a href="{{ url('/hr/employee/objective') }}">
                     <span>Set Objectives</span>
@@ -52,13 +52,13 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                     <span>Final Results</span>
                 </a>
             </li> -->
-            @if($currentEmployee->is_manager)
+           {{-- @if($currentEmployee->is_manager)
                 <li <?php if (strpos(Request::url(), '/hr/employee/assignedEmployees') !== false): ?> class="active" <?php endif; ?>>
                     <a href="{{ url('/hr/employee/assignedEmployees') }}">
                         <span>Assigned employees</span>
                     </a>
                 </li>
-            @endif
+            @endif--}}
             <!-- <li <?php if (strpos(Request::url(), '/hr/employee/observation') !== false): ?> class="active" <?php endif; ?>>
                 <a href="{{ url('/hr/employee/observation') }}">
                     <span>Observation</span>
