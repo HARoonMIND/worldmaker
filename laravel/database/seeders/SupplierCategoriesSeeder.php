@@ -44,6 +44,13 @@ class SupplierCategoriesSeeder extends Seeder
             ['id' => 27, 'name' => 'Water Pump', 'icon' => 'bi-water', 'sort_order' => 27],
             ['id' => 28, 'name' => 'Security accessories', 'icon' => 'bi-shield-check', 'sort_order' => 28],
             ['id' => 29, 'name' => 'Others', 'icon' => 'bi-grid', 'sort_order' => 29],
+            ['id' => 30, 'name' => 'Hardware', 'icon' => 'bi-hammer', 'sort_order' => 30],
+            ['id' => 31, 'name' => 'Sanitary', 'icon' => 'bi-droplet-half', 'sort_order' => 31],
+            ['id' => 32, 'name' => 'Electrical', 'icon' => 'bi-lightning', 'sort_order' => 32],
+            ['id' => 33, 'name' => 'Woodwork', 'icon' => 'bi-tree', 'sort_order' => 33],
+            ['id' => 34, 'name' => 'Glass', 'icon' => 'bi-circle', 'sort_order' => 34],
+            ['id' => 35, 'name' => 'Aluminum', 'icon' => 'bi-square', 'sort_order' => 35],
+            ['id' => 36, 'name' => 'Steel', 'icon' => 'bi-triangle', 'sort_order' => 36],
         ];
 
         foreach ($categories as $category) {

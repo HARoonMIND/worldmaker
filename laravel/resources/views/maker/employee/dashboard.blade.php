@@ -114,7 +114,7 @@
                         <a href="{{ asset('storage/'.$student->resume) }}" target="_blank" class="btn btn-primary">
                             View CV / Resume
                         </a>
-                    @endif
+                    
                 </div>
             </div>
 
@@ -133,7 +133,7 @@
             @endphp
 
             <div class="row text-center">
-                @foreach($categories as $index => $category)
+                @foreach($categories as $index $category)
                     @if($index < 6)
                         <div class="col-md-2 col-sm-4 col-xs-6">
                             <a href="{{ url('/companies/category/' . $category->id) }}" class="dashboard-card">
@@ -143,7 +143,7 @@
                                 <p>{{ $category->name }}</p>
                             </a>
                         </div>
-                    @endif
+                    
                 @endforeach
             </div>
             <div class="row text-center" style="margin-top: 20px;">
@@ -156,7 +156,7 @@
                             <p>{{ $categories[6]->name }}</p>
                         </a>
                     </div>
-                @endif
+                
                 @if($categories->count() > 7)
                     <div class="col-md-2 col-sm-4 col-xs-6">
                         <a href="{{ url('/companies/category/' . $categories[7]->id) }}" class="dashboard-card">
@@ -166,10 +166,11 @@
                             <p>{{ $categories[7]->name }}</p>
                         </a>
                     </div>
-                @endif
+                
             </div>
         </div>
     </div>
+
 
     <!-- Suppliers Section -->
     <div class="box">
@@ -182,40 +183,16 @@
             @endphp
 
             <div class="row text-center">
-                @foreach($supplierCategories as $index => $category)
-                    @if($index < 6)
-                        <div class="col-md-2 col-sm-4 col-xs-6">
-                            <a href="{{ url('/suppliers/category/' . $category->id) }}" class="dashboard-card">
-                                <div class="icon-box">
-                                    <i class="bi {{ $category->icon }}" style="font-size: 3rem;"></i>
-                                </div>
-                                <p>{{ $category->name }}</p>
-                            </a>
-                        </div>
-                    @endif
+                @foreach($supplierCategories as $category)
+                    <div class="col-md-2 col-sm-4 col-xs-6">
+                        <a href="{{ url('/suppliers/category/' . $category->id) }}" class="dashboard-card">
+                            <div class="icon-box">
+                                <i class="bi {{ $category->icon }}" style="font-size: 3rem;"></i>
+                            </div>
+                            <p>{{ $category->name }}</p>
+                        </a>
+                    </div>
                 @endforeach
-            </div>
-            <div class="row text-center" style="margin-top: 20px;">
-                @if($supplierCategories->count() > 6)
-                    <div class="col-md-2 col-sm-4 col-xs-6">
-                        <a href="{{ url('/suppliers/category/' . $supplierCategories[6]->id) }}" class="dashboard-card">
-                            <div class="icon-box">
-                                <i class="bi {{ $supplierCategories[6]->icon }}" style="font-size: 3rem;"></i>
-                            </div>
-                            <p>{{ $supplierCategories[6]->name }}</p>
-                        </a>
-                    </div>
-                @endif
-                @if($supplierCategories->count() > 7)
-                    <div class="col-md-2 col-sm-4 col-xs-6">
-                        <a href="{{ url('/suppliers/category/' . $supplierCategories[7]->id) }}" class="dashboard-card">
-                            <div class="icon-box">
-                                <i class="bi {{ $supplierCategories[7]->icon }}" style="font-size: 3rem;"></i>
-                            </div>
-                            <p>{{ $supplierCategories[7]->name }}</p>
-                        </a>
-                    </div>
-                @endif
             </div>
         </div>
     </div>
