@@ -206,42 +206,62 @@
 
         .dashboard-card {
             display: block;
-            padding: 20px 10px;
+            padding: 30px 15px;
             margin-bottom: 20px;
-            background: #fff;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
+            background: white;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
             text-decoration: none;
             color: #333;
-            transition: all 0.3s;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
 
         .dashboard-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-color: #74b0c1;
+            box-shadow: 0 4px 16px rgba(116, 176, 193, 0.2);
             text-decoration: none;
-            border-color: #3c8dbc;
+        }
+
+        .dashboard-card:hover .icon-box {
+            background: linear-gradient(135deg, #74b0c1 0%, #5a8fa3 100%);
         }
 
         .dashboard-card:hover .icon-box i {
-            color: #3c8dbc;
+            color: white;
         }
 
         .icon-box {
-            margin-bottom: 10px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            background: #f5f5f5;
+            transition: all 0.3s ease;
         }
 
         .icon-box i {
-            color: #555;
-            transition: color 0.3s;
+            color: #5a8fa3;
+            transition: color 0.3s ease;
+            font-size: 2rem;
         }
 
         .dashboard-card p {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             margin: 0;
-            line-height: 1.4;
+            line-height: 1.5;
+            color: #333;
+            text-align: center;
         }
     </style>
 @endsection
