@@ -5,193 +5,394 @@
 @endsection
 
 @section("main-content")
-    <div class="companies-container">
-        <h1 class="companies-title">{{ $category->name ?? 'COMPANIES' }}</h1>
-        
-        @if($companies->count() > 0)
-            <div class="companies-grid">
-                @foreach($companies as $company)
-                    <div class="company-card-item">
-                        <div class="company-card-logo">
-                            <img decoding="async" src="{{ $company['logo'] ?? asset('la-assets/img/company.png') }}"
-                                 onerror="this.src='{{ asset('la-assets/img/company.png') }}'"
-                                 alt="{{ $company['name'] ?? 'Company' }}">
-                        </div>
-                        <h4 class="company-card-name">{{ $company['name'] ?? 'Company Name' }}</h4>
-                        <a href="javascript:void(0)" class="company-card-link" onclick="viewCompanyDetails('{{ addslashes($company['name'] ?? '') }}')">
-                            View Details
-                        </a>
-                    </div>
-                @endforeach
+<div class="container-fluid">
+    <!-- Profile Section -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="profile-header">
+                <h3>{{ $category->name ?? 'Companies' }}</h3>
+                <p class="text-muted">Companies in {{ $category->name ?? 'this category' }}</p>
             </div>
-            
-            @if($companies->hasPages())
-                <div class="pagination-wrapper">
-                    {{ $companies->links() }}
-                </div>
-            @endif
-        @else
-            <div class="alert alert-info">
-                <i class="fa fa-info-circle"></i> No companies found in this category.
-            </div>
-        @endif
-
-        <div class="back-button-container">
-            <a href="{{ url('/hr/employee/dashboard') }}" class="btn btn-default">
-                <i class="fa fa-arrow-left"></i> Back to Dashboard
-            </a>
         </div>
     </div>
-@endsection
 
-@section('styles')
+    <!-- Companies Grid View -->
+    @if($companies->count() > 0)
+        <div class="companies-grid">
+            @foreach($companies as $company)
+                <div class="company-card">
+                    <div class="company-icon-box">
+                        <img src="{{ $company['logo'] ?? asset('la-assets/img/company.png') }}"
+                             onerror="this.src='{{ asset('la-assets/img/company.png') }}'"
+                             alt="{{ $company['name'] ?? 'Company' }}"
+                             style="width: 50px; height: 50px; object-fit: contain;">
+                    </div>
+                    <h4 class="company-name">{{ $company['name'] }}</h4>
+                    <div class="company-info">
+                        <p class="company-email">
+                            <i class="fa fa-envelope" style="margin-right: 5px;"></i>{{ $company['email'] ?? 'N/A' }}
+                        </p>
+                    </div>
+                    <a href="javascript:void(0)" class="btn btn-view-profile" onclick="viewCompanyDetails('{{ addslashes($company['name'] ?? '') }}')">
+                        View Details
+                    </a>
+                </div>
+            @endforeach
+        </div>
+        
+        @if($companies->hasPages())
+            <div class="pagination-wrapper">
+                {{ $companies->links() }}
+            </div>
+        @endif
+    @else
+        <div class="alert alert-info">
+            <i class="fa fa-info-circle"></i> No companies found in this category.
+        </div>
+    @endif
+
+    <a href="{{ url('/hr/employee/dashboard') }}" class="btn btn-default back-btn">
+        <i class="fa fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+
 <style>
-.companies-container {
-    padding: 40px 20px;
-    background: #f8f9fa;
-    min-height: 100vh;
-}
-
-.companies-title {
-    text-align: center;
-    font-size: 36px;
-    font-weight: 600;
-    color: #5a8fa3;
-    margin: 0 0 50px 0;
-    letter-spacing: 2px;
-}
-
-.companies-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 20px;
-    margin-bottom: 40px;
-    max-width: 1400px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.company-card-item {
-    background: white;
-    border: 2px solid #e8e8e8;
-    border-radius: 12px;
-    padding: 30px 20px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 200px;
-}
-
-.company-card-item:hover {
-    border-color: #74b0c1;
-    box-shadow: 0 4px 12px rgba(116, 176, 193, 0.2);
-    transform: translateY(-3px);
-}
-
-.company-card-logo {
-    width: 60px;
-    height: 60px;
-    margin-bottom: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    background: #f5f5f5;
-    overflow: hidden;
-}
-
-.company-card-logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 5px;
-}
-
-.company-card-name {
-    margin: 10px 0;
-    font-size: 14px;
-    font-weight: 600;
-    color: #333;
-    min-height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.company-card-link {
-    display: none;
-}
-
-.company-card-item:hover .company-card-link {
-    display: inline-block;
-    padding: 8px 16px;
-    background: #74b0c1;
-    color: white;
-    border-radius: 4px;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 500;
-    transition: background 0.3s ease;
-}
-
-.company-card-item:hover .company-card-link:hover {
-    background: #5a8fa3;
-}
-
-.pagination-wrapper {
-    display: flex;
-    justify-content: center;
-    margin: 30px 0;
-}
-
-.back-button-container {
-    text-align: center;
-    margin-top: 30px;
-}
-
-.back-button-container .btn {
-    background: white;
-    border: 2px solid #e8e8e8;
-    color: #333;
-    padding: 10px 20px;
-    border-radius: 4px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.back-button-container .btn:hover {
-    border-color: #74b0c1;
-    color: #74b0c1;
-}
-
-.alert {
-    padding: 15px;
-    margin-bottom: 20px;
-    border: 1px solid transparent;
-    border-radius: 4px;
-    text-align: center;
-    background-color: #d9edf7;
-    border-color: #bce8f1;
-    color: #31708f;
-}
-
-@media (max-width: 768px) {
-    .companies-grid {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 15px;
+    .profile-header {
+        background: linear-gradient(135deg, #74b0c1 0%, #5a8fa3 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 0;
+        text-align: center;
     }
 
-    .companies-title {
+    .profile-header h3 {
+        margin: 0 0 8px 0;
         font-size: 28px;
     }
 
-    .company-card-item {
-        min-height: 200px;
+    .profile-header .text-muted {
+        color: rgba(255, 255, 255, 0.85) !important;
+        margin: 0;
+        font-size: 14px;
+        font-weight: 400;
     }
-}
+
+    .companies-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+        margin: 20px 0 30px 0;
+    }
+
+    .company-card {
+        background: white;
+        border: 2px solid #e8e8e8;
+        border-radius: 12px;
+        padding: 25px 15px;
+        text-decoration: none;
+        color: #333;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: 300px;
+        cursor: pointer;
+    }
+
+    .company-card:hover {
+        transform: translateY(-5px);
+        border-color: #74b0c1;
+        box-shadow: 0 4px 16px rgba(116, 176, 193, 0.2);
+    }
+
+    .company-card:hover .company-icon-box {
+        background: linear-gradient(135deg, #74b0c1 0%, #5a8fa3 100%);
+    }
+
+    .company-icon-box {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        background: #f5f5f5;
+        transition: all 0.3s ease;
+    }
+
+    .company-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: #333;
+        margin: 0 0 15px 0;
+        line-height: 1.4;
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .company-info {
+        width: 100%;
+        margin-bottom: 15px;
+        flex-grow: 1;
+    }
+
+    .company-email {
+        color: #5a8fa3;
+        font-size: 11px;
+        margin: 0;
+        word-break: break-word;
+    }
+
+    .btn-view-profile {
+        display: inline-block;
+        padding: 8px 16px;
+        background: #74b0c1;
+        color: white;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 500;
+        transition: background 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-view-profile:hover {
+        background: #5a8fa3;
+        color: white;
+        text-decoration: none;
+    }
+
+    .back-btn {
+        margin-top: 20px;
+        background: white;
+        border: 2px solid #e8e8e8;
+        color: #333;
+        padding: 10px 20px;
+        border-radius: 4px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+        border-color: #74b0c1;
+        color: #74b0c1;
+    }
+
+    .pagination-wrapper {
+        display: flex;
+        justify-content: center;
+        margin: 30px 0;
+    }
+
+    .alert {
+        padding: 15px;
+        margin-bottom: 20px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        text-align: center;
+        background-color: #d9edf7;
+        border-color: #bce8f1;
+        color: #31708f;
+    }
+
+    @media (max-width: 768px) {
+        .companies-grid {
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .company-card {
+            min-height: 250px;
+        }
+    }
+
+    /* Modal Styles */
+    .modal-backdrop {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+    }
+
+    .modal-backdrop.active {
+        display: block;
+    }
+
+    .company-modal {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+        width: 90%;
+        max-width: 600px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .company-modal.active {
+        display: block;
+    }
+
+    .modal-header {
+        background: linear-gradient(135deg, #74b0c1 0%, #5a8fa3 100%);
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .modal-header h2 {
+        margin: 0;
+        font-size: 20px;
+    }
+
+    .modal-close {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-close:hover {
+        opacity: 0.8;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .modal-field {
+        margin-bottom: 15px;
+    }
+
+    .modal-field label {
+        font-weight: 600;
+        color: #333;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .modal-field p {
+        margin: 0;
+        color: #666;
+    }
+
+    .modal-field a {
+        color: #0066cc;
+        text-decoration: none;
+    }
+
+    .modal-field a:hover {
+        text-decoration: underline;
+    }
 </style>
-@endsection
+
+<!-- Modal Backdrop -->
+<div id="modalBackdrop" class="modal-backdrop"></div>
+
+<!-- Company Details Modal -->
+<div id="companyModal" class="company-modal">
+    <div class="modal-header">
+        <h2 id="modalCompanyName">Company Details</h2>
+        <button class="modal-close" onclick="closeCompanyModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalContent">
+        <!-- Content will be loaded here -->
+    </div>
+</div>
+
+<script>
+function viewCompanyDetails(companyName) {
+    // Show backdrop and modal
+    document.getElementById('modalBackdrop').classList.add('active');
+    document.getElementById('companyModal').classList.add('active');
+    
+    // Update modal header
+    document.getElementById('modalCompanyName').textContent = companyName;
+    
+    // Display mock company details
+    const contentHTML = `
+        <div class="modal-field">
+            <label>Company Name</label>
+            <p>${companyName || 'N/A'}</p>
+        </div>
+        <div class="modal-field">
+            <label>Email Address</label>
+            <p>info@sample.com</p>
+        </div>
+        <div class="modal-field">
+            <label>Telephone</label>
+            <p>1234567890</p>
+        </div>
+        <div class="modal-field">
+            <label>Mobile</label>
+            <p>9876543210</p>
+        </div>
+        <div class="modal-field">
+            <label>Address</label>
+            <p>Sample Address</p>
+        </div>
+        <div class="modal-field">
+            <label>City</label>
+            <p>Sample City</p>
+        </div>
+        <div class="modal-field">
+            <label>ZIP Code</label>
+            <p>12345</p>
+        </div>
+        <div class="modal-field">
+            <label>Website</label>
+            <p><a href="https://www.sample.com" target="_blank">www.sample.com</a></p>
+        </div>
+        <div class="modal-field">
+            <label>Opening Time</label>
+            <p>9:00 AM</p>
+        </div>
+        <div class="modal-field">
+            <label>Closing Time</label>
+            <p>6:00 PM</p>
+        </div>
+        <div class="modal-field">
+            <label>Overview</label>
+            <p>Sample company overview text here.</p>
+        </div>
+    `;
+    document.getElementById('modalContent').innerHTML = contentHTML;
+}
+
+function closeCompanyModal() {
+    document.getElementById('modalBackdrop').classList.remove('active');
+    document.getElementById('companyModal').classList.remove('active');
+}
+
+// Close modal when clicking backdrop
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('modalBackdrop').addEventListener('click', closeCompanyModal);
+});
+</script>

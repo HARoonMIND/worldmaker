@@ -124,8 +124,11 @@
 
     <!-- Companies Section -->
     <div class="box">
-        <div class="box-header text-center">
-            <h2 class="section-title">COMPANIES</h2>
+        <div class="box-header text-center" style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 class="section-title" style="flex: 1; margin: 0;">COMPANIES</h2>
+            <a href="{{ url('/companies') }}" class="btn btn-sm btn-primary" style="background: #74b0c1; border: none;">
+                <i class="fa fa-arrow-right"></i> View All
+            </a>
         </div>
         <div class="box-body">
             @php
@@ -153,8 +156,11 @@
 
     <!-- Suppliers Section -->
     <div class="box">
-        <div class="box-header text-center">
-            <h2 class="section-title">SUPPLIERS</h2>
+        <div class="box-header text-center" style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 class="section-title" style="flex: 1; margin: 0;">SUPPLIERS</h2>
+            <a href="{{ url('/suppliers') }}" class="btn btn-sm btn-primary" style="background: #74b0c1; border: none;">
+                <i class="fa fa-arrow-right"></i> View All
+            </a>
         </div>
         <div class="box-body">
             @php

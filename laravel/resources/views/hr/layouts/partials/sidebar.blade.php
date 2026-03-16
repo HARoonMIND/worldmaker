@@ -15,6 +15,18 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                     <span>My Profile</span>
                 </a>
             </li>
+            <li <?php if (strpos(Request::url(), '/companies') !== false): ?> class="active" <?php endif; ?>>
+                <a href="{{ url('/companies') }}">
+                    <i class="fa fa-building"></i>
+                    <span>Companies</span>
+                </a>
+            </li>
+            <li <?php if (strpos(Request::url(), '/suppliers') !== false): ?> class="active" <?php endif; ?>>
+                <a href="{{ url('/suppliers') }}">
+                    <i class="fa fa-industry"></i>
+                    <span>Suppliers</span>
+                </a>
+            </li>
             <!-- <li <?php if (strpos(Request::url(), '/hr/employee/performance') !== false): ?> class="active" <?php endif; ?>>
                 <a href="{{ url('/hr/employee/performance') }}">
                     <span>Performance evaluation</span>
