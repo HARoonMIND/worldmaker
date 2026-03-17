@@ -103,3 +103,8 @@ Route::get('/suppliers', [SupplierController::class, 'index']);
 Route::get('/suppliers/category/{categoryId}', [SupplierController::class, 'index']);
 Route::get('/api/suppliers/{supplierId}', [SupplierController::class, 'getSupplierDetails']);
 Route::get('/api/supplier-categories', [SupplierController::class, 'getCategories']);
+
+// Subscription Routes
+Route::get('/subscription/plans', function() {
+    return view('maker.subscription.plans');
+});

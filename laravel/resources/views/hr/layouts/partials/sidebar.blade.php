@@ -27,6 +27,12 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                     <span>Suppliers</span>
                 </a>
             </li>
+            <li <?php if (strpos(Request::url(), '/subscription') !== false): ?> class="active" <?php endif; ?>>
+                <a href="{{ url('/subscription/plans') }}">
+                    <i class="fa fa-credit-card"></i>
+                    <span>Subscription Plans</span>
+                </a>
+            </li>
             <!-- <li <?php if (strpos(Request::url(), '/hr/employee/performance') !== false): ?> class="active" <?php endif; ?>>
                 <a href="{{ url('/hr/employee/performance') }}">
                     <span>Performance evaluation</span>
