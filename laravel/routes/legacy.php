@@ -8,6 +8,7 @@ use App\Http\Controllers\Maker\StudentController;
 use App\Http\Controllers\HR\ContactController;
 use App\Http\Controllers\Maker\CompanyController;
 use App\Http\Controllers\Maker\SupplierController;
+use App\Http\Controllers\CheckoutController;
 
 /*
 |--------------------------------------------------------------------------
@@ -108,3 +109,8 @@ Route::get('/api/supplier-categories', [SupplierController::class, 'getCategorie
 Route::get('/subscription/plans', function() {
     return view('maker.subscription.plans');
 });
+
+// Checkout Routes
+Route::get('/checkout', [CheckoutController::class, 'index']);
+Route::post('/checkout', [CheckoutController::class, 'store']);
+Route::get('/checkout/success/{orderId}', [CheckoutController::class, 'success']);

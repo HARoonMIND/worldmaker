@@ -7,11 +7,62 @@
 @section("main-content")
 
 <div class="subscription-main">
+    <!-- Student Subscription Plan Section -->
+    <div class="plans-section student-section">
+        <h2 class="section-title">Student Subscription Plan</h2>
+
+        <div class="plans-grid student-grid">
+            <!-- FREE Plan -->
+            <div class="plan-card student-free-plan">
+                <div class="plan-header">
+                    <h3>FREE</h3>
+                </div>
+                <div class="plan-price">
+                    <span class="strikethrough">₹10</span>
+                    <div class="price-wrapper">
+                        <span class="currency">₹</span>
+                        <span class="price">0</span>
+                    </div>
+                    <span class="duration">Monthly</span>
+                </div>
+                <div class="plan-features">
+                    <p>Max 5 Jobs Apply</p>
+                    <p>Technical / Non-technical</p>
+                </div>
+                <div class="plan-footer">
+                    <button class="btn-plan">BUY NOW</button>
+                </div>
+            </div>
+
+            <!-- PAID Plan -->
+            <div class="plan-card student-paid-plan">
+                <div class="popular-badge">PAID POPULAR</div>
+                <div class="plan-header">
+                    <h3>PAID</h3>
+                </div>
+                <div class="plan-price">
+                    <div class="price-wrapper">
+                        <span class="currency">₹</span>
+                        <span class="price">10</span>
+                    </div>
+                    <span class="duration">Monthly</span>
+                </div>
+                <div class="plan-features">
+                    <p>Apply Unlimited job Technical</p>
+                    <p>Apply Unlimited job Non-technical</p>
+                </div>
+                <div class="plan-footer">
+                    <button class="btn-plan">BUY NOW</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Company/Supplier Plans Section -->
-    <div class="plans-section">
+    <div class="plans-section company-section">
         <h2 class="section-title">Company / supplier Subscription Plan</h2>
-        
-        <div class="plans-grid">
+
+        <div class="plans-grid company-grid">
             <!-- FREE Plan -->
             <div class="plan-card free-plan">
                 <div class="plan-header">
@@ -103,9 +154,6 @@
     </div>
 </div>
 
-@endsection
-
-@section('styles')
 <style>
     * {
         margin: 0;
@@ -114,7 +162,7 @@
     }
 
     .subscription-main {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #368ba2 0%, #4da1b8 50%, #63b7ce 100%);
         min-height: 100vh;
         padding: 40px 20px;
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
@@ -122,7 +170,11 @@
 
     .plans-section {
         max-width: 1200px;
-        margin: 0 auto;
+        margin: 0 auto 60px;
+    }
+
+    .plans-section:last-child {
+        margin-bottom: 0;
     }
 
     .section-title {
@@ -133,12 +185,22 @@
         margin-bottom: 40px;
         text-transform: uppercase;
         letter-spacing: 1px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
     }
 
     .plans-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
         gap: 20px;
+    }
+
+    .student-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    .company-grid {
+        grid-template-columns: repeat(4, 1fr);
     }
 
     /* Plan Card Base Styles */
@@ -172,6 +234,13 @@
         letter-spacing: 1px;
     }
 
+    /* Student Plan Specific Badge */
+    .student-paid-plan .popular-badge {
+        background: #c41e3a;
+        right: -25px;
+        padding: 5px 25px;
+    }
+
     /* Plan Header */
     .plan-header {
         padding: 25px 20px 15px;
@@ -185,7 +254,16 @@
         letter-spacing: 1px;
     }
 
-    /* Plan Colors */
+    /* Student Plan Colors */
+    .student-free-plan .plan-header h3 {
+        color: #00d2d3;
+    }
+
+    .student-paid-plan .plan-header h3 {
+        color: #c41e3a;
+    }
+
+    /* Company Plan Colors */
     .free-plan .plan-header h3 {
         color: #00d2d3;
     }
@@ -250,7 +328,18 @@
         text-transform: uppercase;
     }
 
-    /* Free Plan Specific Price Colors */
+    /* Price Colors - Student */
+    .student-free-plan .currency,
+    .student-free-plan .price {
+        color: #00d2d3;
+    }
+
+    .student-paid-plan .currency,
+    .student-paid-plan .price {
+        color: #c41e3a;
+    }
+
+    /* Price Colors - Company */
     .free-plan .currency,
     .free-plan .price,
     .free-plan .decimal {
@@ -286,6 +375,7 @@
         padding: 8px 0;
         margin: 0;
         border-bottom: 1px solid #f1f2f6;
+        text-align: center;
     }
 
     .plan-features p:last-child {
@@ -310,7 +400,26 @@
         transition: all 0.3s ease;
     }
 
-    /* Button Colors */
+    /* Button Colors - Student */
+    .student-free-plan .btn-plan {
+        background: #00d2d3;
+        color: white;
+    }
+
+    .student-free-plan .btn-plan:hover {
+        background: #00b5b6;
+    }
+
+    .student-paid-plan .btn-plan {
+        background: #c41e3a;
+        color: white;
+    }
+
+    .student-paid-plan .btn-plan:hover {
+        background: #a01830;
+    }
+
+    /* Button Colors - Company */
     .free-plan .btn-plan {
         background: #00d2d3;
         color: white;
@@ -349,27 +458,36 @@
 
     /* Responsive Design */
     @media (max-width: 1024px) {
-        .plans-grid {
+        .company-grid {
             grid-template-columns: repeat(2, 1fr);
             gap: 15px;
         }
+        
+        .student-grid {
+            max-width: 500px;
+        }
     }
 
-    @media (max-width: 640px) {
-        .plans-grid {
+    @media (max-width: 768px) {
+        .student-grid {
+            grid-template-columns: 1fr;
+            max-width: 400px;
+        }
+        
+        .company-grid {
             grid-template-columns: 1fr;
             max-width: 400px;
             margin: 0 auto;
         }
-
+        
         .section-title {
             font-size: 24px;
         }
-
+        
         .plan-header h3 {
             font-size: 22px;
         }
-
+        
         .price {
             font-size: 42px;
         }
@@ -387,6 +505,10 @@
 
         .price {
             font-size: 36px;
+        }
+        
+        .plans-section {
+            margin-bottom: 40px;
         }
     }
 </style>
