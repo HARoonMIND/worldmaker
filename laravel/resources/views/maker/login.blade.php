@@ -25,7 +25,7 @@
             font-family: 'Poppins', sans-serif;
             height: 100vh;
             overflow: hidden;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
         }
 
         .login-container {
@@ -49,7 +49,7 @@
 
         /* Left Side - Welcome Section */
         .welcome-section {
-            background: linear-gradient(135deg, #4dd0e1 0%, #42a5f5 100%);
+            background: linear-gradient(135deg, #00b19e 0%, #368ba2 100%);
             padding: 60px 50px;
             flex: 1;
             display: flex;
@@ -161,8 +161,8 @@
 
         .form-control:focus {
             outline: none;
-            border-color: #42a5f5;
-            box-shadow: 0 0 0 3px rgba(66, 165, 245, 0.1);
+            border-color: #368ba2;
+            box-shadow: 0 0 0 3px rgba(54, 139, 162, 0.1);
         }
 
         .form-check {
@@ -181,8 +181,8 @@
         }
 
         .form-check-input:checked {
-            background-color: #42a5f5;
-            border-color: #42a5f5;
+            background-color: #368ba2;
+            border-color: #368ba2;
         }
 
         .form-check-label {
@@ -195,7 +195,7 @@
         .btn-login {
             width: 100%;
             padding: 14px;
-            background: linear-gradient(135deg, #42a5f5 0%, #4dd0e1 100%);
+            background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
             color: white;
             border: none;
             border-radius: 8px;
@@ -209,7 +209,7 @@
 
         .btn-login:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(66, 165, 245, 0.4);
+            box-shadow: 0 5px 20px rgba(54, 139, 162, 0.4);
         }
 
         .form-footer {
@@ -221,13 +221,13 @@
         }
 
         .form-footer a {
-            color: #42a5f5;
+            color: #368ba2;
             text-decoration: none;
             transition: color 0.3s;
         }
 
         .form-footer a:hover {
-            color: #2196f3;
+            color: #00b19e;
             text-decoration: underline;
         }
 
@@ -311,7 +311,7 @@
                 WORLDMAKERS.IN
             </div>
             <div class="welcome-content">
-                <h1>Welcome to WorldMakers</h1>
+                <h1>Welcome to WorldMakers.</h1>
                 <p>Your gateway to amazing opportunities in civil engineering. Connect with top employers and advance your career today.</p>
             </div>
             <div class="welcome-footer">
@@ -391,7 +391,7 @@
                         New User? <a href="{{ url('/student-registration') }}">Signup</a>
                     </div>
                     <div>
-                        <a href="{{ url('maker/student/forgotPassword') }}">Forgot your password?</a>
+                        <a href="{{ route('password.request') }}">Forgot your password?</a>
                     </div>
                 </div>
             </form>

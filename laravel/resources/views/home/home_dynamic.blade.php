@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+{{-- resources/views/home.blade.php --}}
+        <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -24,47 +25,160 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #f8f9fa;
+            background-color: #ffffff;
+            color: #333333;
         }
 
         /* Header Styles */
         .top-header {
-            background-color: #2c3e50;
+            background-color: #368ba2;
             color: white;
-            padding: 10px 0;
+            padding: 8px 0;
             font-size: 14px;
         }
 
+        .top-header a {
+            color: white;
+            transition: opacity 0.3s;
+        }
+
+        .top-header a:hover {
+            opacity: 0.9;
+            color: white;
+        }
+
         .navbar {
-            background-color: #fff;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
             padding: 15px 0;
         }
 
         .navbar-brand {
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 700;
-            color: #e74c3c !important;
+            color: #368ba2 !important;
         }
 
         .navbar-brand span {
-            color: #3498db;
+            color: #00b19e;
         }
 
         .nav-link {
             color: #2c3e50 !important;
             font-weight: 500;
-            margin: 0 10px;
+            margin: 0 5px;
             transition: color 0.3s;
+            position: relative;
+            padding: 0.5rem 0.5rem !important;
         }
 
         .nav-link:hover {
-            color: #e74c3c !important;
+            color: #00b19e !important;
+        }
+
+        .nav-link.active {
+            color: #00b19e !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: #00b19e;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 70%;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: #00b19e;
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #008b7a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 177, 158, 0.3);
+        }
+
+        .btn-outline-primary {
+            background: transparent;
+            border: 2px solid #368ba2;
+            color: #368ba2;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-primary:hover {
+            background: #368ba2;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-light {
+            border: 2px solid white;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-light:hover {
+            background: white;
+            color: #00b19e;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #00b19e;
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-danger:hover {
+            background: #008b7a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 177, 158, 0.3);
+        }
+
+        .btn-light {
+            background: white;
+            color: #368ba2;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-light:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
 
         /* Hero Section */
         .hero-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
             color: white;
             padding: 80px 0;
             text-align: center;
@@ -74,23 +188,32 @@
             font-size: 48px;
             font-weight: 700;
             margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
         }
 
         .hero-section p {
             font-size: 20px;
             margin-bottom: 30px;
+            opacity: 0.95;
         }
 
-        .hero-section .btn {
-            padding: 12px 40px;
-            font-size: 18px;
-            border-radius: 50px;
-            margin: 0 10px;
+        .search-box .form-control {
+            border: none;
+            border-radius: 8px;
+            padding: 15px 20px;
+            font-size: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .search-box .form-control:focus {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            outline: none;
         }
 
         /* Category Cards */
         .category-section {
-            padding: 60px 0;
+            padding: 80px 0;
+            background: #ffffff;
         }
 
         .section-title {
@@ -102,33 +225,36 @@
             font-size: 36px;
             font-weight: 700;
             color: #2c3e50;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
         }
 
         .section-title p {
-            color: #7f8c8d;
+            color: #666;
             font-size: 18px;
         }
 
         .category-card {
             background: white;
             border-radius: 15px;
-            padding: 30px;
+            padding: 35px 25px;
             text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
             margin-bottom: 30px;
             height: 100%;
+            border: 1px solid rgba(0,0,0,0.03);
         }
 
         .category-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 177, 158, 0.15);
+            border-color: #00b19e;
         }
 
         .category-card .icon {
             font-size: 60px;
             margin-bottom: 20px;
+            color: #00b19e;
         }
 
         .category-card h3 {
@@ -139,61 +265,67 @@
         }
 
         .category-card p {
-            color: #7f8c8d;
+            color: #666;
             font-size: 14px;
             margin-bottom: 20px;
+            line-height: 1.8;
         }
 
         .category-card .btn {
-            background-color: #3498db;
-            color: white;
-            border: none;
-            padding: 10px 30px;
-            border-radius: 25px;
-            transition: background-color 0.3s;
+            background: transparent;
+            color: #368ba2;
+            border: 2px solid #368ba2;
+            padding: 8px 25px;
+            border-radius: 5px;
+            transition: all 0.3s;
         }
 
         .category-card .btn:hover {
-            background-color: #2980b9;
+            background: #368ba2;
+            color: white;
         }
 
         /* Featured Jobs Section */
         .featured-jobs {
-            background-color: #ecf0f1;
-            padding: 60px 0;
+            background: #f8f9fa;
+            padding: 80px 0;
         }
 
         .job-card {
             background: white;
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 25px;
             margin-bottom: 20px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 1px solid rgba(0,0,0,0.03);
         }
 
         .job-card:hover {
             transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 177, 158, 0.15);
+            border-color: #00b19e;
         }
 
         .job-card .company-logo {
-            width: 60px;
-            height: 60px;
-            border-radius: 10px;
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
             object-fit: cover;
             margin-bottom: 15px;
+            border: 2px solid #f0f0f0;
         }
 
         .job-card h4 {
             font-size: 20px;
             font-weight: 600;
             color: #2c3e50;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .job-card .company-name {
-            color: #7f8c8d;
-            font-size: 16px;
+            color: #666;
+            font-size: 15px;
             margin-bottom: 15px;
         }
 
@@ -205,46 +337,76 @@
         }
 
         .job-card .job-details span {
-            font-size: 14px;
-            color: #7f8c8d;
+            font-size: 13px;
+            color: #666;
+            background: #f8f9fa;
+            padding: 5px 12px;
+            border-radius: 20px;
         }
 
         .job-card .job-details i {
-            color: #3498db;
+            color: #00b19e;
             margin-right: 5px;
+        }
+
+        .badge.bg-success {
+            background: #00b19e !important;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 500;
         }
 
         /* Stats Section */
         .stats-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
             color: white;
             padding: 60px 0;
         }
 
         .stat-item {
             text-align: center;
+            padding: 20px;
         }
 
         .stat-item h2 {
             font-size: 48px;
             font-weight: 700;
             margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
         }
 
         .stat-item p {
             font-size: 18px;
+            opacity: 0.95;
         }
 
         /* Footer */
         .footer {
-            background-color: #2c3e50;
+            background: linear-gradient(135deg, #2c3e50 0%, #368ba2 100%);
             color: white;
-            padding: 40px 0 20px;
+            padding: 60px 0 20px;
         }
 
         .footer h5 {
             font-weight: 600;
             margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer h5::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #00b19e;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
         }
 
         .footer ul {
@@ -253,41 +415,191 @@
         }
 
         .footer ul li {
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .footer ul li a {
-            color: #bdc3c7;
+            color: rgba(255,255,255,0.8);
             text-decoration: none;
-            transition: color 0.3s;
+            transition: all 0.3s;
         }
 
         .footer ul li a:hover {
-            color: white;
+            color: #00b19e;
+            padding-left: 5px;
         }
 
         .footer-bottom {
-            border-top: 1px solid #34495e;
-            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 40px;
             padding-top: 20px;
             text-align: center;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Social Icons */
+        .social-icon {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            margin-left: 8px;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: #00b19e;
+            transform: translateY(-3px);
+        }
+
+        /* Page Loader */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loader-logo {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInScale 1s ease;
+        }
+
+        .loader-logo span {
+            color: #00b19e;
+            font-size: 44px;
+        }
+
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        .loader-text {
+            font-size: 18px;
+            font-weight: 500;
+            opacity: 0.9;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Hide scrollbar initially */
+        body.loading {
+            overflow: hidden;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 32px;
+            }
+
+            .hero-section p {
+                font-size: 16px;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+
+            .stat-item h2 {
+                font-size: 36px;
+            }
+
+            .navbar-brand {
+                font-size: 22px;
+            }
         }
     </style>
 </head>
-<body>
+<body class="loading">
+<!-- Page Loader -->
+<div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+        <div class="loader-logo">
+            World<span>Makers</span>.in
+        </div>
+        <div class="loader-spinner"></div>
+        <div class="loader-text">Loading amazing opportunities...</div>
+    </div>
+</div>
 <!-- Top Header -->
 <div class="top-header">
     <div class="container">
-        <div class="row">
+        <div class="row align-items-center">
             <div class="col-md-6">
-                <i class="fas fa-envelope"></i> {{ $contactInfo['email'] ?? 'contact@worldmakers.in' }}
-                <i class="fas fa-phone ms-3"></i> {{ $contactInfo['phone'] ?? '+91 1234567890' }}
+                @isset($contactInfo)
+                <i class="far fa-envelope"></i>
+                <a href="mailto:{{ $contactInfo['email'] }}" class="text-white text-decoration-none me-3">
+                    {{ $contactInfo['email'] }}
+                </a>
+                <i class="fas fa-phone-alt ms-2"></i>
+                <a href="tel:{{ $contactInfo['phone'] }}" class="text-white text-decoration-none">
+                    {{ $contactInfo['phone'] }}
+                </a>
+@else
+                <i class="far fa-envelope"></i>
+                <a href="mailto:contact@worldmakers.in" class="text-white text-decoration-none me-3">
+                    contact@worldmakers.in
+                </a>
+                <i class="fas fa-phone-alt ms-2"></i>
+                <a href="tel:+911234567890" class="text-white text-decoration-none">
+                    +91 1234567890
+                </a>
+@endisset
             </div>
             <div class="col-md-6 text-end">
-                <a href="#" class="text-white text-decoration-none me-3"><i class="fab fa-facebook"></i></a>
-                <a href="#" class="text-white text-decoration-none me-3"><i class="fab fa-twitter"></i></a>
-                <a href="#" class="text-white text-decoration-none me-3"><i class="fab fa-linkedin"></i></a>
-                <a href="#" class="text-white text-decoration-none"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-white text-decoration-none me-2 social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white text-decoration-none me-2 social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white text-decoration-none me-2 social-icon"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="text-white text-decoration-none social-icon"><i class="fab fa-instagram"></i></a>
             </div>
         </div>
     </div>
@@ -296,45 +608,68 @@
 <!-- Navigation -->
 <nav class="navbar navbar-expand-lg navbar-light sticky-top">
     <div class="container">
-        <a class="navbar-brand" href="#">World<span>Makers</span>.in</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+        <a class="navbar-brand" href="{{ url('/') }}">
+            World<span>Makers</span>.in
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ml-auto">
+            <ul class="navbar-nav ms-auto align-items-center">
                 <li class="nav-item">
-                    <a class="nav-link active" href="#">Home</a>
+                    <a class="nav-link active" href="{{ url('/') }}">
+                        Home
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Find Jobs</a>
+                    <a class="nav-link" href="{{ url('/#') }}">
+                        Find Jobs
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Companies</a>
+                    <a class="nav-link" href="{{ url('/companies') }}">
+                        Companies
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">About Us</a>
+                    <a class="nav-link" href="{{ url('/about') }}">
+                        About Us
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Contact</a>
+                    <a class="nav-link" href="{{ url('/contact') }}">
+                        Contact
+                    </a>
                 </li>
+
                 <!-- Registration Dropdown -->
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        Register With Us
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        Register
                     </a>
-                    <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                        <a class="dropdown-item" href="{{ url('/register/student') }}">Student Registration</a>
-                        <a class="dropdown-item" href="{{ url('/register/supplier') }}">Supplier Registration</a>
-                        <a class="dropdown-item" href="{{ url('/register/company') }}">Company Registration</a>
-                    </div>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="{{ url('/register/student') }}">
+                                <i class="fas fa-graduation-cap me-2" style="color: #00b19e;"></i>Student Registration
+                            </a></li>
+                        <li><a class="dropdown-item" href="{{ url('/register/supplier') }}">
+                                <i class="fas fa-truck me-2" style="color: #368ba2;"></i>Supplier Registration
+                            </a></li>
+                        <li><a class="dropdown-item" href="{{ url('/register/company') }}">
+                                <i class="fas fa-industry me-2" style="color: #00b19e;"></i>Company Registration
+                            </a></li>
+                    </ul>
                 </li>
-                <li class="nav-item">
-                    <a class="btn btn-primary ml-2" href="#">Post a Job</a>
+
+                <li class="nav-item ms-2">
+                    <a class="btn btn-primary" href="{{ url('/#') }}">
+                        Post a Job
+                    </a>
                 </li>
-                <li class="nav-item">
-                    <a class="btn btn-outline-primary ml-2" href="{{ url('/login') }}">
-                        <i class="fa fa-user"></i> Login
+
+                <li class="nav-item ms-2">
+                    <a class="btn btn-outline-primary" href="{{ url('/login') }}">
+                        Login
                     </a>
                 </li>
             </ul>
@@ -345,8 +680,9 @@
 <!-- Hero Section -->
 <section class="hero-section">
     <div class="container">
-        <h1>{{ isset($heroContent['main_title']) ? $heroContent['main_title'] : 'Find Your Dream Civil Engineering Job' }}</h1>
-        <p>{{ isset($heroContent['subtitle']) ? $heroContent['subtitle'] : 'Connecting Talent with Opportunities in Construction Industry' }}</p>
+        <h1>{{ isset($heroContent['main_title']) ? $heroContent['main_title'] : 'We Will Choose Best For You' }}</h1>
+        <p>{{ isset($heroContent['subtitle']) ? $heroContent['subtitle'] : 'Placement Services | Company Listings | Material Suppliers' }}</p>
+
         <div class="search-box mt-4">
             <form class="row g-3 justify-content-center">
                 <div class="col-md-4">
@@ -363,11 +699,14 @@
                 </div>
             </form>
         </div>
+
         <div class="mt-4">
-            <a href="#"
-               class="btn btn-light btn-lg">{{ isset($heroContent['browse_all_text']) ? $heroContent['browse_all_text'] : 'Browse All Jobs' }}</a>
-            <a href="#"
-               class="btn btn-outline-light btn-lg">{{ isset($heroContent['employers_text']) ? $heroContent['employers_text'] : 'For Employers' }}</a>
+            <a href="{{ url('/companies') }}" class="btn btn-light btn-lg me-2">
+                <i class="fas fa-building me-2"></i>{{ isset($heroContent['browse_all_text']) ? $heroContent['browse_all_text'] : 'Browse Companies' }}
+            </a>
+            <a href="{{ url('/suppliers') }}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-truck me-2"></i>{{ isset($heroContent['employers_text']) ? $heroContent['employers_text'] : 'Browse Suppliers' }}
+            </a>
         </div>
     </div>
 </section>
@@ -376,22 +715,64 @@
 <section class="category-section">
     <div class="container">
         <div class="section-title">
-            <h2>{{ isset($categoryContent['title']) ? $categoryContent['title'] : 'Browse Jobs By Category' }}</h2>
-            <p>{{ isset($categoryContent['subtitle']) ? $categoryContent['subtitle'] : 'Find the perfect opportunity in your field of expertise' }}</p>
+            <h2>{{ isset($categoryContent['title']) ? $categoryContent['title'] : 'Explore Categories' }}</h2>
+            <p>{{ isset($categoryContent['subtitle']) ? $categoryContent['subtitle'] : 'Find opportunities in various civil engineering domains' }}</p>
         </div>
         <div class="row">
-            @foreach($categories as $category)
+            @forelse($categories ?? [] as $category)
                 <div class="col-lg-3 col-md-6">
                     <div class="category-card">
-                        <div class="icon" style="color: {{ isset($category->color) ? $category->color : '#3498db' }}">
-                            <i class="{{ $category->icon_class }}"></i>
+                        <div class="icon">
+                            <i class="{{ $category->icon_class ?? 'fas fa-hard-hat' }}"></i>
                         </div>
                         <h3>{{ $category->title }}</h3>
                         <p>{{ $category->description }}</p>
                         <a href="{{ isset($category->link_url) ? $category->link_url : '#' }}" class="btn">View Jobs</a>
                     </div>
                 </div>
-            @endforeach
+            @empty
+                {{-- Static categories from worldmakers.in --}}
+                <div class="col-lg-3 col-md-6">
+                    <div class="category-card">
+                        <div class="icon">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <h3>Civil Engineering</h3>
+                        <p>B.Tech, B.Arch, Polytechnic, ITI opportunities in top construction companies</p>
+                        <a href="{{ url('/#') }}" class="btn">View Jobs</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="category-card">
+                        <div class="icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>Construction</h3>
+                        <p>Building, infrastructure, and development projects across India</p>
+                        <a href="{{ url('/#') }}" class="btn">View Jobs</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="category-card">
+                        <div class="icon">
+                            <i class="fas fa-drafting-compass"></i>
+                        </div>
+                        <h3>Architecture</h3>
+                        <p>Design, planning, and architectural services positions</p>
+                        <a href="{{ url('/#') }}" class="btn">View Jobs</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="category-card">
+                        <div class="icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Material Suppliers</h3>
+                        <p>Tiles, bricks, cement, sanitary, and 28+ categories</p>
+                        <a href="{{ url('/suppliers') }}" class="btn">View Suppliers</a>
+                    </div>
+                </div>
+            @endforelse
         </div>
     </div>
 </section>
@@ -400,77 +781,99 @@
 <section class="featured-jobs">
     <div class="container">
         <div class="section-title">
-            <h2>{{ isset($featuredJobsContent['title']) ? $featuredJobsContent['title'] : 'Featured Job Openings' }}</h2>
-            <p>{{ isset($featuredJobsContent['subtitle']) ? $featuredJobsContent['subtitle'] : 'Latest opportunities from top employers' }}</p>
+            <h2>{{ isset($featuredJobsContent['title']) ? $featuredJobsContent['title'] : 'Latest Job Openings' }}</h2>
+            <p>{{ isset($featuredJobsContent['subtitle']) ? $featuredJobsContent['subtitle'] : 'Recent opportunities from top employers' }}</p>
         </div>
         <div class="row">
-            <div class="col-md-6">
-                <div class="job-card">
-                    <img src="https://via.placeholder.com/60" alt="Company" class="company-logo">
-                    <h4>Senior Civil Engineer</h4>
-                    <p class="company-name">ABC Construction Pvt Ltd</p>
-                    <div class="job-details">
-                        <span><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra</span>
-                        <span><i class="fas fa-briefcase"></i> 5-8 Years</span>
-                        <span><i class="fas fa-rupee-sign"></i> 8-12 LPA</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="badge bg-success">Full Time</span>
-                        <a href="#" class="btn btn-sm btn-primary">Apply Now</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="job-card">
-                    <img src="https://via.placeholder.com/60" alt="Company" class="company-logo">
-                    <h4>Site Engineer</h4>
-                    <p class="company-name">XYZ Builders Ltd</p>
-                    <div class="job-details">
-                        <span><i class="fas fa-map-marker-alt"></i> Delhi NCR</span>
-                        <span><i class="fas fa-briefcase"></i> 2-4 Years</span>
-                        <span><i class="fas fa-rupee-sign"></i> 4-6 LPA</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="badge bg-success">Full Time</span>
-                        <a href="#" class="btn btn-sm btn-primary">Apply Now</a>
+            @forelse($featuredJobs ?? [] as $job)
+                <div class="col-md-6">
+                    <div class="job-card">
+                        <img src="{{ $job->logo_url ?? 'https://via.placeholder.com/70' }}" alt="{{ $job->company_name }}" class="company-logo">
+                        <h4>{{ $job->title }}</h4>
+                        <p class="company-name">{{ $job->company_name }}</p>
+                        <div class="job-details">
+                            <span><i class="fas fa-map-marker-alt"></i> {{ $job->location }}</span>
+                            <span><i class="fas fa-briefcase"></i> {{ $job->experience }}</span>
+                            <span><i class="fas fa-rupee-sign"></i> {{ $job->salary }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-success">{{ $job->job_type ?? 'Full Time' }}</span>
+                            <a href="{{ url('/#') }}" class="btn btn-sm btn-primary">Apply Now</a>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-6">
-                <div class="job-card">
-                    <img src="https://via.placeholder.com/60" alt="Company" class="company-logo">
-                    <h4>Structural Designer</h4>
-                    <p class="company-name">Design Innovations</p>
-                    <div class="job-details">
-                        <span><i class="fas fa-map-marker-alt"></i> Bangalore, Karnataka</span>
-                        <span><i class="fas fa-briefcase"></i> 3-5 Years</span>
-                        <span><i class="fas fa-rupee-sign"></i> 6-9 LPA</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="badge bg-success">Full Time</span>
-                        <a href="#" class="btn btn-sm btn-primary">Apply Now</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="job-card">
-                    <img src="https://via.placeholder.com/60" alt="Company" class="company-logo">
-                    <h4>Project Manager</h4>
-                    <p class="company-name">Mega Projects Ltd</p>
-                    <div class="job-details">
-                        <span><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra</span>
-                        <span><i class="fas fa-briefcase"></i> 8-12 Years</span>
-                        <span><i class="fas fa-rupee-sign"></i> 15-20 LPA</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="badge bg-success">Full Time</span>
-                        <a href="#" class="btn btn-sm btn-primary">Apply Now</a>
+            @empty
+                {{-- Static jobs from worldmakers.in --}}
+                <div class="col-md-6">
+                    <div class="job-card">
+                        <img src="https://via.placeholder.com/70/368ba2/ffffff?text=ABC" alt="Company" class="company-logo">
+                        <h4>Senior Civil Engineer</h4>
+                        <p class="company-name">Aryan Infraheight Developers Pvt Ltd</p>
+                        <div class="job-details">
+                            <span><i class="fas fa-map-marker-alt"></i> Noida, Uttar Pradesh</span>
+                            <span><i class="fas fa-briefcase"></i> 5-8 Years</span>
+                            <span><i class="fas fa-rupee-sign"></i> 8-12 LPA</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-success">Full Time</span>
+                            <a href="#" class="btn btn-sm btn-primary">Apply Now</a>
+                        </div>
                     </div>
                 </div>
-            </div>
+                <div class="col-md-6">
+                    <div class="job-card">
+                        <img src="https://via.placeholder.com/70/00b19e/ffffff?text=XYZ" alt="Company" class="company-logo">
+                        <h4>Site Supervisor (Civil)</h4>
+                        <p class="company-name">Supertech Limited</p>
+                        <div class="job-details">
+                            <span><i class="fas fa-map-marker-alt"></i> Gurugram, Haryana</span>
+                            <span><i class="fas fa-briefcase"></i> 3-5 Years</span>
+                            <span><i class="fas fa-rupee-sign"></i> ₹25,000/month</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-success">Full Time</span>
+                            <a href="#" class="btn btn-sm btn-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="job-card">
+                        <img src="https://via.placeholder.com/70/368ba2/ffffff?text=AM" alt="Company" class="company-logo">
+                        <h4>Warehouse Constructor</h4>
+                        <p class="company-name">AssetMax Warehousing Pvt Ltd</p>
+                        <div class="job-details">
+                            <span><i class="fas fa-map-marker-alt"></i> Delhi</span>
+                            <span><i class="fas fa-briefcase"></i> 2-4 Years</span>
+                            <span><i class="fas fa-rupee-sign"></i> ₹30,000/month</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-success">Full Time</span>
+                            <a href="#" class="btn btn-sm btn-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="job-card">
+                        <img src="https://via.placeholder.com/70/00b19e/ffffff?text=SS" alt="Company" class="company-logo">
+                        <h4>Graphic Designer</h4>
+                        <p class="company-name">Saurabh Steels</p>
+                        <div class="job-details">
+                            <span><i class="fas fa-map-marker-alt"></i> Delhi NCR</span>
+                            <span><i class="fas fa-briefcase"></i> 1-3 Years</span>
+                            <span><i class="fas fa-rupee-sign"></i> ₹25,000/month</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-success">Full Time</span>
+                            <a href="#" class="btn btn-sm btn-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            @endforelse
         </div>
         <div class="text-center mt-4">
-            <a href="#" class="btn btn-primary btn-lg">View All Jobs</a>
+            <a href="{{ url('/#') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-search me-2"></i>View All Jobs
+            </a>
         </div>
     </div>
 </section>
@@ -479,14 +882,39 @@
 <section class="stats-section">
     <div class="container">
         <div class="row">
-            @foreach($stats as $stat)
-                <div class="col-md-3">
+            @forelse($stats ?? [] as $stat)
+                <div class="col-md-3 col-6">
                     <div class="stat-item">
                         <h2>{{ $stat->number }}</h2>
                         <p>{{ $stat->title }}</p>
                     </div>
                 </div>
-            @endforeach
+            @empty
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <h2>5000+</h2>
+                        <p>Students Placed</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <h2>1000+</h2>
+                        <p>Companies</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <h2>500+</h2>
+                        <p>Suppliers</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <h2>28+</h2>
+                        <p>Categories</p>
+                    </div>
+                </div>
+            @endforelse
         </div>
     </div>
 </section>
@@ -497,44 +925,79 @@
         <div class="row">
             <div class="col-md-4">
                 <h5>About WorldMakers.in</h5>
-                <p>India's leading job portal for civil engineering professionals. Connecting talent with opportunities
-                    in construction, architecture, and infrastructure.</p>
+                <p>India's leading job portal for civil engineering professionals. Connecting talent with opportunities in construction, architecture, and infrastructure since 2020.</p>
+                <div class="mt-3">
+                    <i class="fas fa-map-marker-alt me-2" style="color: #00b19e;"></i> Delhi NCR, India<br>
+                    <i class="fas fa-phone-alt me-2 mt-2" style="color: #00b19e;"></i> +91 1234567890<br>
+                    <i class="far fa-envelope me-2 mt-2" style="color: #00b19e;"></i> contact@worldmakers.in
+                </div>
             </div>
             <div class="col-md-2">
                 <h5>Quick Links</h5>
                 <ul>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Contact Us</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="{{ url('/about') }}"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>About Us</a></li>
+                    <li><a href="{{ url('/contact') }}"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Contact Us</a></li>
+                    <li><a href="{{ url('/#') }}"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Privacy Policy</a></li>
+                    <li><a href="{{ url('/#') }}"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Terms of Use</a></li>
                 </ul>
             </div>
             <div class="col-md-3">
                 <h5>For Candidates</h5>
                 <ul>
-                    <li><a href="#">Browse Jobs</a></li>
-                    <li><a href="#">Search Companies</a></li>
-                    <li><a href="#">Career Advice</a></li>
-                    <li><a href="#">Resume Tips</a></li>
+                    <li><a href="{{ url('/#') }}"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Browse Jobs</a></li>
+                    <li><a href="{{ url('/companies') }}"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Search Companies</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Career Advice</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Resume Tips</a></li>
                 </ul>
             </div>
             <div class="col-md-3">
                 <h5>For Employers</h5>
                 <ul>
-                    <li><a href="#">Post a Job</a></li>
-                    <li><a href="#">Search Resume</a></li>
-                    <li><a href="#">Pricing Plans</a></li>
-                    <li><a href="#">Employer Login</a></li>
+                    <li><a href="{{ url('/#') }}"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Post a Job</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Search Resume</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Pricing Plans</a></li>
+                    <li><a href="{{ url('/login') }}"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Employer Login</a></li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 WorldMakers.in - All Rights Reserved | Civil Engineering Jobs Portal</p>
+            <div class="row">
+                <div class="col-md-6 text-md-start text-center">
+                    <p>&copy; {{ date('Y') }} WorldMakers.in - All Rights Reserved</p>
+                </div>
+                <div class="col-md-6 text-md-end text-center">
+                    <p>Designed with <i class="fas fa-heart" style="color: #00b19e;"></i> for Civil Engineers</p>
+                </div>
+            </div>
         </div>
     </div>
 </footer>
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Page Loader Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Hide loader when page is fully loaded
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const loader = document.getElementById('pageLoader');
+                const body = document.body;
+                
+                // Add hidden class to fade out loader
+                loader.classList.add('hidden');
+                
+                // Remove loading class from body to restore scrollbar
+                body.classList.remove('loading');
+                
+                // Remove loader from DOM after transition completes
+                setTimeout(function() {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 1500); // Show loader for at least 1.5 seconds
+        });
+    });
+</script>
 </body>
 </html>
