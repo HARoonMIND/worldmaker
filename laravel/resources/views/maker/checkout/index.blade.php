@@ -6,408 +6,503 @@
 
 @section("main-content")
 
-<div class="checkout-container">
-    <div class="checkout-content">
+<div class="checkout-wrapper">
+    <div class="container">
         <!-- Coupon Section -->
         <div class="coupon-section">
-            <p class="coupon-text">Have a coupon? <a href="javascript:void(0)" id="coupon-toggle">Click here to enter your code</a></p>
+            <div class="coupon-toggle">
+                Have a coupon? <a href="javascript:void(0)" id="coupon-link">Click here to enter your code</a>
+            </div>
             <div id="coupon-form" class="coupon-form" style="display: none;">
-                <input type="text" placeholder="Enter your coupon code" id="coupon-input" class="form-control">
+                <div class="input-group">
+                    <input type="text" name="coupon_code" class="form-control" placeholder="Coupon code" value="{{ old('coupon_code') }}">
+                    <button class="btn btn-apply" type="button">Apply coupon</button>
+                </div>
             </div>
         </div>
 
-        <div class="checkout-row">
-            <!-- Left Column: Billing Details & Additional Info -->
-            <div class="checkout-left">
-                <!-- Billing Details -->
-                <div class="checkout-section">
-                    <h3 class="section-heading">Billing details</h3>
-                    <form id="checkout-form" method="POST" action="/checkout">
-                        @csrf
+        <form id="checkout-form" method="POST" action="/checkout">
+            @csrf
 
-                        <input type="hidden" name="plan_name" value="{{ $plan_name }}">
-                        <input type="hidden" name="amount" value="{{ $amount }}">
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul class="mb-0">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
-                        <div class="form-group">
-                            <input type="text" name="first_name" placeholder="First name" class="form-control @error('first_name') is-invalid @enderror" value="{{ old('first_name') }}" required>
-                            @error('first_name')
-                                <span class="error-text">{{ $message }}</span>
-                            @enderror
+            <input type="hidden" name="plan_name" value="{{ $plan_name }}">
+            <input type="hidden" name="amount" value="{{ $amount }}">
+
+            <div class="row">
+                <!-- Left Column - Billing Details -->
+                <div class="col-md-8">
+                    <div class="billing-section">
+                        <h3 class="section-title">Billing details</h3>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input type="text" name="first_name" class="form-control @error('first_name') is-invalid @enderror" placeholder="First name" value="{{ old('first_name') }}" required>
+                                    @error('first_name')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input type="text" name="last_name" class="form-control @error('last_name') is-invalid @enderror" placeholder="Last name" value="{{ old('last_name') }}" required>
+                                    @error('last_name')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
                         </div>
 
                         <div class="form-group">
-                            <input type="text" name="last_name" placeholder="Last name" class="form-control @error('last_name') is-invalid @enderror" value="{{ old('last_name') }}" required>
-                            @error('last_name')
-                                <span class="error-text">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group">
-                            <input type="text" name="company_name" placeholder="Company name" class="form-control @error('company_name') is-invalid @enderror" value="{{ old('company_name') }}">
+                            <input type="text" name="company_name" class="form-control @error('company_name') is-invalid @enderror" placeholder="Company name (optional)" value="{{ old('company_name') }}">
                             @error('company_name')
-                                <span class="error-text">{{ $message }}</span>
+                                <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
 
                         <div class="form-group">
                             <select name="country" class="form-control @error('country') is-invalid @enderror" required>
-                                <option value="India">India</option>
-                                <option value="United States">United States</option>
-                                <option value="United Kingdom">United Kingdom</option>
-                                <option value="Canada">Canada</option>
-                                <option value="Australia">Australia</option>
-                                <option value="Other">Other</option>
+                                <option value="India" {{ old('country', 'India') == 'India' ? 'selected' : '' }}>India</option>
+                                <option value="United States" {{ old('country') == 'United States' ? 'selected' : '' }}>United States</option>
+                                <option value="United Kingdom" {{ old('country') == 'United Kingdom' ? 'selected' : '' }}>United Kingdom</option>
+                                <option value="Canada" {{ old('country') == 'Canada' ? 'selected' : '' }}>Canada</option>
+                                <option value="Australia" {{ old('country') == 'Australia' ? 'selected' : '' }}>Australia</option>
                             </select>
                             @error('country')
-                                <span class="error-text">{{ $message }}</span>
+                                <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
 
                         <div class="form-group">
-                            <input type="text" name="address" placeholder="House number and street name" class="form-control @error('address') is-invalid @enderror" value="{{ old('address') }}" required>
+                            <input type="text" name="address" class="form-control @error('address') is-invalid @enderror" placeholder="House number and street name" value="{{ old('address') }}" required>
                             @error('address')
-                                <span class="error-text">{{ $message }}</span>
+                                <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
 
-                        <div class="form-group">
-                            <input type="text" name="city" placeholder="City" class="form-control @error('city') is-invalid @enderror" value="{{ old('city') }}" required>
-                            @error('city')
-                                <span class="error-text">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group">
-                            <input type="text" name="state" placeholder="State / Province" class="form-control @error('state') is-invalid @enderror" value="{{ old('state') }}" required>
-                            @error('state')
-                                <span class="error-text">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group">
-                            <input type="text" name="pin_code" placeholder="PIN Code" class="form-control @error('pin_code') is-invalid @enderror" value="{{ old('pin_code') }}" required>
-                            @error('pin_code')
-                                <span class="error-text">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group">
-                            <input type="tel" name="phone" placeholder="Phone" class="form-control @error('phone') is-invalid @enderror" value="{{ old('phone') }}" required>
-                            @error('phone')
-                                <span class="error-text">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group">
-                            <input type="email" name="email" placeholder="Email address" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}" required>
-                            @error('email')
-                                <span class="error-text">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <!-- Additional Information -->
-                        <div class="checkout-section additional-section">
-                            <h3 class="section-heading">Additional information</h3>
-                            
-                            <div class="form-group">
-                                <label>Order notes (optional)</label>
-                                <textarea name="order_notes" placeholder="Notes about your order, e.g. special notes for delivery" class="form-control @error('order_notes') is-invalid @enderror" rows="4">{{ old('order_notes') }}</textarea>
-                                @error('order_notes')
-                                    <span class="error-text">{{ $message }}</span>
-                                @enderror
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input type="text" name="house_number" class="form-control @error('house_number') is-invalid @enderror" placeholder="House number" value="{{ old('house_number') }}" required>
+                                    @error('house_number')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input type="text" name="city" class="form-control @error('city') is-invalid @enderror" placeholder="City / Town" value="{{ old('city') }}" required>
+                                    @error('city')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Submit button will be at the bottom -->
-                    </form>
-                </div>
-            </div>
-
-            <!-- Right Column: Order Summary & Payment -->
-            <div class="checkout-right">
-                <!-- Your Order -->
-                <div class="checkout-section order-summary">
-                    <h3 class="section-heading">Your order</h3>
-
-                    <div class="order-item">
-                        <div>
-                            <strong class="product-name">{{ $plan_name }} Plan</strong>
-                            <small class="text-muted">× 1</small>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <select name="state" class="form-control @error('state') is-invalid @enderror" required>
+                                        <option value="" disabled selected>State</option>
+                                        <option value="Uttar Pradesh" {{ old('state') == 'Uttar Pradesh' ? 'selected' : '' }}>Uttar Pradesh</option>
+                                        <option value="Delhi" {{ old('state') == 'Delhi' ? 'selected' : '' }}>Delhi</option>
+                                        <option value="Maharashtra" {{ old('state') == 'Maharashtra' ? 'selected' : '' }}>Maharashtra</option>
+                                        <option value="Karnataka" {{ old('state') == 'Karnataka' ? 'selected' : '' }}>Karnataka</option>
+                                        <option value="Tamil Nadu" {{ old('state') == 'Tamil Nadu' ? 'selected' : '' }}>Tamil Nadu</option>
+                                    </select>
+                                    @error('state')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input type="text" name="pin_code" class="form-control @error('pin_code') is-invalid @enderror" placeholder="PIN Code" value="{{ old('pin_code') }}" required>
+                                    @error('pin_code')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
                         </div>
-                        <strong class="price">₹{{ number_format($amount, 2) }}</strong>
-                    </div>
 
-                    <div class="order-divider"></div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input type="tel" name="phone" class="form-control @error('phone') is-invalid @enderror" placeholder="Phone" value="{{ old('phone') }}" required>
+                                    @error('phone')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input type="email" name="email" class="form-control @error('email') is-invalid @enderror" placeholder="Email address" value="{{ old('email') }}" required>
+                                    @error('email')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
 
-                    <div class="order-summary-row">
-                        <span>Subtotal:</span>
-                        <span class="price">₹{{ number_format($amount, 2) }}</span>
-                    </div>
-
-                    <div class="order-summary-row total-row">
-                        <span>Total:</span>
-                        <span class="price" id="total-amount">₹{{ number_format($amount, 2) }}</span>
+                        <!-- Additional Information -->
+                        <div class="additional-info">
+                            <h4 class="sub-section-title">Additional information</h4>
+                            <div class="form-group">
+                                <textarea name="order_notes" class="form-control" rows="4" placeholder="Order notes (optional)">{{ old('order_notes') }}</textarea>
+                                <small class="text-muted">Notes about your order, e.g. special notes for delivery.</small>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Payment Method -->
-                <div class="checkout-section payment-section">
-                    <h3 class="section-heading">Payment method</h3>
+                <!-- Right Column - Order Summary -->
+                <div class="col-md-4">
+                    <div class="order-summary">
+                        <h3 class="section-title">Your order</h3>
 
-                    <p class="payment-notice">
-                        Your personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our <a href="#" class="policy-link">privacy policy</a>.
-                    </p>
+                        <table class="order-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        {{ $plan_name }} Plan × 1
+                                    </td>
+                                    <td>₹{{ number_format($amount, 2) }}</td>
+                                </tr>
+                                @if ($amount > 0)
+                                    <tr>
+                                        <td>Browse: Unlimited</td>
+                                        <td>₹5.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Apply:</td>
+                                        <td>₹0.00</td>
+                                    </tr>
+                                @endif
+                            </tbody>
+                            <tfoot>
+                                <tr class="total-row">
+                                    <th>Total</th>
+                                    <td>
+                                        ₹{{ number_format($amount > 0 ? $amount + 5 : 0, 2) }}
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
 
-                    <button type="submit" form="checkout-form" class="btn-place-order">Place order</button>
+                        <!-- Payment Method -->
+                        <div class="payment-method">
+                            <h4 class="sub-section-title">Payment method</h4>
+
+                            @if ($amount > 0)
+                                <div class="payment-method__brand">
+                                    <img src="{{ asset('la-assets/img/payu-logo.svg') }}" alt="PayU" class="payment-method__logo" />
+                                    <div class="payment-method__info">
+                                        <strong>PayUBiz</strong>
+                                        <p class="payment-notice">
+                                            Pay securely by Credit / Debit Card or net banking through PayU.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <p class="payment-notice">
+                                    After you click <strong>Proceed to payment</strong>, you will be redirected to the PayU checkout to complete your payment.
+                                </p>
+                            @else
+                                <p class="payment-notice">
+                                    This is a free plan, so no payment is required.
+                                </p>
+                            @endif
+
+                            <button type="submit" class="btn btn-primary btn-block btn-place-order">
+                                {{ $amount > 0 ? 'Proceed to payment' : 'Place order' }}
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
+    </form>
     </div>
 </div>
 
 @endsection
 
 @section('styles')
-    <style>
-        .checkout-container {
-            background: #f8f9fa;
-            padding: 40px 20px;
-            min-height: calc(100vh - 200px);
-        }
+<style>
+    .checkout-wrapper {
+        background: #f8f9fa;
+        padding: 40px 0;
+        min-height: calc(100vh - 200px);
+    }
 
-        .checkout-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+    .payment-method__brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 15px 10px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 8px;
+        margin-bottom: 12px;
+        background: #fff;
+    }
 
-        /* Coupon Section */
-        .coupon-section {
-            background: #f0f8ff;
-            border: 3px solid #0093cc;
-            border-top: none;
-            padding: 20px;
-            margin-bottom: 30px;
-            border-radius: 4px;
-        }
+    .payment-method__logo {
+        height: 40px;
+        width: auto;
+    }
 
-        .coupon-text {
-            margin: 0;
-            color: #0093cc;
-            font-size: 14px;
-        }
+    .payment-method__info {
+        flex: 1;
+    }
 
-        .coupon-text a {
-            color: #0093cc;
-            text-decoration: none;
-            cursor: pointer;
-        }
+    .payment-method__info strong {
+        display: block;
+        font-size: 16px;
+        margin-bottom: 4px;
+    }
 
-        .coupon-text a:hover {
-            text-decoration: underline;
-        }
+    /* Coupon Section */
+    .coupon-section {
+        background: #fff3cd;
+        border: 1px dashed #856404;
+        border-radius: 4px;
+        padding: 15px;
+        margin-bottom: 30px;
+    }
 
-        .coupon-form {
-            margin-top: 15px;
-        }
+    .coupon-toggle {
+        color: #856404;
+        font-size: 14px;
+    }
 
-        /* Checkout Layout */
-        .checkout-row {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 30px;
-        }
+    .coupon-toggle a {
+        color: #856404;
+        text-decoration: underline;
+        cursor: pointer;
+        font-weight: 600;
+    }
 
-        .checkout-left,
-        .checkout-right {
-            background: white;
-            padding: 30px;
-            border-radius: 4px;
-        }
+    .coupon-form {
+        margin-top: 15px;
+    }
 
-        .checkout-section {
-            margin-bottom: 30px;
-        }
+    .btn-apply {
+        background: #856404;
+        color: white;
+        border: none;
+        padding: 8px 20px;
+    }
 
-        .checkout-section:last-child {
-            margin-bottom: 0;
-        }
+    .btn-apply:hover {
+        background: #6d5303;
+        color: white;
+    }
 
-        .section-heading {
-            font-size: 18px;
-            font-weight: 600;
-            color: #2c7aa3;
-            margin-bottom: 20px;
-            margin-top: 0;
-        }
+    /* Billing Section */
+    .billing-section {
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
 
-        /* Form Styling */
-        .form-group {
-            margin-bottom: 15px;
-        }
+    .section-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #dee2e6;
+    }
 
-        .form-control {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 14px;
-            font-family: inherit;
-            transition: border-color 0.3s;
-        }
+    .sub-section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #495057;
+        margin: 20px 0 15px;
+    }
 
-        .form-control:focus {
-            outline: none;
-            border-color: #2c7aa3;
-            box-shadow: 0 0 0 2px rgba(44, 122, 163, 0.1);
-        }
+    .form-group {
+        margin-bottom: 20px;
+    }
 
-        .form-control.is-invalid {
-            border-color: #dc3545;
-        }
+    .form-control {
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        padding: 10px 12px;
+        height: auto;
+        font-size: 14px;
+    }
 
-        .form-control::placeholder {
-            color: #999;
-        }
+    .form-control:focus {
+        border-color: #80bdff;
+        box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+    }
 
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #333;
-            font-size: 14px;
-        }
+    .invalid-feedback {
+        display: block;
+        font-size: 12px;
+        color: #dc3545;
+        margin-top: 5px;
+    }
 
-        .error-text {
-            color: #dc3545;
-            font-size: 12px;
-            margin-top: 4px;
-            display: block;
-        }
+    select.form-control {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 30px;
+    }
 
-        /* Additional Section */
-        .additional-section {
-            margin-top: 30px;
-            padding-top: 30px;
-            border-top: 1px solid #eee;
-        }
+    /* Additional Info */
+    .additional-info {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #dee2e6;
+    }
 
-        /* Order Summary */
+    textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    /* Order Summary */
+    .order-summary {
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        position: sticky;
+        top: 20px;
+    }
+
+    .order-table {
+        width: 100%;
+        margin-bottom: 25px;
+    }
+
+    .order-table th {
+        font-size: 14px;
+        font-weight: 600;
+        color: #495057;
+        padding: 10px 0;
+        border-bottom: 2px solid #dee2e6;
+    }
+
+    .order-table td {
+        padding: 10px 0;
+        border-bottom: 1px solid #dee2e6;
+        font-size: 14px;
+    }
+
+    .order-table td:last-child,
+    .order-table th:last-child {
+        text-align: right;
+    }
+
+    .total-row {
+        background: #f8f9fa;
+    }
+
+    .total-row th,
+    .total-row td {
+        padding: 15px 0;
+        font-size: 16px;
+        font-weight: 700;
+        border-top: 2px solid #dee2e6;
+    }
+
+    /* Payment Method */
+    .payment-method {
+        margin-top: 20px;
+    }
+
+    .payment-notice {
+        font-size: 13px;
+        color: #6c757d;
+        margin: 15px 0;
+        line-height: 1.6;
+    }
+
+    .privacy-link {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+    .privacy-link:hover {
+        text-decoration: underline;
+    }
+
+    .btn-place-order {
+        background: #2c7aa3;
+        border: none;
+        padding: 12px 20px;
+        font-size: 16px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        width: 100%;
+    }
+
+    .btn-place-order:hover {
+        background: #1f5a7a;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .billing-section,
         .order-summary {
-            border: 1px solid #ddd;
             padding: 20px;
-            background: #f9f9f9;
         }
 
-        .order-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #e0e0e0;
+        .order-summary {
+            margin-top: 20px;
         }
+    }
 
-        .product-name {
-            font-size: 14px;
-            color: #333;
+    /* Bootstrap overrides */
+    .container {
+        max-width: 1140px;
+        padding: 0 15px;
+    }
+
+    .row {
+        margin-right: -15px;
+        margin-left: -15px;
+    }
+
+    .col-md-6,
+    .col-md-8,
+    .col-md-4 {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+</style>
+@endsection
+
+@section('scripts')
+<script>
+    document.getElementById('coupon-link').addEventListener('click', function() {
+        var couponForm = document.getElementById('coupon-form');
+        if (couponForm.style.display === 'none') {
+            couponForm.style.display = 'block';
+        } else {
+            couponForm.style.display = 'none';
         }
-
-        .product-name + small {
-            display: block;
-            color: #999;
-            font-size: 12px;
-            margin-top: 3px;
-        }
-
-        .price {
-            font-weight: 700;
-            color: #2c7aa3;
-            font-size: 16px;
-        }
-
-        .order-divider {
-            height: 1px;
-            background: #e0e0e0;
-            margin: 15px 0;
-        }
-
-        .order-summary-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            font-size: 14px;
-            color: #666;
-        }
-
-        .total-row {
-            font-size: 16px;
-            font-weight: 700;
-            color: #333;
-            padding-top: 10px;
-            border-top: 2px solid #ddd;
-        }
-
-        /* Payment Section */
-        .payment-section {
-            margin-top: 30px;
-        }
-
-        .payment-notice {
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 20px;
-            line-height: 1.6;
-        }
-
-        .policy-link {
-            color: #2c7aa3;
-            text-decoration: none;
-        }
-
-        .policy-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Button */
-        .btn-place-order {
-            width: 100%;
-            padding: 12px 24px;
-            background: #2c7aa3;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .btn-place-order:hover {
-            background: #1f5578;
-            box-shadow: 0 4px 12px rgba(44, 122, 163, 0.3);
-        }
-
-        .btn-place-order:active {
-            transform: scale(0.98);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .checkout-row {
-                grid-template-columns: 1fr;
-            }
-
-            .checkout-left,
-            .checkout-right {
-                padding: 20px;
-            }
-
-            .section-heading {
-                font-size: 16px;
-            }
-        }
-
-    </style>
+    });
+</script>
 @endsection

@@ -35,7 +35,13 @@ class PayuService
         $this->key = config('payu.merchant_key');
         $this->salt = config('payu.salt');
         $this->env = config('payu.env'); // 0 for sandbox, 1 for production
-        
+
+        if (empty($this->key) || empty($this->salt)) {
+            throw new \RuntimeException(
+                'PayU configuration is incomplete. Please set PAYU_MERCHANT_KEY and PAYU_SALT in your .env file (and clear config cache if needed).'
+            );
+        }
+
         // Uncomment and adjust when you have the actual PayU SDK
         // require_once(base_path('vendor/payu/PayU.php'));
         // $this->payu = new \PayU();

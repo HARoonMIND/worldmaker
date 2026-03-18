@@ -30,7 +30,7 @@
                     <p>Technical / Non-technical</p>
                 </div>
                 <div class="plan-footer">
-                    <button class="btn-plan">BUY NOW</button>
+                    <button class="btn-plan" onclick="redirectToCheckout('FREE', 0)">BUY NOW</button>
                 </div>
             </div>
 
@@ -52,7 +52,7 @@
                     <p>Apply Unlimited job Non-technical</p>
                 </div>
                 <div class="plan-footer">
-                    <button class="btn-plan">BUY NOW</button>
+                    <button class="btn-plan" onclick="redirectToCheckout('PAID', 10)">BUY NOW</button>
                 </div>
             </div>
         </div>
@@ -81,7 +81,7 @@
                     <p>0 - Resume Download</p>
                 </div>
                 <div class="plan-footer">
-                    <button class="btn-plan">BUY NOW</button>
+                    <button class="btn-plan" onclick="redirectToCheckout('FREE', 0)">BUY NOW</button>
                 </div>
             </div>
 
@@ -103,7 +103,7 @@
                     <p>10 - Resume Download</p>
                 </div>
                 <div class="plan-footer">
-                    <button class="btn-plan">BUY NOW</button>
+                    <button class="btn-plan" onclick="redirectToCheckout('Silver', 49)">BUY NOW</button>
                 </div>
             </div>
 
@@ -125,7 +125,7 @@
                     <p>25 - Resume Download</p>
                 </div>
                 <div class="plan-footer">
-                    <button class="btn-plan">BUY NOW</button>
+                    <button class="btn-plan" onclick="redirectToCheckout('Gold', 99)">BUY NOW</button>
                 </div>
             </div>
 
@@ -147,7 +147,7 @@
                     <p>40 - Resume Download</p>
                 </div>
                 <div class="plan-footer">
-                    <button class="btn-plan">BUY NOW</button>
+                    <button class="btn-plan" onclick="redirectToCheckout('Diamond', 149)">BUY NOW</button>
                 </div>
             </div>
         </div>
@@ -512,4 +512,13 @@
         }
     }
 </style>
+
+<script>
+    function redirectToCheckout(planName, amount) {
+        // Encode the plan name to handle spaces and special characters
+        const encodedPlanName = encodeURIComponent(planName);
+        // Redirect to checkout page with plan details
+        window.location.href = '/checkout?plan=' + encodedPlanName + '&amount=' + amount;
+    }
+</script>
 @endsection

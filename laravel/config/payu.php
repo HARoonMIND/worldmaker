@@ -10,7 +10,8 @@ return [
     | Use test key for sandbox environment and production key for live.
     |
     */
-    'merchant_key' => env('PAYU_MERCHANT_KEY', ''),
+    // Uses the environment keys configured in .env (PAYU_KEY/PAYU_SALT)
+    'merchant_key' => env('PAYU_KEY', env('PAYU_MERCHANT_KEY', '')),
 
     /*
     |--------------------------------------------------------------------------

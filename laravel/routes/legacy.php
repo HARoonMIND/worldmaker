@@ -114,3 +114,10 @@ Route::get('/subscription/plans', function() {
 Route::get('/checkout', [CheckoutController::class, 'index']);
 Route::post('/checkout', [CheckoutController::class, 'store']);
 Route::get('/checkout/success/{orderId}', [CheckoutController::class, 'success']);
+
+// PayU payment routes
+Route::get('/payu/checkout/{orderId}', [CheckoutController::class, 'payuCheckout']);
+Route::post('/payu/success', [CheckoutController::class, 'payuSuccess']);
+Route::post('/payu/failure', [CheckoutController::class, 'payuFailure']);
+Route::get('/payu/success', [CheckoutController::class, 'payuSuccess']);
+Route::get('/payu/failure', [CheckoutController::class, 'payuFailure']);
