@@ -9,6 +9,7 @@ use App\Http\Controllers\HR\ContactController;
 use App\Http\Controllers\Maker\CompanyController;
 use App\Http\Controllers\Maker\SupplierController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\ForgotPasswordController;
 
 /*
 |--------------------------------------------------------------------------
@@ -45,6 +46,12 @@ Route::get('/login', function () {
 
 Route::post('/action-login', [StudentLogin::class, 'login'])->name('login.submit');
 Route::get('/action-logout', [StudentLogin::class, 'logout'])->name('logout');
+
+// Password Reset Routes
+Route::get('/forgot-password', [ForgotPasswordController::class, 'showForgotPasswordForm'])->name('password.request');
+Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
+Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'showResetForm'])->name('password.reset');
+Route::post('/reset-password', [ForgotPasswordController::class, 'reset'])->name('password.update');
 
 // Contact Page Routes
 Route::get('/contact', [ContactController::class, 'index']);
