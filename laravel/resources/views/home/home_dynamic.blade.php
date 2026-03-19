@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - WorldMakers.in - Job Civil Engg.(B.Tech, B.Arch, Polytech, ITI etc)</title>
 
+    @include('partials.favicon')
+
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -535,6 +537,47 @@
             overflow: hidden;
         }
 
+        /* Subscription Modal Styles */
+        .plan-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .price-display .strikethrough {
+            text-decoration: line-through;
+            font-size: 0.8em;
+        }
+
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
+            color: white;
+            border-radius: 15px 15px 0 0;
+            padding: 20px 30px;
+        }
+
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .subscribe-btn {
+            transition: all 0.3s ease;
+        }
+
+        .subscribe-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(54, 139, 162, 0.3);
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .hero-section h1 {
@@ -798,7 +841,9 @@
                         </div>
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="badge bg-success">{{ $job->job_type ?? 'Full Time' }}</span>
-                            <a href="{{ url('/#') }}" class="btn btn-sm btn-primary">Apply Now</a>
+                            <a href="{{ url('/#') }}" class="btn btn-sm btn-primary apply-btn">
+    <i class="fas fa-paper-plane me-1"></i>Apply Now
+</a>
                         </div>
                     </div>
                 </div>
@@ -973,6 +1018,76 @@
     </div>
 </footer>
 
+<!-- Subscription Modal -->
+<div class="modal fade" id="subscriptionModal" tabindex="-1" aria-labelledby="subscriptionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="subscriptionModalLabel">
+                    <i class="fas fa-crown me-2" style="color: #00b19e;"></i>
+                    Choose Your Subscription Plan
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-4">
+                    <h4 class="text-primary">Student Subscription Plans</h4>
+                    <p class="text-muted">Unlock unlimited job opportunities and advance your career</p>
+                </div>
+                
+                <div class="row">
+                    <!-- FREE Plan -->
+                    <div class="col-md-6 mb-3">
+                        <div class="card plan-card h-100">
+                            <div class="card-body text-center">
+                                <h5 class="card-title text-muted">FREE</h5>
+                                <div class="price-display mb-3">
+                                    <span class="strikethrough text-muted">₹10</span>
+                                    <div class="h2 text-primary mb-0">₹0</div>
+                                    <small class="text-muted">Monthly</small>
+                                </div>
+                                <ul class="list-unstyled mb-4">
+                                    <li><i class="fas fa-check text-success me-2"></i>Max 5 Jobs Apply</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Technical & Non-technical</li>
+                                </ul>
+                                <button class="btn btn-outline-primary w-100 subscribe-btn" data-plan="FREE" data-price="0">
+                                    <i class="fas fa-user-plus me-2"></i>Subscribe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- PAID Plan -->
+                    <div class="col-md-6 mb-3">
+                        <div class="card plan-card h-100 border-primary">
+                            <div class="card-body text-center position-relative">
+                                <span class="badge bg-danger position-absolute top-0 start-50 translate-middle-x mt-n3">POPULAR</span>
+                                <h5 class="card-title text-primary">PAID</h5>
+                                <div class="price-display mb-3">
+                                    <div class="h2 text-primary mb-0">₹10</div>
+                                    <small class="text-muted">Monthly</small>
+                                </div>
+                                <ul class="list-unstyled mb-4">
+                                    <li><i class="fas fa-check text-success me-2"></i>Unlimited Technical Jobs</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Unlimited Non-technical Jobs</li>
+                                </ul>
+                                <button class="btn btn-primary w-100 subscribe-btn" data-plan="PAID" data-price="10">
+                                    <i class="fas fa-user-plus me-2"></i>Subscribe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Need to register first?</strong> Click "Subscribe" to create your account and choose your plan.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -997,6 +1112,47 @@
                 }, 500);
             }, 1500); // Show loader for at least 1.5 seconds
         });
+
+        // Handle Apply buttons for non-logged-in users
+        function handleApplyButtons() {
+            const applyButtons = document.querySelectorAll('.apply-btn, [href*="apply"], .btn-apply');
+            
+            applyButtons.forEach(button => {
+                // Check if user is not logged in (you may need to adjust this logic)
+                if (!button.dataset.loggedIn) {
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        
+                        // Show subscription modal
+                        const modal = new bootstrap.Modal(document.getElementById('subscriptionModal'));
+                        modal.show();
+                    });
+                }
+            });
+        }
+
+        // Handle Subscribe buttons in modal
+        function handleSubscribeButtons() {
+            const subscribeButtons = document.querySelectorAll('.subscribe-btn');
+            
+            subscribeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const plan = this.dataset.plan;
+                    const price = this.dataset.price;
+                    
+                    // Store selected plan in sessionStorage for use after registration
+                    sessionStorage.setItem('selectedPlan', plan);
+                    sessionStorage.setItem('selectedPrice', price);
+                    
+                    // Redirect to student registration page
+                    window.location.href = '/register/student';
+                });
+            });
+        }
+
+        // Initialize all handlers
+        handleApplyButtons();
+        handleSubscribeButtons();
     });
 </script>
 </body>

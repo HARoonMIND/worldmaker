@@ -10,6 +10,7 @@ use App\Http\Controllers\Maker\CompanyController;
 use App\Http\Controllers\Maker\SupplierController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ForgotPasswordController;
+use App\Http\Controllers\StudentRegistrationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,8 +22,8 @@ use App\Http\Controllers\ForgotPasswordController;
 */
 
 // Student Registration Routes
-Route::get('/register/student', [HomeController::class, 'studentRegistration']);
-Route::post('/register/student/submit', [HomeController::class, 'studentRegistrationSubmit'])->name('student.registration.submit');
+Route::get('/register/student', [StudentRegistrationController::class, 'showRegistrationForm']);
+Route::post('/register/student/submit', [StudentRegistrationController::class, 'register'])->name('student.registration.submit');
 
 // Student CRUD Routes (for admin or authenticated users)
 Route::prefix('admin/students')->group(function () {
