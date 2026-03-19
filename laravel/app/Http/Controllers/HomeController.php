@@ -116,7 +116,7 @@ class HomeController extends BaseController
      */
     public function supplierRegistration()
     {
-        return view('maker.supplier.registration');
+        return view('supplier.supplier_registration');
     }
 
     /**

@@ -1,6 +1,6 @@
 @extends('home.layouts.master')
 
-@section('title', 'Student Registration')
+@section('title', 'Supplier Registration')
 
 @section('content')
     <div class="container">
@@ -9,14 +9,14 @@
                 <div class="card shadow-lg border-0 rounded-lg mt-5 mb-5">
                     <div class="card-header bg-primary text-white">
                         <h3 class="text-center font-weight-light my-2">
-                            <i class="fas fa-user-graduate"></i> Student Registration
+                            <i class="fas fa-industry"></i> Supplier Registration
                         </h3>
                     </div>
                     <div class="card-body p-4">
-                        <p class="text-muted text-center mb-4">Register as a student to find jobs and opportunities in
-                            Civil Engineering</p>
+                        <p class="text-muted text-center mb-4">Register as a supplier to showcase your products and services to
+                            Civil Engineering companies</p>
 
-                        <form method="POST" action="/register/student/submit">
+                        <form method="POST" action="/register/supplier/submit">
                             @csrf
 
                             <div class="row mb-3">
@@ -46,9 +46,9 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating mb-3">
-                                        <input type="text" name="student_id" class="form-control" id="student_id"
-                                               placeholder="Student ID">
-                                        <label for="student_id">Student ID (Optional)</label>
+                                        <input type="text" name="company_name" class="form-control" id="company_name"
+                                               placeholder="Company Name">
+                                        <label for="company_name">Company Name (Optional)</label>
                                     </div>
                                 </div>
                             </div>
@@ -57,6 +57,23 @@
                                 <textarea name="address" class="form-control" id="address" placeholder="Address"
                                           style="height: 100px"></textarea>
                                 <label for="address">Address</label>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" name="category" class="form-control" id="category"
+                                               placeholder="Category">
+                                        <label for="category">Product Category</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" name="gst_number" class="form-control" id="gst_number"
+                                               placeholder="GST Number">
+                                        <label for="gst_number">GST Number (Optional)</label>
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="row mb-3">

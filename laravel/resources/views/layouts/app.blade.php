@@ -14,7 +14,11 @@
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
 
     <!-- Scripts -->
-    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    <link href="{{ asset('la-assets/css/bootstrap.css') }}" rel="stylesheet">
+    <link href="{{ asset('la-assets/css/app.css') }}" rel="stylesheet">
+    <script src="{{ asset('la-assets/js/bootstrap.js') }}"></script>
+    <script src="{{ asset('la-assets/js/app.js') }}"></script>
+    {{-- @vite(['resources/sass/app.scss', 'resources/js/app.js']) --}}
 </head>
 <body>
     <div id="app">

@@ -31,7 +31,7 @@ class StudentRegistrationController extends Controller
         
         $selectedPlanDetails = $plans[$selectedPlan] ?? $plans['FREE'];
         
-        return view('auth.student-registration', compact('selectedPlanDetails', 'selectedPlan', 'selectedPrice'));
+        return view('maker.student.student_registration', compact('selectedPlanDetails', 'selectedPlan', 'selectedPrice'));
     }
     
     /**

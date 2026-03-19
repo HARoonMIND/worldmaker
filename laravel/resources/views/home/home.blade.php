@@ -439,7 +439,7 @@
                         <a class="nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}" href="{{ route('suppliers.index') }}">Suppliers</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('jobs.*') ? 'active' : '' }}" href="{{ route('jobs.index') }}">Jobs</a>
+                        <a class="nav-link {{ request()->is('/') ? 'active' : '' }}" href="{{ url('/') }}">Jobs</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">About</a>
@@ -634,7 +634,7 @@
                 @endforelse
             </div>
             <div class="text-center mt-4">
-                <a href="{{ route('jobs.index') }}" class="btn btn-primary-custom">View All Jobs</a>
+                <a href="{{ url('/') }}" class="btn btn-primary-custom">View All Jobs</a>
             </div>
         </div>
     </section>

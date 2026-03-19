@@ -39,6 +39,7 @@ Route::prefix('admin/students')->group(function () {
 // Registration Routes
 Route::get('/register/supplier', [HomeController::class, 'supplierRegistration']);
 Route::get('/register/company', [HomeController::class, 'companyRegistration']);
+Route::post('/register/company/submit', [HomeController::class, 'companyRegistrationSubmit'])->name('company.registration.submit');
 
 // Login Route - using existing view
 Route::get('/login', function () {

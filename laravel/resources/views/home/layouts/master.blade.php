@@ -143,7 +143,7 @@
                     <a class="nav-link {{ Request::is('/') ? 'active' : '' }}" href="/">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Find Jobs</a>
+                    <a class="nav-link" href="#section-title">Find Jobs</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#">Companies</a>
