@@ -13,3 +13,23 @@ use App\Http\Controllers\HomepageController;
 */
 
 Route::get('/', [HomepageController::class, 'index'])->name('home');
+
+Route::get('/companies', function () {
+    return view('home.companies');
+})->name('companies.index');
+
+Route::get('/about', function () {
+    return view('home.about');
+})->name('about');
+
+Route::get('/suppliers', function () {
+    return view('home.suppliers');
+})->name('suppliers.index');
+
+Route::get('/privacy', function () {
+    return view('home.privacy');
+})->name('privacy');
+
+Route::get('/terms', function () {
+    return view('home.terms');
+})->name('terms');

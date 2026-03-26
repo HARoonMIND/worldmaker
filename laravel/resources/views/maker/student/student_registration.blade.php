@@ -1,13 +1,23 @@
-@extends('home.layouts.master')
+@extends('layouts.app')
 
 @section('title', 'Student Registration')
 
 @section('content')
-    <div class="container">
+    <!-- Page Header -->
+    <section style="background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%); color: white; padding: 40px 0; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 36px; font-weight: 700; margin-bottom: 10px;">
+                <i class="fas fa-graduation-cap me-2"></i>Student Registration
+            </h1>
+            <p style="font-size: 16px; opacity: 0.9;">Register to find your dream job in civil engineering</p>
+        </div>
+    </section>
+
+    <div class="container py-5">
         <div class="row justify-content-center">
             <div class="col-lg-10">
-                <div class="card shadow-lg border-0 rounded-lg mt-5 mb-5">
-                    <div class="card-header bg-primary text-white">
+                <div class="card shadow-lg border-0 rounded-lg">
+                    <div class="card-header text-white" style="background: #368ba2; padding: 20px;">
                         <h3 class="text-center font-weight-light my-2">
                             <i class="fas fa-user-graduate"></i> Student Registration Form
                         </h3>
@@ -268,7 +278,7 @@
                                 <a href="/" class="btn btn-secondary btn-lg me-2">
                                     <i class="fas fa-times"></i> Cancel
                                 </a>
-                                <button type="submit" class="btn btn-primary btn-lg">
+                                <button type="submit" class="btn btn-lg" style="background: #00b19e; border: none; color: white;">
                                     <i class="fas fa-user-plus"></i> Register
                                 </button>
                             </div>
@@ -291,14 +301,13 @@
         .card-header {
             border-top-left-radius: 15px !important;
             border-top-right-radius: 15px !important;
-            padding: 20px;
         }
         .form-floating > .form-control:focus ~ label {
-            color: #3498db;
+            color: #368ba2;
         }
         .form-floating > .form-control:focus {
-            border-color: #3498db;
-            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+            border-color: #368ba2;
+            box-shadow: 0 0 0 0.2rem rgba(54, 139, 162, 0.25);
         }
     </style>
 @endsection

@@ -720,11 +720,11 @@
     </div>
 </nav>
 
-<!-- Hero Section -->
-<section class="hero-section">
-    <div class="container">
-        <h1>{{ isset($heroContent['main_title']) ? $heroContent['main_title'] : 'We Will Choose Best For You' }}</h1>
-        <p>{{ isset($heroContent['subtitle']) ? $heroContent['subtitle'] : 'Placement Services | Company Listings | Material Suppliers' }}</p>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <h1>{{ isset($heroContent['main_title']) ? $heroContent['main_title'] : 'We Will Choose Best For You' }}</h1>
+                <p>{{ isset($heroContent['subtitle']) ? $heroContent['subtitle'] : 'Placement Services | Company Listings | Material Suppliers' }}</p>
 
         <div class="search-box mt-4">
             <form class="row g-3 justify-content-center">
