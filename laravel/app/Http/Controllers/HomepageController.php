@@ -73,7 +73,7 @@ class HomepageController extends Controller
             'phone' => '+91 1234567890'
         ], $contactInfo);
 
-        return view('home.home_dynamic', compact(
+        return view('home.home', compact(
             'heroContent',
             'categoryContent',
             'featuredJobsContent',

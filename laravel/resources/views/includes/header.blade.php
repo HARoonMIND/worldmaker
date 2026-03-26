@@ -1,0 +1,101 @@
+<!-- Top Header -->
+<div class="top-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <i class="far fa-envelope"></i>
+                <a href="mailto:contact@worldmakers.in" class="text-white text-decoration-none me-3">
+                    contact@worldmakers.in
+                </a>
+                <i class="fas fa-phone-alt ms-2"></i>
+                <a href="tel:+911234567890" class="text-white text-decoration-none">
+                    +91 1234567890
+                </a>
+            </div>
+            <div class="col-md-6 text-end">
+                <a href="#" class="text-white text-decoration-none me-2 social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white text-decoration-none me-2 social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white text-decoration-none me-2 social-icon"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="text-white text-decoration-none social-icon"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url('/') }}">
+            World<span>Makers</span>.in
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ url('/') }}">
+                        Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url('/#') }}">
+                        Find Jobs
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('companies.*') ? 'active' : '' }}" href="{{ url('/companies') }}">
+                        Companies
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ url('/about') }}">
+                        About Us
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ url('/contact') }}">
+                        Contact
+                    </a>
+                </li>
+
+                <!-- Registration Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        Register
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="{{ url('/register/student') }}">
+                                <i class="fas fa-graduation-cap me-2" style="color: #00b19e;"></i>Student Registration
+                            </a></li>
+                        <li><a class="dropdown-item" href="{{ url('/register/supplier') }}">
+                                <i class="fas fa-truck me-2" style="color: #368ba2;"></i>Supplier Registration
+                            </a></li>
+                        <li><a class="dropdown-item" href="{{ url('/register/company') }}">
+                                <i class="fas fa-industry me-2" style="color: #00b19e;"></i>Company Registration
+                            </a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item ms-2">
+                    <a class="btn btn-primary" href="{{ url('/#') }}">
+                        Post a Job
+                    </a>
+                </li>
+
+                <li class="nav-item ms-2">
+                    @guest
+                        <a class="btn btn-outline-primary" href="{{ url('/login') }}">
+                            Login
+                        </a>
+                    @else
+                        <a class="btn btn-outline-primary" href="{{ url('/logout') }}">
+                            Logout
+                        </a>
+                    @endguest
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

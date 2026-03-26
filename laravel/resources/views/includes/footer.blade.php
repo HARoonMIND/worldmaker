@@ -1,0 +1,9 @@
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; {{ date('Y') }} WorldMakers.in. All rights reserved. |
+            <a href="{{ route('privacy') }}">Privacy Policy</a> |
+            <a href="{{ route('terms') }}">Terms of Use</a>
+        </p>
+    </div>
+</footer>
