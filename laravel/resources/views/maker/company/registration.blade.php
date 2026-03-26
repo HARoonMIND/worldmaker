@@ -43,6 +43,15 @@
                             <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
                         </div>
                         
+                        <div class="form-group mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="terms_accepted" id="terms_accepted" required>
+                                <label class="form-check-label" for="terms_accepted">
+                                    I Agree With <a href="{{ route('terms.conditions') }}" target="_blank" class="text-primary">Terms & Conditions</a> <span class="text-danger">*</span>
+                                </label>
+                            </div>
+                        </div>
+                        
                         <div class="d-grid gap-2">
                             <button type="submit" class="btn btn-primary">Register</button>
                         </div>

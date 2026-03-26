@@ -38,8 +38,14 @@ Route::prefix('admin/students')->group(function () {
 
 // Registration Routes
 Route::get('/register/supplier', [HomeController::class, 'supplierRegistration']);
+Route::post('/register/supplier/submit', [HomeController::class, 'supplierRegistrationSubmit'])->name('supplier.registration.submit');
 Route::get('/register/company', [HomeController::class, 'companyRegistration']);
 Route::post('/register/company/submit', [HomeController::class, 'companyRegistrationSubmit'])->name('company.registration.submit');
+
+// Terms and Conditions Page
+Route::get('/terms-and-conditions', function () {
+    return view('terms');
+})->name('terms.conditions');
 
 // Login Route - using existing view
 Route::get('/login', function () {

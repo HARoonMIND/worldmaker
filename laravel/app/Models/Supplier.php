@@ -11,13 +11,21 @@ class Supplier extends Model
 
     protected $fillable = [
         'name',
+        'company_name',
         'email',
+        'username',
+        'password',
         'phone',
+        'address',
+        'city',
+        'pincode',
         'contact_person',
         'description',
         'services',
         'opening_time',
         'closing_time',
+        'logo',
+        'terms_accepted',
         'supplier_category_id',
         'is_active',
     ];
@@ -26,6 +34,7 @@ class Supplier extends Model
         'opening_time' => 'datetime:H:i',
         'closing_time' => 'datetime:H:i',
         'is_active' => 'boolean',
+        'terms_accepted' => 'boolean',
     ];
 
     public function category()

@@ -116,7 +116,11 @@ class HomeController extends BaseController
      */
     public function supplierRegistration()
     {
-        return view('supplier.supplier_registration');
+        $categories = \App\Models\SupplierCategory::where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
+        
+        return view('supplier.supplier_registration', compact('categories'));
     }
 
     /**
@@ -128,14 +132,62 @@ class HomeController extends BaseController
     public function supplierRegistrationSubmit(Request $request)
     {
         $validated = $request->validate([
-            'company_name' => 'required|string|max:255',
-            'contact_person' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
+            'name' => 'required|string|max:255',
+            'company_name' => 'nullable|string|max:255',
+            'supplier_category_id' => 'required|exists:supplier_categories,id',
+            'email' => 'required|string|email|max:255|unique:suppliers,email',
+            'address' => 'required|string|max:500',
+            'pincode' => 'required|string|max:10',
             'phone' => 'required|string|max:20',
+            'city' => 'required|string|max:255',
+            'opening_time' => 'nullable|date_format:H:i',
+            'closing_time' => 'nullable|date_format:H:i',
+            'username' => 'required|string|max:255|unique:suppliers,username',
+            'description' => 'nullable|string|max:1000',
+            'password' => 'required|string|min:8|confirmed',
+            'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'terms_accepted' => 'required|accepted',
         ]);
 
-        // Logic to create supplier user would go here
-        return redirect()->back()->with('success', 'Supplier registration submitted successfully!');
+        try {
+            // Handle file upload
+            $logoPath = null;
+            if ($request->hasFile('logo')) {
+                $logoPath = $request->file('logo')->store('logos', 'public');
+            }
+
+            // Create supplier record
+            $supplier = \App\Models\Supplier::create([
+                'name' => $validated['name'],
+                'company_name' => $validated['company_name'] ?? null,
+                'supplier_category_id' => $validated['supplier_category_id'],
+                'email' => $validated['email'],
+                'address' => $validated['address'],
+                'pincode' => $validated['pincode'],
+                'phone' => $validated['phone'],
+                'city' => $validated['city'],
+                'opening_time' => $validated['opening_time'] ?? null,
+                'closing_time' => $validated['closing_time'] ?? null,
+                'username' => $validated['username'],
+                'description' => $validated['description'] ?? null,
+                'password' => bcrypt($validated['password']),
+                'logo' => $logoPath,
+                'terms_accepted' => true,
+                'is_active' => false, // Admin approval required
+            ]);
+
+            return redirect()->back()->with('success', 'Supplier registration submitted successfully! Your account is pending admin approval.');
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->back()
+                ->withErrors($e->validator)
+                ->withInput();
+        } catch (\Exception $e) {
+            \Log::error('Supplier registration error: ' . $e->getMessage());
+            return redirect()->back()
+                ->with('error', 'Registration failed. Please try again.')
+                ->withInput();
+        }
     }
 
     /**
@@ -162,6 +214,7 @@ class HomeController extends BaseController
             'email' => 'required|string|email|max:255|unique:users',
             'phone' => 'required|string|max:20',
             'address' => 'required|string|max:500',
+            'terms_accepted' => 'required|accepted',
         ]);
 
         // Logic to create company user would go here

@@ -16,80 +16,166 @@
                         <p class="text-muted text-center mb-4">Register as a supplier to showcase your products and services to
                             Civil Engineering companies</p>
 
-                        <form method="POST" action="/register/supplier/submit">
+                        @if(session('success'))
+                            <div class="alert alert-success">
+                                {{ session('success') }}
+                            </div>
+                        @endif
+
+                        @if(session('error'))
+                            <div class="alert alert-danger">
+                                {{ session('error') }}
+                            </div>
+                        @endif
+
+                        @if($errors->any())
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">
+                                    @foreach($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <form method="POST" action="/register/supplier/submit" enctype="multipart/form-data">
                             @csrf
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" name="name" class="form-control @error('name') is-invalid @enderror" id="name"
+                                               placeholder="Company Name, Firm Name, Shop Name etc...." value="{{ old('name') }}" required>
+                                        <label for="name">Material Suppliers Name <span class="text-danger">*</span></label>
+                                        @error('name')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
 
                             <div class="row mb-3">
                                 <div class="col-md-6">
                                     <div class="form-floating mb-3">
-                                        <input type="text" name="name" class="form-control" id="name"
-                                               placeholder="Full Name" required>
-                                        <label for="name">Full Name <span class="text-danger">*</span></label>
+                                        <select name="supplier_category_id" class="form-control @error('supplier_category_id') is-invalid @enderror" id="supplier_category_id" required>
+                                            <option value="">Select Supplier Type</option>
+                                            @if(isset($categories))
+                                                @foreach($categories as $category)
+                                                    <option value="{{ $category->id }}" {{ old('supplier_category_id') == $category->id ? 'selected' : '' }}>
+                                                        {{ $category->name }}
+                                                    </option>
+                                                @endforeach
+                                            @endif
+                                        </select>
+                                        <label for="supplier_category_id">Supplier Category <span class="text-danger">*</span></label>
+                                        @error('supplier_category_id')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating mb-3">
                                         <input type="email" name="email" class="form-control" id="email"
-                                               placeholder="Email" required>
-                                        <label for="email">Email Address <span class="text-danger">*</span></label>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row mb-3">
-                                <div class="col-md-6">
-                                    <div class="form-floating mb-3">
-                                        <input type="text" name="phone" class="form-control" id="phone"
-                                               placeholder="Phone" required>
-                                        <label for="phone">Phone Number <span class="text-danger">*</span></label>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-floating mb-3">
-                                        <input type="text" name="company_name" class="form-control" id="company_name"
-                                               placeholder="Company Name">
-                                        <label for="company_name">Company Name (Optional)</label>
+                                               placeholder="Enter an active email" required>
+                                        <label for="email">Email <span class="text-danger">*</span></label>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="form-floating mb-3">
-                                <textarea name="address" class="form-control" id="address" placeholder="Address"
-                                          style="height: 100px"></textarea>
-                                <label for="address">Address</label>
+                                <textarea name="address" class="form-control" id="address" placeholder="Enter Address"
+                                          style="height: 80px" required></textarea>
+                                <label for="address">Company Address <span class="text-danger">*</span></label>
                             </div>
 
                             <div class="row mb-3">
                                 <div class="col-md-6">
                                     <div class="form-floating mb-3">
-                                        <input type="text" name="category" class="form-control" id="category"
-                                               placeholder="Category">
-                                        <label for="category">Product Category</label>
+                                        <input type="text" name="pincode" class="form-control" id="pincode"
+                                               placeholder="Enter CityPin" required>
+                                        <label for="pincode">Pincode <span class="text-danger">*</span></label>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating mb-3">
-                                        <input type="text" name="gst_number" class="form-control" id="gst_number"
-                                               placeholder="GST Number">
-                                        <label for="gst_number">GST Number (Optional)</label>
+                                        <input type="text" name="phone" class="form-control" id="phone"
+                                               placeholder="Enter the mobile number" required>
+                                        <label for="phone">Mobile Number <span class="text-danger">*</span></label>
                                     </div>
                                 </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" name="city" class="form-control" id="city"
+                                               placeholder="Select city" required>
+                                        <label for="city">City <span class="text-danger">*</span></label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="time" name="opening_time" class="form-control" id="opening_time"
+                                               value="--:-- --">
+                                        <label for="opening_time">Office Opening Time</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="time" name="closing_time" class="form-control" id="closing_time"
+                                               value="--:-- --">
+                                        <label for="closing_time">Office Closing Time</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" name="username" class="form-control" id="username"
+                                               placeholder="Enter Username" required>
+                                        <label for="username">Your Username <span class="text-danger">*</span></label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <textarea name="description" class="form-control" id="description" placeholder="Write something....."
+                                          style="height: 100px"></textarea>
+                                <label for="description">Description</label>
                             </div>
 
                             <div class="row mb-3">
                                 <div class="col-md-6">
                                     <div class="form-floating mb-3">
                                         <input type="password" name="password" class="form-control" id="password"
-                                               placeholder="Password" required>
+                                               placeholder="Enter Password" required>
                                         <label for="password">Password <span class="text-danger">*</span></label>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating mb-3">
                                         <input type="password" name="password_confirmation" class="form-control"
-                                               id="password_confirmation" placeholder="Confirm Password" required>
+                                               id="password_confirmation" placeholder="Enter Password Again" required>
                                         <label for="password_confirmation">Confirm Password <span
                                                     class="text-danger">*</span></label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="logo" class="form-label">Logo (Optional)</label>
+                                        <input type="file" name="logo" class="form-control" id="logo" accept="image/*">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check mt-4">
+                                        <input class="form-check-input" type="checkbox" name="terms_accepted" id="terms_accepted" required>
+                                        <label class="form-check-label" for="terms_accepted">
+                                            I Agree With <a href="{{ route('terms.conditions') }}" target="_blank" class="text-primary">Terms & Conditions</a> <span class="text-danger">*</span>
+                                        </label>
                                     </div>
                                 </div>
                             </div>
@@ -99,7 +185,7 @@
                                     <i class="fas fa-times"></i> Cancel
                                 </a>
                                 <button type="submit" class="btn btn-primary btn-lg">
-                                    <i class="fas fa-user-plus"></i> Register
+                                    <i class="fas fa-user-plus"></i> REGISTER
                                 </button>
                             </div>
                         </form>
