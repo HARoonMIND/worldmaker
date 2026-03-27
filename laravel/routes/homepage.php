@@ -33,3 +33,7 @@ Route::get('/privacy', function () {
 Route::get('/terms-conditions/', function () {
     return view('home.terms');
 })->name('terms');
+
+Route::get('/refund-policy', function () {
+    return view('home.refund');
+})->name('refund');
