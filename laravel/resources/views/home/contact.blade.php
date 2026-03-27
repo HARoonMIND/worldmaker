@@ -4,27 +4,28 @@
 
 @section('content')
     <!-- Page Header -->
-    <section class="page-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 0; text-align: center;">
+    <section class="page-header" style="background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%); color: white; padding: 60px 0; text-align: center;">
         <div class="container">
-            <h1 style="font-size: 42px; font-weight: 700; margin-bottom: 10px;">Contact US</h1>
+            <h1 style="font-size: 42px; font-weight: 700; margin-bottom: 10px;">Contact Us</h1>
+            <p style="font-size: 16px; opacity: 0.9;">Get in touch with our support team</p>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section class="contact-section" style="padding: 80px 0;">
+    <section class="contact-section" style="padding: 80px 0; background: #f8f9fa;">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-10">
                     <!-- Email Info -->
                     <div class="contact-info text-center" style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); margin-bottom: 30px;">
-                        <h3 style="font-size: 24px; font-weight: 600; color: #2c3e50; margin-bottom: 20px;">Get in Touch</h3>
-                        <p style="font-size: 18px; color: #7f8c8d; margin-bottom: 10px;">Email - <a href="mailto:support@worldmakers.in" style="color: #3498db; text-decoration: none;">support@worldmakers.in</a></p>
+                        <h3 style="font-size: 24px; font-weight: 600; color: #368ba2; margin-bottom: 20px;">Get in Touch</h3>
+                        <p style="font-size: 18px; color: #7f8c8d; margin-bottom: 10px;">Email - <a href="mailto:support@worldmakers.in" style="color: #368ba2; text-decoration: none;">support@worldmakers.in</a></p>
                         <p class="mt-3" style="font-weight: bold;"><strong>or</strong></p>
                     </div>
 
                     <!-- Contact Form -->
                     <div class="contact-form" style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);">
-                        <h3 style="font-size: 24px; font-weight: 600; color: #2c3e50; margin-bottom: 30px; text-align: center;">Send Us a Message</h3>
+                        <h3 style="font-size: 24px; font-weight: 600; color: #368ba2; margin-bottom: 30px; text-align: center;">Send Us a Message</h3>
 
                         @if(session('success'))
                             <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -58,13 +59,13 @@
                                     <label for="name" class="form-label" style="font-weight: 500; color: #2c3e50; margin-bottom: 8px;">Name</label>
                                     <input type="text" class="form-control" id="name" name="name"
                                            placeholder="Enter your name" required
-                                           style="padding: 12px 15px; border: 2px solid #ecf0f1; border-radius: 8px; font-size: 15px;">
+                                           style="padding: 12px 15px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 15px;">
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label for="email" class="form-label" style="font-weight: 500; color: #2c3e50; margin-bottom: 8px;">Email</label>
                                     <input type="email" class="form-control" id="email" name="email"
                                            placeholder="Enter your email" required
-                                           style="padding: 12px 15px; border: 2px solid #ecf0f1; border-radius: 8px; font-size: 15px;">
+                                           style="padding: 12px 15px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 15px;">
                                 </div>
                             </div>
                             <div class="row">
@@ -72,29 +73,31 @@
                                     <label for="phone" class="form-label" style="font-weight: 500; color: #2c3e50; margin-bottom: 8px;">Phone</label>
                                     <input type="tel" class="form-control" id="phone" name="phone"
                                            placeholder="Enter your phone number" required
-                                           style="padding: 12px 15px; border: 2px solid #ecf0f1; border-radius: 8px; font-size: 15px;">
+                                           style="padding: 12px 15px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 15px;">
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label for="subject" class="form-label" style="font-weight: 500; color: #2c3e50; margin-bottom: 8px;">Subject</label>
                                     <input type="text" class="form-control" id="subject" name="subject"
                                            placeholder="Enter subject" required
-                                           style="padding: 12px 15px; border: 2px solid #ecf0f1; border-radius: 8px; font-size: 15px;">
+                                           style="padding: 12px 15px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 15px;">
                                 </div>
                             </div>
                             <div class="mb-3">
                                 <label for="message" class="form-label" style="font-weight: 500; color: #2c3e50; margin-bottom: 8px;">Message</label>
                                 <textarea class="form-control" id="message" name="message" rows="5"
                                           placeholder="Write your message here..." required
-                                          style="padding: 12px 15px; border: 2px solid #ecf0f1; border-radius: 8px; font-size: 15px; min-height: 150px;"></textarea>
+                                          style="padding: 12px 15px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 15px; min-height: 150px;"></textarea>
                             </div>
                             <div class="text-center">
-                                <button type="submit" class="btn-submit" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 40px; border: none; border-radius: 50px; font-size: 16px; font-weight: 600; cursor: pointer; transition: transform 0.3s; width: 100%;">Send Message</button>
+                                <button type="submit" class="btn-submit" style="background: #00b19e; color: white; padding: 15px 50px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; width: 100%;">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                                </button>
                             </div>
                         </form>
                     </div>
 
                     <!-- Contact Details Box -->
-                    <div class="contact-details-box" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 15px; margin-top: 30px;">
+                    <div class="contact-details-box" style="background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%); color: white; padding: 40px; border-radius: 15px; margin-top: 30px;">
                         <div class="contact-item" style="display: flex; align-items: start; margin-bottom: 25px;">
                             <i class="fas fa-map-marker-alt" style="font-size: 24px; margin-right: 15px; margin-top: 5px;"></i>
                             <div class="contact-item-content">
