@@ -1,4 +1,4 @@
-@extends('home.layouts.master')
+@extends('layouts.app')
 
 @section('title', 'Supplier Registration')
 
@@ -7,7 +7,7 @@
         <div class="row justify-content-center">
             <div class="col-lg-8">
                 <div class="card shadow-lg border-0 rounded-lg mt-5 mb-5">
-                    <div class="card-header bg-primary text-white">
+                    <div class="card-header text-white" style="background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);">
                         <h3 class="text-center font-weight-light my-2">
                             <i class="fas fa-industry"></i> Supplier Registration
                         </h3>
@@ -174,7 +174,7 @@
                                     <div class="form-check mt-4">
                                         <input class="form-check-input" type="checkbox" name="terms_accepted" id="terms_accepted" required>
                                         <label class="form-check-label" for="terms_accepted">
-                                            I Agree With <a href="{{ route('terms.conditions') }}" target="_blank" class="text-primary">Terms & Conditions</a> <span class="text-danger">*</span>
+                                            I Agree With <a href="{{ route('terms.conditions') }}" target="_blank" style="color: #368ba2;">Terms & Conditions</a> <span class="text-danger">*</span>
                                         </label>
                                     </div>
                                 </div>
@@ -184,14 +184,14 @@
                                 <a href="/" class="btn btn-secondary btn-lg me-2">
                                     <i class="fas fa-times"></i> Cancel
                                 </a>
-                                <button type="submit" class="btn btn-primary btn-lg">
+                                <button type="submit" class="btn btn-lg text-white" style="background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);">
                                     <i class="fas fa-user-plus"></i> REGISTER
                                 </button>
                             </div>
                         </form>
                     </div>
                     <div class="card-footer text-center py-3">
-                        <div class="small">Already have an account? <a href="/login">Login here</a></div>
+                        <div class="small">Already have an account? <a href="/login" style="color: #368ba2;">Login here</a></div>
                     </div>
                 </div>
             </div>
@@ -199,7 +199,7 @@
     </div>
 @endsection
 
-@section('styles')
+@push('styles')
     <style>
         .card {
             border-radius: 15px;
@@ -212,12 +212,18 @@
         }
 
         .form-floating > .form-control:focus ~ label {
-            color: #3498db;
+            color: #368ba2;
         }
 
         .form-floating > .form-control:focus {
-            border-color: #3498db;
-            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+            border-color: #368ba2;
+            box-shadow: 0 0 0 0.2rem rgba(54, 139, 162, 0.25);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            transition: all 0.3s ease;
         }
     </style>
-@endsection
+@endpush
