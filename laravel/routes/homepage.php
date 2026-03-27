@@ -30,6 +30,6 @@ Route::get('/privacy', function () {
     return view('home.privacy');
 })->name('privacy');
 
-Route::get('/terms', function () {
+Route::get('/terms-conditions/', function () {
     return view('home.terms');
 })->name('terms');
