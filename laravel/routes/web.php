@@ -26,10 +26,3 @@ require __DIR__ . '/legacy.php';
 require __DIR__ . '/admin_routes.php';
 
 
-Route::get('/test-config', function () {
-    dd(
-        config('payu.merchant_key'),
-        config('payu.salt'),
-        config('payu.env')
-    );
-});
