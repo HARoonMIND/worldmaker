@@ -58,6 +58,11 @@
                         Contact
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('subscription') ? 'active' : '' }}" href="{{ route('subscription') }}">
+                        Purchase Subscription
+                    </a>
+                </li>
 
                 <!-- Registration Dropdown -->
                 <li class="nav-item dropdown">

@@ -37,3 +37,7 @@ Route::get('/terms-conditions/', function () {
 Route::get('/refund-policy', function () {
     return view('home.refund');
 })->name('refund');
+
+Route::get('/subscription', function () {
+    return view('home.subscription');
+})->name('subscription');
