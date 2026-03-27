@@ -27,9 +27,15 @@ class AuthenticatedSessionController extends Controller
             'password' => ['required'],
         ]);
 
+        // Try default web guard (users table)
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+            return redirect()->intended(RouteServiceProvider::HOME);
+        }
 
+        // Try student guard (students table)
+        if (Auth::guard('student')->attempt($credentials)) {
+            $request->session()->regenerate();
             return redirect()->intended(RouteServiceProvider::HOME);
         }
 
@@ -43,10 +49,14 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request)
     {
-        Auth::guard('web')->logout();
+        // Check which guard is currently authenticated
+        if (Auth::guard('student')->check()) {
+            Auth::guard('student')->logout();
+        } else {
+            Auth::guard('web')->logout();
+        }
 
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
 
         return redirect('/');

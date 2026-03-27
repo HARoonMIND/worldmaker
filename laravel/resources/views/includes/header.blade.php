@@ -83,21 +83,44 @@
                     </ul>
                 </li>
 
+                <!-- Post a Job - Hidden for students -->
+                @if(!auth()->check() || !(auth()->user() instanceof \App\Models\Student))
                 <li class="nav-item ms-2">
                     <a class="btn btn-primary" href="{{ url('/#') }}">
                         Post a Job
                     </a>
                 </li>
+                @endif
 
                 <li class="nav-item ms-2">
                     @guest
                         <a class="btn btn-outline-primary" href="{{ url('/login') }}">
-                            Login
+                            <i class="fas fa-sign-in-alt me-1"></i> Login
                         </a>
                     @else
-                        <a class="btn btn-outline-primary" href="{{ url('/logout') }}">
-                            Logout
-                        </a>
+                        <div class="dropdown">
+                            <a class="btn btn-outline-primary dropdown-toggle" href="#" id="userDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-user-circle me-1"></i> {{ auth()->user()->student_name ?? auth()->user()->name ?? auth()->user()->email ?? 'User' }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li><a class="dropdown-item" href="{{ url('/dashboard') }}">
+                                    <i class="fas fa-tachometer-alt me-2" style="color: #00b19e;"></i>Dashboard
+                                </a></li>
+                                <li><a class="dropdown-item" href="{{ url('/profile') }}">
+                                    <i class="fas fa-user me-2" style="color: #368ba2;"></i>Profile
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" href="{{ url('/logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                        <i class="fas fa-sign-out-alt me-2" style="color: #e74c3c;"></i>Logout
+                                    </a>
+                                </li>
+                            </ul>
+                            <form id="logout-form" action="{{ url('/logout') }}" method="POST" class="d-none">
+                                @csrf
+                            </form>
+                        </div>
                     @endguest
                 </li>
             </ul>

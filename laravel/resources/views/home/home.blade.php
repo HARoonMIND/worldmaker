@@ -365,39 +365,43 @@
     </style>
 @endsection
 
-@section('scripts')
+@push('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Hide loader when page is fully loaded
-            window.addEventListener('load', function() {
+            // Hide loader function
+            function hideLoader() {
                 setTimeout(function() {
                     const loader = document.getElementById('pageLoader');
                     const body = document.body;
 
-                    // Add hidden class to fade out loader
-                    loader.classList.add('hidden');
-
-                    // Remove loading class from body to restore scrollbar
+                    if (loader) {
+                        loader.classList.add('hidden');
+                    }
                     body.classList.remove('loading');
 
-                    // Remove loader from DOM after transition completes
                     setTimeout(function() {
-                        loader.style.display = 'none';
+                        if (loader) {
+                            loader.style.display = 'none';
+                        }
                     }, 500);
-                }, 1500); // Show loader for at least 1.5 seconds
-            });
+                }, 1500);
+            }
+
+            // Hide loader when page is fully loaded
+            if (document.readyState === 'complete') {
+                hideLoader();
+            } else {
+                window.addEventListener('load', hideLoader);
+            }
 
             // Handle Apply buttons for non-logged-in users
             function handleApplyButtons() {
                 const applyButtons = document.querySelectorAll('.apply-btn, [href*="apply"], .btn-apply');
 
                 applyButtons.forEach(button => {
-                    // Check if user is not logged in (you may need to adjust this logic)
                     if (!button.dataset.loggedIn) {
                         button.addEventListener('click', function(e) {
                             e.preventDefault();
-
-                            // Show subscription modal
                             const modal = new bootstrap.Modal(document.getElementById('subscriptionModal'));
                             modal.show();
                         });
@@ -413,20 +417,15 @@
                     button.addEventListener('click', function() {
                         const plan = this.dataset.plan;
                         const price = this.dataset.price;
-
-                        // Store selected plan in sessionStorage for use after registration
                         sessionStorage.setItem('selectedPlan', plan);
                         sessionStorage.setItem('selectedPrice', price);
-
-                        // Redirect to student registration page
                         window.location.href = '/register/student';
                     });
                 });
             }
 
-            // Initialize all handlers
             handleApplyButtons();
             handleSubscribeButtons();
         });
     </script>
-@endsection
+@endpush
