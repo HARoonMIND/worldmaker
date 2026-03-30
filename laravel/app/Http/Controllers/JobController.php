@@ -1,0 +1,425 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Job;
+use App\Models\JobApplication;
+use App\Models\SupplierCategory;
+use App\Models\Supplier;
+use App\Models\StudentProfile;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+class JobController extends Controller
+{
+    /**
+     * Display a listing of jobs
+     */
+    public function index(Request $request)
+    {
+        $query = Job::with(['supplierCategory', 'supplier'])
+            ->active()
+            ->published()
+            ->latest('published_at');
+
+        // Filter by category
+        if ($request->filled('category')) {
+            $query->where('supplier_category_id', $request->category);
+        }
+
+        // Filter by job type
+        if ($request->filled('type')) {
+            $query->where('job_type', $request->type);
+        }
+
+        // Filter by location
+        if ($request->filled('location')) {
+            $query->where('location', 'like', '%' . $request->location . '%');
+        }
+
+        // Search by keyword
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%' . $search . '%')
+                  ->orWhere('description', 'like', '%' . $search . '%')
+                  ->orWhere('company_name', 'like', '%' . $search . '%');
+            });
+        }
+
+        $jobs = $query->paginate(10);
+        $categories = SupplierCategory::where('is_active', true)->orderBy('sort_order')->get();
+
+        return view('jobs.index', compact('jobs', 'categories'));
+    }
+
+    /**
+     * Show the form for creating a new job
+     */
+    public function create()
+    {
+        $categories = SupplierCategory::where('is_active', true)->orderBy('sort_order')->get();
+        
+        // Get supplier details if user is a supplier
+        $supplier = null;
+        if (Auth::guard('supplier')->check()) {
+            $supplier = Auth::guard('supplier')->user();
+        }
+
+        // Get user's job posting limit
+        $jobPostLimit = 4; // Default limit as shown in screenshot
+        $postedJobsCount = Job::where('user_id', Auth::id())->count();
+        $remainingPosts = max(0, $jobPostLimit - $postedJobsCount);
+
+        return view('jobs.create', compact('categories', 'supplier', 'jobPostLimit', 'postedJobsCount', 'remainingPosts'));
+    }
+
+    /**
+     * Store a newly created job
+     */
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'location' => 'nullable|string|max:255',
+            'job_type' => 'required|in:full_time,part_time,contract,internship,freelance',
+            'supplier_category_id' => 'required|exists:supplier_categories,id',
+            'description' => 'required|string',
+            'application_email' => 'required_without:application_url|nullable|email|max:255',
+            'application_url' => 'required_without:application_email|nullable|url|max:255',
+            'salary' => 'nullable|numeric|min:0',
+            'salary_currency' => 'nullable|string|max:3',
+            'company_name' => 'required|string|max:255',
+            'company_website' => 'nullable|url|max:255',
+            'company_tagline' => 'nullable|string|max:255',
+            'company_video' => 'nullable|url|max:255',
+            'company_twitter' => 'nullable|string|max:255',
+            'company_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120',
+            'terms' => 'required|accepted',
+        ]);
+
+        DB::beginTransaction();
+
+        try {
+            $job = new Job();
+            $job->title = $validated['title'];
+            $job->location = $validated['location'];
+            $job->job_type = $validated['job_type'];
+            $job->supplier_category_id = $validated['supplier_category_id'];
+            $job->description = $validated['description'];
+            $job->application_email = $validated['application_email'];
+            $job->application_url = $validated['application_url'];
+            
+            if ($request->filled('salary')) {
+                $job->salary_min = $validated['salary'];
+                $job->salary_max = $validated['salary'];
+            }
+            $job->salary_currency = $validated['salary_currency'] ?? 'INR';
+            $job->salary_period = 'yearly';
+
+            $job->company_name = $validated['company_name'];
+            $job->company_website = $validated['company_website'];
+            $job->company_tagline = $validated['company_tagline'];
+            $job->company_video_url = $validated['company_video'];
+            $job->company_twitter = $validated['company_twitter'];
+
+            // Handle logo upload
+            if ($request->hasFile('company_logo')) {
+                $logo = $request->file('company_logo');
+                $logoName = Str::slug($job->company_name) . '-' . time() . '.' . $logo->getClientOriginalExtension();
+                $logoPath = $logo->storeAs('company-logos', $logoName, 'public');
+                $job->company_logo = $logoPath;
+            }
+
+            // Set relationships
+            if (Auth::guard('supplier')->check()) {
+                $job->supplier_id = Auth::guard('supplier')->id();
+            }
+            $job->user_id = Auth::id();
+            $job->published_at = now();
+            $job->is_active = true;
+
+            $job->save();
+
+            DB::commit();
+
+            return redirect()->route('jobs.show', $job)
+                ->with('success', 'Job posted successfully!');
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'Failed to post job. Please try again.')->withInput();
+        }
+    }
+
+    /**
+     * Display the specified job
+     */
+    public function show(Job $job)
+    {
+        if (!$job->is_active) {
+            abort(404);
+        }
+
+        $job->load(['supplierCategory', 'supplier', 'applications']);
+
+        // Check if user has already applied
+        $hasApplied = false;
+        $userApplication = null;
+        if (Auth::check()) {
+            $userApplication = JobApplication::where('job_id', $job->id)
+                ->where('user_id', Auth::id())
+                ->first();
+            $hasApplied = !is_null($userApplication);
+        }
+
+        // Get student's application limits
+        $applicationLimit = 10; // Default as shown in screenshot
+        $userApplicationCount = 0;
+        if (Auth::check()) {
+            $userApplicationCount = JobApplication::where('user_id', Auth::id())->count();
+        }
+        $remainingApplications = max(0, $applicationLimit - $userApplicationCount);
+
+        return view('jobs.show', compact('job', 'hasApplied', 'userApplication', 'applicationLimit', 'userApplicationCount', 'remainingApplications'));
+    }
+
+    /**
+     * Show the form for editing the specified job
+     */
+    public function edit(Job $job)
+    {
+        $this->authorizeJob($job);
+
+        $categories = SupplierCategory::where('is_active', true)->orderBy('sort_order')->get();
+        $supplier = Auth::guard('supplier')->user();
+
+        return view('jobs.edit', compact('job', 'categories', 'supplier'));
+    }
+
+    /**
+     * Update the specified job
+     */
+    public function update(Request $request, Job $job)
+    {
+        $this->authorizeJob($job);
+
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'location' => 'nullable|string|max:255',
+            'job_type' => 'required|in:full_time,part_time,contract,internship,freelance',
+            'supplier_category_id' => 'required|exists:supplier_categories,id',
+            'description' => 'required|string',
+            'application_email' => 'required_without:application_url|nullable|email|max:255',
+            'application_url' => 'required_without:application_email|nullable|url|max:255',
+            'salary' => 'nullable|numeric|min:0',
+            'salary_currency' => 'nullable|string|max:3',
+            'company_name' => 'required|string|max:255',
+            'company_website' => 'nullable|url|max:255',
+            'company_tagline' => 'nullable|string|max:255',
+            'company_video' => 'nullable|url|max:255',
+            'company_twitter' => 'nullable|string|max:255',
+            'company_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120',
+            'is_active' => 'boolean',
+        ]);
+
+        DB::beginTransaction();
+
+        try {
+            $job->title = $validated['title'];
+            $job->location = $validated['location'];
+            $job->job_type = $validated['job_type'];
+            $job->supplier_category_id = $validated['supplier_category_id'];
+            $job->description = $validated['description'];
+            $job->application_email = $validated['application_email'];
+            $job->application_url = $validated['application_url'];
+            
+            if ($request->filled('salary')) {
+                $job->salary_min = $validated['salary'];
+                $job->salary_max = $validated['salary'];
+            }
+            $job->salary_currency = $validated['salary_currency'] ?? $job->salary_currency;
+
+            $job->company_name = $validated['company_name'];
+            $job->company_website = $validated['company_website'];
+            $job->company_tagline = $validated['company_tagline'];
+            $job->company_video_url = $validated['company_video'];
+            $job->company_twitter = $validated['company_twitter'];
+
+            // Handle logo upload
+            if ($request->hasFile('company_logo')) {
+                // Delete old logo
+                if ($job->company_logo && Storage::disk('public')->exists($job->company_logo)) {
+                    Storage::disk('public')->delete($job->company_logo);
+                }
+
+                $logo = $request->file('company_logo');
+                $logoName = Str::slug($job->company_name) . '-' . time() . '.' . $logo->getClientOriginalExtension();
+                $logoPath = $logo->storeAs('company-logos', $logoName, 'public');
+                $job->company_logo = $logoPath;
+            }
+
+            $job->is_active = $request->boolean('is_active', true);
+            $job->save();
+
+            DB::commit();
+
+            return redirect()->route('jobs.show', $job)
+                ->with('success', 'Job updated successfully!');
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'Failed to update job. Please try again.')->withInput();
+        }
+    }
+
+    /**
+     * Remove the specified job
+     */
+    public function destroy(Job $job)
+    {
+        $this->authorizeJob($job);
+
+        // Delete logo if exists
+        if ($job->company_logo && Storage::disk('public')->exists($job->company_logo)) {
+            Storage::disk('public')->delete($job->company_logo);
+        }
+
+        $job->delete();
+
+        return redirect()->route('jobs.index')
+            ->with('success', 'Job deleted successfully!');
+    }
+
+    /**
+     * Show preview of job before posting
+     */
+    public function preview(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'location' => 'nullable|string|max:255',
+            'job_type' => 'required|in:full_time,part_time,contract,internship,freelance',
+            'supplier_category_id' => 'required|exists:supplier_categories,id',
+            'description' => 'required|string',
+            'application_email' => 'required_without:application_url|nullable|email|max:255',
+            'salary' => 'nullable|numeric|min:0',
+            'salary_currency' => 'nullable|string|max:3',
+            'company_name' => 'required|string|max:255',
+            'company_website' => 'nullable|url|max:255',
+            'company_tagline' => 'nullable|string|max:255',
+        ]);
+
+        $category = SupplierCategory::find($validated['supplier_category_id']);
+        
+        // Create a temporary job object for preview
+        $job = new Job($validated);
+        $job->supplierCategory = $category;
+        $job->salary_min = $validated['salary'] ?? null;
+        $job->salary_max = $validated['salary'] ?? null;
+        $job->salary_currency = $validated['salary_currency'] ?? 'INR';
+        $job->published_at = now();
+
+        return view('jobs.preview', compact('job'));
+    }
+
+    /**
+     * Apply for a job
+     */
+    public function apply(Request $request, Job $job)
+    {
+        if (!$job->isOpenForApplications()) {
+            return back()->with('error', 'This job is no longer accepting applications.');
+        }
+
+        // Check if user has already applied
+        $existingApplication = JobApplication::where('job_id', $job->id)
+            ->where('user_id', Auth::id())
+            ->first();
+
+        if ($existingApplication) {
+            return back()->with('error', 'You have already applied for this job.');
+        }
+
+        $validated = $request->validate([
+            'cover_letter' => 'nullable|string|max:5000',
+            'resume' => 'nullable|file|mimes:pdf,doc,docx|max:5120',
+        ]);
+
+        DB::beginTransaction();
+
+        try {
+            $application = new JobApplication();
+            $application->job_id = $job->id;
+            $application->user_id = Auth::id();
+            
+            // Get student profile if exists
+            $studentProfile = StudentProfile::where('user_id', Auth::id())->first();
+            if ($studentProfile) {
+                $application->student_profile_id = $studentProfile->id;
+            }
+
+            $application->cover_letter = $validated['cover_letter'] ?? null;
+            $application->applied_at = now();
+            $application->status = 'pending';
+
+            // Handle resume upload
+            if ($request->hasFile('resume')) {
+                $resume = $request->file('resume');
+                $resumeName = 'resume-' . Auth::id() . '-' . time() . '.' . $resume->getClientOriginalExtension();
+                $resumePath = $resume->storeAs('resumes', $resumeName, 'private');
+                $application->resume_path = $resumePath;
+            }
+
+            $application->save();
+
+            DB::commit();
+
+            return redirect()->route('jobs.show', $job)
+                ->with('success', 'Application submitted successfully!');
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'Failed to submit application. Please try again.');
+        }
+    }
+
+    /**
+     * Get my posted jobs (for suppliers/companies)
+     */
+    public function myJobs()
+    {
+        $jobs = Job::with(['applications', 'supplierCategory'])
+            ->where('user_id', Auth::id())
+            ->latest()
+            ->paginate(10);
+
+        return view('jobs.my-jobs', compact('jobs'));
+    }
+
+    /**
+     * Get my applications (for students)
+     */
+    public function myApplications()
+    {
+        $applications = JobApplication::with(['job', 'job.supplierCategory'])
+            ->where('user_id', Auth::id())
+            ->latest('applied_at')
+            ->paginate(10);
+
+        return view('jobs.my-applications', compact('applications'));
+    }
+
+    /**
+     * Authorize job access (only owner can edit/delete)
+     */
+    private function authorizeJob(Job $job)
+    {
+        if ($job->user_id !== Auth::id() && !Auth::user()->hasRole('admin')) {
+            abort(403, 'Unauthorized action.');
+        }
+    }
+}

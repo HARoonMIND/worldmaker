@@ -25,4 +25,7 @@ require __DIR__ . '/legacy.php';
 // Admin routes
 require __DIR__ . '/admin_routes.php';
 
+// Job routes
+require __DIR__ . '/jobs.php';
+
 
