@@ -44,7 +44,7 @@ Route::post('/register/company/submit', [HomeController::class, 'companyRegistra
 
 // Terms and Conditions Page
 Route::get('/terms-and-conditions', function () {
-    return view('terms');
+    return view('home.terms');
 })->name('terms.conditions');
 
 // Login Route - using existing view

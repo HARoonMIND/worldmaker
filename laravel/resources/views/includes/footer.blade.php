@@ -3,7 +3,10 @@
     <div class="container">
         <div class="row">
             <div class="col-md-4">
-                <h5>About WorldMakers.in</h5>
+                <a href="/" class="d-flex align-items-center mb-3 text-decoration-none">
+                    <img src="{{ asset('la-assets/img/logo.png') }}" alt="WorldMakers.in" height="40" class="me-2">
+                    <span style="font-size: 20px; font-weight: 700; color: #368ba2;">World<span style="color: #3498db;">Makers</span>.in</span>
+                </a>
                 <p>India's leading job portal for civil engineering professionals. Connecting talent with opportunities in construction, architecture, and infrastructure since 2020.</p>
                 <div class="mt-3">
                     <i class="fas fa-map-marker-alt me-2" style="color: #00b19e;"></i> Delhi NCR, India<br>

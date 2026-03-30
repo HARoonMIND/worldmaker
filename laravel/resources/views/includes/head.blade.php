@@ -54,7 +54,7 @@
     }
 
     .navbar-brand {
-        font-size: 26px;
+        font-size: 20px;
         font-weight: 700;
         color: #368ba2 !important;
     }
