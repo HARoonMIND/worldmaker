@@ -11,13 +11,26 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->string('username')->unique()->nullable()->after('name');
-            $table->enum('user_type', ['student', 'supplier', 'company', 'admin'])->default('student')->after('password');
-            $table->boolean('is_active')->default(true)->after('user_type');
-            $table->string('phone')->nullable()->after('user_type');
-            $table->string('photo')->nullable()->after('phone');
-        });
+        if (!Schema::hasColumn('users', 'type')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->enum('type', ['student', 'supplier', 'company', 'admin'])->default('student')->after('password');
+            });
+        }
+        if (!Schema::hasColumn('users', 'is_active')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->boolean('is_active')->default(true);
+            });
+        }
+        if (!Schema::hasColumn('users', 'phone')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->string('phone')->nullable();
+            });
+        }
+        if (!Schema::hasColumn('users', 'photo')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->string('photo')->nullable();
+            });
+        }
     }
 
     /**
@@ -26,7 +39,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn(['username', 'user_type', 'is_active', 'phone', 'photo']);
+            $table->dropColumn(['type', 'is_active', 'phone', 'photo']);
         });
     }
 };

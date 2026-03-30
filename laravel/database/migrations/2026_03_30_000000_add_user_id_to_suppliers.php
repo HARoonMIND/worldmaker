@@ -12,9 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('suppliers', function (Blueprint $table) {
-            $table->foreignId('user_id')->nullable()->constrained()->after('id');
-            $table->dropUnique(['email']);
-            $table->dropColumn(['email', 'username', 'password']);
+            if (!Schema::hasColumn('suppliers', 'user_id')) {
+                $table->foreignId('user_id')->nullable()->constrained()->after('id');
+            }
+            if (Schema::hasColumn('suppliers', 'email')) {
+                $table->dropUnique(['email']);
+                $table->dropColumn(['email', 'username', 'password']);
+            }
         });
     }
 
