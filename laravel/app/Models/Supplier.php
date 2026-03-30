@@ -10,11 +10,9 @@ class Supplier extends Model
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'name',
         'company_name',
-        'email',
-        'username',
-        'password',
         'phone',
         'address',
         'city',
@@ -39,7 +37,12 @@ class Supplier extends Model
 
     public function category()
     {
-        return $this->belongsTo(SupplierCategory::class);
+        return $this->belongsTo(SupplierCategory::class, 'supplier_category_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function getOpeningTimeAttribute($value)

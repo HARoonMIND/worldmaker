@@ -135,14 +135,14 @@ class HomeController extends BaseController
             'name' => 'required|string|max:255',
             'company_name' => 'nullable|string|max:255',
             'supplier_category_id' => 'required|exists:supplier_categories,id',
-            'email' => 'required|string|email|max:255|unique:suppliers,email',
+            'email' => 'required|string|email|max:255|unique:users,email',
             'address' => 'required|string|max:500',
             'pincode' => 'required|string|max:10',
             'phone' => 'required|string|max:20',
             'city' => 'required|string|max:255',
             'opening_time' => 'nullable|date_format:H:i',
             'closing_time' => 'nullable|date_format:H:i',
-            'username' => 'required|string|max:255|unique:suppliers,username',
+            'username' => 'required|string|max:255|unique:users,username',
             'description' => 'nullable|string|max:1000',
             'password' => 'required|string|min:8|confirmed',
             'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
@@ -150,27 +150,34 @@ class HomeController extends BaseController
         ]);
 
         try {
+            // Create user first
+            $user = \App\Models\User::create([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'username' => $validated['username'],
+                'password' => bcrypt($validated['password']),
+                'type' => 'supplier',
+            ]);
+
             // Handle file upload
             $logoPath = null;
             if ($request->hasFile('logo')) {
                 $logoPath = $request->file('logo')->store('logos', 'public');
             }
 
-            // Create supplier record
+            // Create supplier record with user_id
             $supplier = \App\Models\Supplier::create([
+                'user_id' => $user->id,
                 'name' => $validated['name'],
                 'company_name' => $validated['company_name'] ?? null,
                 'supplier_category_id' => $validated['supplier_category_id'],
-                'email' => $validated['email'],
                 'address' => $validated['address'],
                 'pincode' => $validated['pincode'],
                 'phone' => $validated['phone'],
                 'city' => $validated['city'],
                 'opening_time' => $validated['opening_time'] ?? null,
                 'closing_time' => $validated['closing_time'] ?? null,
-                'username' => $validated['username'],
                 'description' => $validated['description'] ?? null,
-                'password' => bcrypt($validated['password']),
                 'logo' => $logoPath,
                 'terms_accepted' => true,
                 'is_active' => false, // Admin approval required
