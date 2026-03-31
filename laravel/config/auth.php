@@ -42,7 +42,7 @@
 			],
             'student' => [
                 'driver' => 'session',
-                'provider' => 'students',
+                'provider' => 'users',
             ],
 			'employee' => [
 				'driver' => 'session',

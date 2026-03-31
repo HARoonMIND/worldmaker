@@ -20,7 +20,7 @@ class User extends Authenticatable
         'username',
         'email',
         'password',
-        'user_type',
+        'type',
         'is_active',
         'phone',
         'photo',
@@ -55,7 +55,7 @@ class User extends Authenticatable
      */
     public function isStudent(): bool
     {
-        return $this->user_type === 'student';
+        return $this->type === 'student';
     }
 
     /**
@@ -63,7 +63,7 @@ class User extends Authenticatable
      */
     public function isSupplier(): bool
     {
-        return $this->user_type === 'supplier';
+        return $this->type === 'supplier';
     }
 
     /**
@@ -71,7 +71,7 @@ class User extends Authenticatable
      */
     public function isCompany(): bool
     {
-        return $this->user_type === 'company';
+        return $this->type === 'company';
     }
 
     /**
@@ -79,7 +79,7 @@ class User extends Authenticatable
      */
     public function isAdmin(): bool
     {
-        return $this->user_type === 'admin';
+        return $this->type === 'admin';
     }
 
     /**

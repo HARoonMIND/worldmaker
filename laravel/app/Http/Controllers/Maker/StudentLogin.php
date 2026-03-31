@@ -16,7 +16,7 @@ class StudentLogin extends Controller
      *
      * @var string
      */
-    protected $redirectTo = 'hr/employee/dashboard';
+    protected $redirectTo = '/dashboard';
 
     //   protected $username = 'emp_code';   // 👈 important
 
@@ -51,10 +51,8 @@ class StudentLogin extends Controller
         return [
             $field => $login,
             'password' => $request->password,
-            'status' => 1
+            'is_active' => true
         ];
-
-
     }
 
     public function login(Request $request)
@@ -71,14 +69,15 @@ class StudentLogin extends Controller
         // Attempt to log the user in
         if (Auth::guard('student')->attempt([
             $loginField => $request->input('emp_code'),
-            'password' => $request->input('password')
+            'password' => $request->input('password'),
+            'is_active' => true
         ], $request->has('remember'))) {
 
             // Regenerate session
             $request->session()->regenerate();
 
-            // Redirect to dashboard
-            return redirect()->intended('hr/employee/dashboard');
+            // Redirect all user types to dashboard
+            return redirect()->intended('dashboard');
         }
 
         // If login fails, redirect back with error

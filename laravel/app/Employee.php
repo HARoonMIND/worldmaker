@@ -15,14 +15,14 @@
 	use Illuminate\Database\Eloquent\Model;
 
 // use Illuminate\Database\Eloquent\SoftDeletes;
-	use Zizaco\Entrust\Traits\EntrustUserTrait;
+//	use Zizaco\Entrust\Traits\EntrustUserTrait;
 
 	class Employee extends Model implements AuthenticatableContract
 	{
 		use Authenticatable, CanResetPassword;
 
 		// use SoftDeletes;
-		use EntrustUserTrait;
+		// use EntrustUserTrait;
 
 		protected $table = 'employees';
 

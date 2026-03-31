@@ -42,7 +42,7 @@ class StudentRegistrationController extends Controller
         // Validate the registration data
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:students',
+            'email' => 'required|string|email|max:255|unique:users',
             'phone' => 'required|string|max:20',
             'password' => 'required|string|min:8|confirmed',
             'plan' => 'required|string|in:FREE,PAID',
@@ -52,28 +52,34 @@ class StudentRegistrationController extends Controller
         ]);
         
         try {
-            // Create the student
-            $student = \App\Models\Student::create([
+            // Create user first
+            $user = \App\Models\User::create([
                 'name' => $validated['name'],
                 'email' => $validated['email'],
+                'username' => strtolower(str_replace(' ', '', $validated['name'])) . rand(100, 999),
                 'phone' => $validated['phone'],
                 'password' => \Hash::make($validated['password']),
-                'plan' => $validated['plan'],
-                'experience' => $validated['experience'] ?? '',
-                'qualification' => $validated['qualification'] ?? '',
-                'skills' => $validated['skills'] ?? '',
-                'status' => 'active',
-                'created_at' => now(),
+                'type' => 'student',
+                'is_active' => true,
+            ]);
+            
+            // Create student profile
+            $student = \App\Models\StudentProfile::create([
+                'user_id' => $user->id,
+                'mobile' => $validated['phone'],
+                'photo' => null,
+                'resume' => null,
+                'terms_accepted' => true,
             ]);
             
             // Clear session data
             session()->forget(['selectedPlan', 'selectedPrice']);
             
-            // Log the student in
-            auth('student')->login($student);
+            // Log the user in
+            auth('student')->login($user);
             
             // Redirect to dashboard with success message
-            return redirect('/hr/employee/dashboard')
+            return redirect('/dashboard')
                 ->with('success', 'Registration successful! Welcome to WorldMakers.in');
                 
         } catch (\Exception $e) {

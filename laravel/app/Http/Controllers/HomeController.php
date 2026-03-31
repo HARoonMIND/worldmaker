@@ -221,10 +221,39 @@ class HomeController extends BaseController
             'email' => 'required|string|email|max:255|unique:users',
             'phone' => 'required|string|max:20',
             'address' => 'required|string|max:500',
+            'password' => 'required|string|min:8|confirmed',
             'terms_accepted' => 'required|accepted',
         ]);
 
-        // Logic to create company user would go here
-        return redirect()->back()->with('success', 'Company registration submitted successfully!');
+        try {
+            // Create user first
+            $user = \App\Models\User::create([
+                'name' => $validated['company_name'],
+                'email' => $validated['email'],
+                'username' => strtolower(str_replace(' ', '', $validated['company_name'])) . rand(100, 999),
+                'phone' => $validated['phone'],
+                'password' => bcrypt($validated['password']),
+                'type' => 'company',
+                'is_active' => false, // Admin approval required
+            ]);
+
+            // Create company profile
+            $company = \App\Models\CompanyProfile::create([
+                'user_id' => $user->id,
+                'company_name' => $validated['company_name'],
+                'company_type' => $validated['industry'],
+                'address' => $validated['address'],
+                'mobile' => $validated['phone'],
+                'terms_accepted' => true,
+            ]);
+
+            return redirect()->back()->with('success', 'Company registration submitted successfully! Your account is pending admin approval.');
+
+        } catch (\Exception $e) {
+            \Log::error('Company registration error: ' . $e->getMessage());
+            return redirect()->back()
+                ->with('error', 'Registration failed. Please try again.')
+                ->withInput();
+        }
     }
 }
