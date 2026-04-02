@@ -26,9 +26,34 @@ Route::middleware('guest')->group(function () {
     Route::post('reset-password', [NewPasswordController::class, 'store'])->name('password.update');
 });
 
-Route::middleware('auth')->group(function () {
+// Test route to verify file writing (outside auth middleware)
+Route::get('/test-log', function () {
+    $logMessage = "Test log route accessed at " . date('Y-m-d H:i:s') . "\n";
+    file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
+    return 'Log test - check middleware_test.log file';
+});
+
+Route::middleware('auth:student')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+    
+    // Test route to verify file writing
+    Route::get('/test-log', function () {
+        $logMessage = "Test log route accessed at " . date('Y-m-d H:i:s') . "\n";
+        file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
+        return 'Log test - check middleware_test.log file';
+    });
+    
+    // Main dashboard route - middleware will handle redirection
     Route::get('/dashboard', function () {
         return view('dashboard');
-    })->name('dashboard');
+    })->name('dashboard')->middleware('check.user.type');
+    
+    // Separate routes for each dashboard type
+    Route::get('/supplier-dashboard', function () {
+        return view('supplier-dashboard');
+    })->name('supplier.dashboard')->middleware('check.user.type');
+    
+    Route::get('/company-dashboard', function () {
+        return view('company-dashboard');
+    })->name('company.dashboard')->middleware('check.user.type');
 });

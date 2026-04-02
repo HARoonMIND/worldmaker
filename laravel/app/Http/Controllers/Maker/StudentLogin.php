@@ -24,11 +24,7 @@ class StudentLogin extends Controller
 
     public function __construct()
     {
-        if (isset($_COOKIE['snapshot_redirect_url']) && $_COOKIE['snapshot_redirect_url']) {
-            $redirectUrl = $_COOKIE['snapshot_redirect_url'];
-            setcookie('snapshot_redirect_url');
-            $this->redirectTo = $redirectUrl;
-        }
+        // Remove cookie interference - always redirect to dashboard
         $this->middleware('guest:student', ['except' => 'logout']);
     }
 

@@ -96,11 +96,29 @@ class StudentController extends Controller
 
     public function viewDashboard()
     {
+        // Test file write to see if this method is called
+        $logMessage = "StudentController viewDashboard called at " . date('Y-m-d H:i:s') . "\n";
+        file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
+        
         $student = Auth::guard('student')->user();
 
         if (!$student) {
             return redirect('/login');
         }
+
+        // Check user type and redirect accordingly
+        if ($student->type === 'supplier') {
+            $logMessage = "Redirecting supplier to supplier-dashboard at " . date('Y-m-d H:i:s') . "\n";
+            file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
+            return redirect('/supplier-dashboard');
+        } elseif ($student->type === 'company') {
+            $logMessage = "Redirecting company to company-dashboard at " . date('Y-m-d H:i:s') . "\n";
+            file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
+            return redirect('/company-dashboard');
+        }
+
+        $logMessage = "Showing student dashboard at " . date('Y-m-d H:i:s') . "\n";
+        file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
 
         return view('maker.employee.dashboard', [
             'student' => $student
