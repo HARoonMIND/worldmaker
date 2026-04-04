@@ -43,6 +43,7 @@ class StudentRegistrationController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
+            'username' => 'required|string|max:255|unique:users',
             'mobile' => 'required|string|max:20',
             'phone' => 'nullable|string|max:20',
             'password' => 'required|string|min:8|confirmed',
@@ -64,18 +65,56 @@ class StudentRegistrationController extends Controller
         ]);
         
         try {
+            // Handle file uploads
+            $photoPath = null;
+            $resumePath = null;
+            
+            error_log('Checking file uploads...');
+            error_log('Has photo: ' . ($request->hasFile('photo') ? 'Yes' : 'No'));
+            error_log('Has resume: ' . ($request->hasFile('resume') ? 'Yes' : 'No'));
+            
+            if ($request->hasFile('photo')) {
+                $photo = $request->file('photo');
+                error_log('Photo file found: ' . $photo->getClientOriginalName());
+                $photoPath = $photo->store('photos', 'public');
+                error_log('Photo stored at: ' . $photoPath);
+                // Store just the relative path without 'storage/' prefix
+                $photoPath = str_replace('storage/', '', $photoPath);
+                error_log('Final photo path: ' . $photoPath);
+            }
+            
+            if ($request->hasFile('resume')) {
+                $resume = $request->file('resume');
+                error_log('Resume file found: ' . $resume->getClientOriginalName());
+                $resumePath = $resume->store('resumes', 'public');
+                error_log('Resume stored at: ' . $resumePath);
+                // Store just the relative path without 'storage/' prefix
+                $resumePath = str_replace('storage/', '', $resumePath);
+                error_log('Final resume path: ' . $resumePath);
+            }
+            
+            error_log('Final paths - Photo: ' . $photoPath . ', Resume: ' . $resumePath);
+            
             // Create user first
+            error_log('Creating user with type: student');
+            error_log('Validated data: ' . json_encode($validated));
+            
             $user = \App\Models\User::create([
                 'name' => $validated['name'],
                 'email' => $validated['email'],
-                'username' => strtolower(str_replace(' ', '', $validated['name'])) . rand(100, 999),
+                'username' => $validated['username'],
                 'phone' => $validated['mobile'],
                 'password' => \Hash::make($validated['password']),
                 'type' => 'student',
                 'is_active' => true,
+                'photo' => $photoPath,
             ]);
             
+            error_log('User created with ID: ' . $user->id . ' and type: ' . $user->type);
+            
             // Create student profile
+            error_log('Creating student profile for user ID: ' . $user->id);
+            
             $student = \App\Models\StudentProfile::create([
                 'user_id' => $user->id,
                 'mobile' => $validated['mobile'],
@@ -89,10 +128,12 @@ class StudentRegistrationController extends Controller
                 'marital_status' => $validated['marital_status'] ?? null,
                 'city' => $validated['city'] ?? null,
                 'pincode' => $validated['pincode'] ?? null,
-                'photo' => null,
-                'resume' => null,
+                'photo' => $photoPath,
+                'resume' => $resumePath,
                 'terms_accepted' => true,
             ]);
+            
+            error_log('Student profile created with ID: ' . $student->id);
             
             // Clear session data
             session()->forget(['selectedPlan', 'selectedPrice']);

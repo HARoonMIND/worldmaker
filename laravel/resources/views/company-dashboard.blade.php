@@ -74,19 +74,89 @@
             @if(auth()->user() && auth()->user()->companyProfile)
                 <div class="row">
                     <div class="col-md-4">
-                        <strong>Gender:</strong>
-                        <p>{{ ucfirst(auth()->user()->companyProfile->gender ?? 'N/A') }}</p>
+                        <strong>Company Type:</strong>
+                        <p>{{ auth()->user()->companyProfile->company_type ?? 'N/A' }}</p>
                     </div>
-
                     <div class="col-md-4">
+                        <strong>Company Name:</strong>
+                        <p>{{ auth()->user()->companyProfile->company_name ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Company Status:</strong>
+                        <p>{{ auth()->user()->companyProfile->is_active ? 'Active' : 'Inactive' }}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <strong>Age of Company:</strong>
+                        <p>{{ auth()->user()->companyProfile->age_of_company ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Number of Members:</strong>
+                        <p>{{ auth()->user()->companyProfile->number_of_members ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Telephone:</strong>
+                        <p>{{ auth()->user()->companyProfile->telephone ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Mobile:</strong>
+                        <p>{{ auth()->user()->companyProfile->mobile ?? 'N/A' }}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <strong>Fax:</strong>
+                        <p>{{ auth()->user()->companyProfile->fax ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Opening Time:</strong>
+                        <p>{{ auth()->user()->companyProfile->opening_time ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Closing Time:</strong>
+                        <p>{{ auth()->user()->companyProfile->closing_time ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Working Days:</strong>
+                        <p>{{ auth()->user()->companyProfile->working_days_from ?? 'N/A' }} - {{ auth()->user()->companyProfile->working_days_to ?? 'N/A' }}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <strong>Website:</strong>
+                        <p><a href="{{ auth()->user()->companyProfile->website ?? '#' }}" target="_blank">{{ auth()->user()->companyProfile->website ?? 'N/A' }}</a></p>
+                    </div>
+                    <div class="col-md-3">
                         <strong>City:</strong>
                         <p>{{ auth()->user()->companyProfile->city ?? 'N/A' }}</p>
                     </div>
-
-                    <div class="col-md-4">
-                        <strong>Experience:</strong>
-                        <p>{{ auth()->user()->companyProfile->experience ?? 'N/A' }}</p>
+                    <div class="col-md-3">
+                        <strong>Pincode:</strong>
+                        <p>{{ auth()->user()->companyProfile->pincode ?? 'N/A' }}</p>
                     </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <strong>Address:</strong>
+                        <p>{{ auth()->user()->companyProfile->address ?? 'N/A' }}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <strong>Overview:</strong>
+                        <p>{{ auth()->user()->companyProfile->overview ?? 'N/A' }}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <strong>Terms Accepted:</strong>
+                        <p>{{ auth()->user()->companyProfile->terms_accepted ? 'Yes' : 'No' }}</p>
+                    </div>
+                </div>
+            @else
+                <div class="alert alert-info">
+                    <strong>Company Profile:</strong> Not completed yet. Please update your profile information.
                 </div>
             @endif
 

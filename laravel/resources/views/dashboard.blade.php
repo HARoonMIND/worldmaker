@@ -21,10 +21,21 @@
                     <div class="col-md-12 text-center">
 
                         @php
-                            $user = auth()->user();
-                            $photo = ($user && $user->photo)
-                                ? asset('storage/'.$user->photo)
-                                : 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
+                            $user = auth('student')->user();
+                            $photo = 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
+                            
+                            // Use full laravel/storage/app/public/ path
+                            if ($user && $user->photo) {
+                                $photoPath = $user->photo;
+                                // Add full path prefix
+                                $photo = '/laravel/storage/app/public/' . $photoPath;
+                            }
+                            
+                            // Try student profile photo
+                            if (isset($profileToShow) && $profileToShow->photo) {
+                                $photoPath = $profileToShow->photo;
+                                $photo = '/laravel/storage/app/public/' . $photoPath;
+                            }
                         @endphp
 
                         <img src="{{ $photo }}"
@@ -36,57 +47,159 @@
                 </div>
             </div>
 
+            @php
+                $user = auth('student')->user();
+                error_log('Auth User Data: ' . json_encode($user ? $user->toArray() : 'No user found'));
+                error_log('Auth Guard: ' . json_encode(auth()->guard()));
+            @endphp
+            
             <div class="row">
                 <div class="col-md-4">
                     <strong>Name:</strong>
-                    <p>{{ auth()->user()->name ?? 'N/A' }}</p>
+                    <p>{{ $user->name ?? 'N/A' }}</p>
                 </div>
 
                 <div class="col-md-4">
                     <strong>Username:</strong>
-                    <p>{{ auth()->user()->username ?? 'N/A' }}</p>
+                    <p>{{ $user->username ?? 'N/A' }}</p>
                 </div>
 
                 <div class="col-md-4">
                     <strong>Email:</strong>
-                    <p>{{ auth()->user()->email ?? 'N/A' }}</p>
+                    <p>{{ $user->email ?? 'N/A' }}</p>
                 </div>
             </div>
 
             <div class="row">
                 <div class="col-md-4">
                     <strong>Mobile:</strong>
-                    <p>{{ auth()->user()->phone ?? 'N/A' }}</p>
+                    <p>{{ $user->phone ?? 'N/A' }}</p>
                 </div>
 
                 <div class="col-md-4">
                     <strong>Account Type:</strong>
-                    <p><span class="badge bg-info">{{ auth()->user()->type ?? 'Student' }}</span></p>
+                    <p><span class="badge bg-info">{{ $user->type ?? 'Student' }}</span></p>
                 </div>
 
                 <div class="col-md-4">
                     <strong>Status:</strong>
-                    <p>{{ (auth()->user()->is_active ?? true) ? 'Active' : 'Inactive' }}</p>
+                    <p>{{ ($user->is_active ?? true) ? 'Active' : 'Inactive' }}</p>
                 </div>
             </div>
 
             {{-- Student Profile Info --}}
-            @if(auth()->user() && auth()->user()->studentProfile)
+            @php
+                $studentUser = auth('student')->user();
+                $studentProfile = null;
+                
+                if ($studentUser) {
+                    error_log('Student User Data: ' . json_encode($studentUser->toArray()));
+                    
+                    // Check if student profile exists in database for this user ID
+                    $directProfile = \App\Models\StudentProfile::where('user_id', $studentUser->id)->first();
+                    error_log('Direct Student Profile Query: ' . json_encode($directProfile ? $directProfile->toArray() : 'No profile found for user_id ' . $studentUser->id));
+                    
+                    // If user type is not 'student', try to fix it
+                    if ($studentUser->type !== 'student') {
+                        error_log('Fixing user type from ' . $studentUser->type . ' to student for user ID: ' . $studentUser->id);
+                        $studentUser->type = 'student';
+                        $studentUser->save();
+                        error_log('User type updated to: ' . $studentUser->type);
+                    }
+                    
+                    // Try to get student profile relationship
+                    try {
+                        $studentProfile = $studentUser->studentProfile;
+                        error_log('Student Profile Data: ' . json_encode($studentProfile ? $studentProfile->toArray() : 'No student profile'));
+                    } catch (Exception $e) {
+                        error_log('Error getting student profile: ' . $e->getMessage());
+                        $studentProfile = $directProfile; // Use direct query result as fallback
+                    }
+                } else {
+                    error_log('No student user found');
+                }
+                
+                error_log('Student Profile Check: ' . ($studentProfile ? 'Found' : 'Not found'));
+            @endphp
+            
+            @if($studentUser && ($studentProfile || $directProfile))
+                @php
+                    $profileToShow = $studentProfile ?: $directProfile;
+                @endphp
                 <div class="row">
                     <div class="col-md-4">
-                        <strong>Gender:</strong>
-                        <p>{{ ucfirst(auth()->user()->studentProfile->gender ?? 'N/A') }}</p>
+                        <strong>Mobile:</strong>
+                        <p>{{ $profileToShow->mobile ?? 'N/A' }}</p>
                     </div>
-
                     <div class="col-md-4">
-                        <strong>City:</strong>
-                        <p>{{ auth()->user()->studentProfile->city ?? 'N/A' }}</p>
+                        <strong>Gender:</strong>
+                        <p>{{ ucfirst($profileToShow->gender ?? 'N/A') }}</p>
                     </div>
-
+                    <div class="col-md-4">
+                        <strong>Date of Birth:</strong>
+                        <p>{{ $profileToShow->dob ? date('d M Y', strtotime($profileToShow->dob)) : 'N/A' }}</p>
+                    </div>
+                </div>
+                <div class="row">
                     <div class="col-md-4">
                         <strong>Experience:</strong>
-                        <p>{{ auth()->user()->studentProfile->experience ?? 'N/A' }}</p>
+                        <p>{{ $profileToShow->experience ?? 'N/A' }}</p>
                     </div>
+                    <div class="col-md-4">
+                        <strong>Course:</strong>
+                        <p>{{ $profileToShow->course ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Qualification:</strong>
+                        <p>{{ $profileToShow->qualification ?? 'N/A' }}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <strong>Language:</strong>
+                        <p>{{ $profileToShow->language ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Nationality:</strong>
+                        <p>{{ $profileToShow->nationality ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Marital Status:</strong>
+                        <p>{{ ucfirst($profileToShow->marital_status ?? 'N/A') }}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <strong>City:</strong>
+                        <p>{{ $profileToShow->city ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Pincode:</strong>
+                        <p>{{ $profileToShow->pincode ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Terms Accepted:</strong>
+                        <p>{{ $profileToShow->terms_accepted ? 'Yes' : 'No' }}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <strong>Photo:</strong>
+                        <p>{{ $profileToShow->photo ? 'Uploaded' : 'Not Uploaded' }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Resume:</strong>
+                        <p>{{ $profileToShow->resume ? 'Uploaded' : 'Not Uploaded' }}</p>
+                    </div>
+                </div>
+            @else
+                <div class="alert alert-warning">
+                    <strong>Debug Info:</strong><br>
+                    Student User: {{ $studentUser ? 'Found' : 'Not Found' }}<br>
+                    Student Profile: {{ $studentProfile ? 'Found' : 'Not Found' }}<br>
+                    Direct Profile: {{ $directProfile ? 'Found' : 'Not Found' }}<br>
+                    User ID: {{ $studentUser ? $studentUser->id : 'N/A' }}<br>
+                    User Type: {{ $studentUser ? $studentUser->type : 'N/A' }}
                 </div>
             @endif
 
@@ -158,19 +271,28 @@
         <div class="box-body">
             <div class="row text-center">
                 <div class="col-md-3 col-sm-6 col-xs-6">
+                    @if(isset($profileToShow) && $profileToShow->resume)
+                        <a href="/laravel/storage/app/public/{{ $profileToShow->resume }}" target="_blank" class="dashboard-card">
+                            <div class="icon-box">
+                                <i class="bi bi-file-earmark-text" style="font-size: 3rem;"></i>
+                            </div>
+                            <p>My Resume</p>
+                        </a>
+                    @else
+                        <a href="#" class="dashboard-card">
+                            <div class="icon-box">
+                                <i class="bi bi-file-earmark-text" style="font-size: 3rem;"></i>
+                            </div>
+                            <p>My Resume</p>
+                        </a>
+                    @endif
+                </div>
+                <div class="col-md-3 col-sm-6 col-xs-6">
                     <a href="#" class="dashboard-card">
                         <div class="icon-box">
                             <i class="bi bi-search" style="font-size: 3rem;"></i>
                         </div>
                         <p>Find Jobs</p>
-                    </a>
-                </div>
-                <div class="col-md-3 col-sm-6 col-xs-6">
-                    <a href="#" class="dashboard-card">
-                        <div class="icon-box">
-                            <i class="bi bi-file-earmark-text" style="font-size: 3rem;"></i>
-                        </div>
-                        <p>My Resume</p>
                     </a>
                 </div>
                 <div class="col-md-3 col-sm-6 col-xs-6">

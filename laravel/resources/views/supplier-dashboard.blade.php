@@ -74,19 +74,61 @@
             @if(auth()->user() && auth()->user()->supplierProfile)
                 <div class="row">
                     <div class="col-md-4">
-                        <strong>Gender:</strong>
-                        <p>{{ ucfirst(auth()->user()->supplierProfile->gender ?? 'N/A') }}</p>
+                        <strong>Phone:</strong>
+                        <p>{{ auth()->user()->supplierProfile->phone ?? 'N/A' }}</p>
                     </div>
-
                     <div class="col-md-4">
+                        <strong>Contact Person:</strong>
+                        <p>{{ auth()->user()->supplierProfile->contact_person ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Supplier Category:</strong>
+                        <p>{{ auth()->user()->supplierProfile->category->name ?? 'N/A' }}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <strong>Description:</strong>
+                        <p>{{ auth()->user()->supplierProfile->description ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Services:</strong>
+                        <p>{{ auth()->user()->supplierProfile->services ?? 'N/A' }}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <strong>Opening Time:</strong>
+                        <p>{{ auth()->user()->supplierProfile->opening_time ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Closing Time:</strong>
+                        <p>{{ auth()->user()->supplierProfile->closing_time ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-3">
                         <strong>City:</strong>
                         <p>{{ auth()->user()->supplierProfile->city ?? 'N/A' }}</p>
                     </div>
-
-                    <div class="col-md-4">
-                        <strong>Experience:</strong>
-                        <p>{{ auth()->user()->supplierProfile->experience ?? 'N/A' }}</p>
+                    <div class="col-md-3">
+                        <strong>Pincode:</strong>
+                        <p>{{ auth()->user()->supplierProfile->pincode ?? 'N/A' }}</p>
                     </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <strong>Address:</strong>
+                        <p>{{ auth()->user()->supplierProfile->address ?? 'N/A' }}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <strong>Terms Accepted:</strong>
+                        <p>{{ auth()->user()->supplierProfile->terms_accepted ? 'Yes' : 'No' }}</p>
+                    </div>
+                </div>
+            @else
+                <div class="alert alert-info">
+                    <strong>Supplier Profile:</strong> Not completed yet. Please update your profile information.
                 </div>
             @endif
 

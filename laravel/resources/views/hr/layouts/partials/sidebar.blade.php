@@ -9,9 +9,9 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
 <aside class="main-sidebar">
     <section class="sidebar">
         <ul class="sidebar-menu">
-            <li class="header">worldmakers.in</li>
-            <li <?php if (strpos(Request::url(), '/hr/employee/dashboard') !== false): ?> class="active" <?php endif; ?>>
-                <a href="{{ url('/hr/employee/dashboard') }}">
+            <li <?php if (strpos(Request::url(), '/dashboard') !== false): ?> class="active" <?php endif; ?>>
+                <a href="{{ url('/dashboard') }}">
+                    <i class="fa fa-user"></i>
                     <span>My Profile</span>
                 </a>
             </li>
@@ -86,6 +86,7 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
 
             <li <?php if (strpos(Request::url(), '/hr/employee/changePassword') !== false): ?> class="active" <?php endif; ?>>
                 <a href="{{ url('/hr/employee/changePassword') }}">
+                    <i class="fa fa-key"></i>
                     <span>Change Password</span>
                 </a>
             </li>

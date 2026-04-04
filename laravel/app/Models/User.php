@@ -10,6 +10,27 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    protected static function boot()
+    {
+        parent::boot();
+        
+        static::creating(function ($user) {
+            error_log('User Model creating - Type: ' . $user->type);
+        });
+        
+        static::created(function ($user) {
+            error_log('User Model created - ID: ' . $user->id . ', Type: ' . $user->type);
+        });
+        
+        static::saving(function ($user) {
+            error_log('User Model saving - Type: ' . $user->type);
+        });
+        
+        static::saved(function ($user) {
+            error_log('User Model saved - ID: ' . $user->id . ', Type: ' . $user->type);
+        });
+    }
+
     /**
      * The attributes that are mass assignable.
      *
