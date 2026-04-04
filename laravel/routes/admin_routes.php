@@ -4,14 +4,14 @@
 Route::get('/admin', function () {
     return view('auth.login');
 });
-Route::get('/admin/login', function () {
+Route::get('/login', function () {
     return view('auth.login');
 });
-Route::post('/admin/login', 'Auth\AuthController@login');
+Route::post('/login', 'Auth\AuthController@login');
 Route::get('/logout', 'Auth\AuthController@logout');
 /* ================== Login Page Redirection ================== */
 
-$as = "";
+
 Route::middleware(['auth'])->group(function () {
     /* ================== Users ================== */
     Route::resource(config('laraadmin.adminRoute') . '/users', 'LA\UsersController');

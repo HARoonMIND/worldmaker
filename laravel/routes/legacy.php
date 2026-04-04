@@ -68,7 +68,6 @@ Route::get('/contact-us-support-team-help', [ContactController::class, 'index'])
 
 // Student/Employee authenticated routes
 Route::middleware('auth:student')->group(function () {
-    Route::get('dashboard', [StudentController::class, 'viewDashboard']);
     Route::get('hr/employee/dashboard', [StudentController::class, 'viewDashboard']);
     Route::get('hr/employee/viewSurvey', [StudentController::class, 'viewSurvey']);
     Route::get('hr/employee/survey', [StudentController::class, 'survey']);

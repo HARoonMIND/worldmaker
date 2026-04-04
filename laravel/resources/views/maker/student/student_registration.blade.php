@@ -48,23 +48,32 @@
                         <form method="POST" action="{{ route('student.registration.submit') }}"
                               enctype="multipart/form-data">
                             @csrf
+                            <input type="hidden" name="plan" value="free">
 
-                            <!-- Student Name & Mobile -->
+                            <!-- Student Name & Mobile & Phone -->
                             <div class="row mb-3">
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-floating mb-3">
-                                        <input type="text" name="student_name" class="form-control" id="student_name"
-                                               placeholder="Student Name" value="{{ old('student_name') }}" required>
-                                        <label for="student_name">Student Name <span
+                                        <input type="text" name="name" class="form-control" id="name"
+                                               placeholder="Student Name" value="{{ old('name') }}" required>
+                                        <label for="name">Student Name <span
                                                     class="text-danger">*</span></label>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-floating mb-3">
                                         <input type="text" name="mobile" class="form-control" id="mobile"
                                                placeholder="919876543210" value="{{ old('mobile') }}" required>
                                         <label for="mobile">Mobile Number <span class="text-danger">*</span></label>
                                         <small class="text-muted">Format: 919876543210</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" name="phone" class="form-control" id="phone"
+                                               placeholder="Phone Number" value="{{ old('phone') }}">
+                                        <label for="phone">Phone Number</label>
+                                        <small class="text-muted">Optional</small>
                                     </div>
                                 </div>
                             </div>

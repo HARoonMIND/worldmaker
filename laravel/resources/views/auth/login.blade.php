@@ -9,6 +9,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
             font-family: 'Poppins', sans-serif;
@@ -151,6 +152,22 @@
             margin: 0;
             padding-left: 20px;
         }
+        .password-toggle {
+            position: relative;
+        }
+        .password-toggle-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #7f8c8d;
+            font-size: 18px;
+            user-select: none;
+        }
+        .password-toggle-icon:hover {
+            color: #368ba2;
+        }
     </style>
 </head>
 <body>
@@ -217,12 +234,17 @@
 
                 <div class="form-group">
                     <label for="password" class="form-label">Password</label>
-                    <input type="password"
-                           id="password"
-                           name="password"
-                           class="form-control"
-                           placeholder="Enter your password"
-                           required>
+                    <div class="password-toggle">
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               class="form-control"
+                               placeholder="Enter your password"
+                               required>
+                        <span class="password-toggle-icon" onclick="togglePassword()">
+                            <i class="far fa-eye" id="password-icon"></i>
+                        </span>
+                    </div>
                 </div>
 
                 <div class="form-check">
@@ -251,5 +273,21 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function togglePassword() {
+    const passwordInput = document.getElementById('password');
+    const passwordIcon = document.getElementById('password-icon');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        passwordIcon.classList.remove('far', 'fa-eye');
+        passwordIcon.classList.add('far', 'fa-eye-slash');
+    } else {
+        passwordInput.type = 'password';
+        passwordIcon.classList.remove('far', 'fa-eye-slash');
+        passwordIcon.classList.add('far', 'fa-eye');
+    }
+}
+</script>
 </body>
 </html>
