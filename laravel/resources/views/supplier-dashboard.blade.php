@@ -6,14 +6,14 @@
         <div class="col-md-8">
             <div class="card">
                 <div class="card-header">
-                    <h4>Supplier Dashboard</h4>
+                    <h4>Dashboard</h4>
                 </div>
                 <div class="card-body">
-                    <h5>Welcome to Supplier Portal!</h5>
+                    <h5>Welcome to WorldMakers.in!</h5>
                     <p>You are successfully logged in as a Supplier.</p>
                     
                     @if(auth()->user())
-                        <p>Supplier Name: <strong>{{ auth()->user()->name }}</strong></p>
+                        <p>Logged in as: <strong>{{ auth()->user()->name }}</strong></p>
                         <p>Email: {{ auth()->user()->email }}</p>
                         <p>Account Type: <span class="badge bg-primary">Supplier</span></p>
                     @endif
@@ -34,6 +34,10 @@
                                 <a href="#" class="btn btn-outline-warning btn-block">Reports</a>
                             </div>
                         </div>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <a href="{{ route('logout') }}" class="btn btn-danger">Logout</a>
                     </div>
                 </div>
             </div>
