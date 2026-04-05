@@ -4,7 +4,17 @@
         <!-- User Account Menu -->
         <li class="user-menu username">
             <div>
-                <span class="hidden-xs">{{Auth::guard('employee')->user()->name}}</span>
+                <span class="hidden-xs">
+                    @if(Auth::guard('student')->check())
+                        {{Auth::guard('student')->user()->name}}
+                    @elseif(Auth::guard('employee')->check())
+                        {{Auth::guard('employee')->user()->name}}
+                    @elseif(Auth::check())
+                        {{Auth::user()->name}}
+                    @else
+                        Guest
+                    @endif
+                </span>
             </div>
         </li>
         <li class="user-menu sign-out">

@@ -172,9 +172,6 @@ class StudentController extends Controller
 
     public function canAllowSurvey($employee)
     {
-        if (in_array($employee->emp_code, $this->notIncoudeEmployeesInSurvey)) {
-            return false;
-        }
         return true;
     }
 

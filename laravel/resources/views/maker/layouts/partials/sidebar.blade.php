@@ -20,8 +20,8 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
 <aside class="main-sidebar">
     <section class="sidebar">
         <ul class="sidebar-menu">
-            <li <?php if (strpos(Request::url(), '/hr/student/dashboard') !== false): ?> class="active" <?php endif; ?>>
-                <a href="{{ url('/hr/student/dashboard') }}">
+            <li <?php if (strpos(Request::url(), '/dashboard') !== false || strpos(Request::url(), '/supplier-dashboard') !== false || strpos(Request::url(), '/company-dashboard') !== false): ?> class="active" <?php endif; ?>>
+                <a href="{{ $user && $user->type == 'supplier' ? url('/supplier-dashboard') : ($user && $user->type == 'company' ? url('/company-dashboard') : url('/dashboard')) }}">
                     <i class="fa fa-user"></i>
                     <span>My Profile {{ $user ? ' - ' . $user->name : '' }}</span>
                 </a>
@@ -32,15 +32,6 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                     <span>Performance evaluation</span>
                 </a>
             </li>
-            @if($currentEmployee->is_manager == 1 && $currentEmployee->assign_cop_obj == 1)
-                <li <?php if (strpos(Request::url(), '/hr/student/corporate-objectives') !== false): ?> class="active" <?php endif; ?>>
-                    <a href="{{ url( '/hr/student/corporate-objectives') }}">
-                        <i class="fa fa-bullseye"></i>
-                        <span>Corporate Objectives</span>
-
-                    </a>
-                </li>
-            @endif
             <li <?php if (strpos(Request::url(), '/hr/student/objective') !== false): ?> class="active" <?php endif; ?>>
                 <a href="{{ url('/hr/student/objective') }}">
                     <i class="fa fa-target"></i>
@@ -74,14 +65,6 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                     <span>Final Results</span>
                 </a>
             </li>
-            @if($currentEmployee->is_manager)
-                <li <?php if (strpos(Request::url(), '/hr/student/assignedEmployees') !== false): ?> class="active" <?php endif; ?>>
-                    <a href="{{ url('/hr/student/assignedEmployees') }}">
-                        <i class="fa fa-user-tie"></i>
-                        <span>Assigned Students</span>
-                    </a>
-                </li>
-            @endif
             <li <?php if (strpos(Request::url(), '/hr/student/observation') !== false): ?> class="active" <?php endif; ?>>
                 <a href="{{ url('/hr/student/observation') }}">
                     <i class="fa fa-eye"></i>
