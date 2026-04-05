@@ -1,1 +1,0 @@
-<p> Acknowledge Text here </p>
