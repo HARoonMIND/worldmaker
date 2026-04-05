@@ -1,4 +1,4 @@
-@extends("hr.layouts.app")
+@extends("maker.layouts.app")
 
 @section("contentheader_title")
     {{ $category->name ?? 'Companies' }}

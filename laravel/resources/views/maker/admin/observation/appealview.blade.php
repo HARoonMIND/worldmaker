@@ -3,7 +3,7 @@
 @section("contentheader_title", "Appeal - " . $employee->name . ' ( ' . $employee->emp_code . ' ) ')
 
 @section("main-content")
-    @include("hr.message")
+    @include("maker.message")
     <div class="box box-success">
         <!--<div class="box-header"></div>-->
         <div class="box-body">

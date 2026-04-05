@@ -1,4 +1,4 @@
-@extends("hr.layouts.app")
+@extends("maker.layouts.app")
 
 @section("contentheader_title")
     Checkout - {{ $plan_name }} Plan

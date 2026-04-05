@@ -5,7 +5,7 @@
 @endsection
 @section('content')
     <body class="hold-transition login-page">
-    @include("hr.message")
+    @include("maker.message")
     <div class="login-box">
         <div class="login-box-body">
             <form action="{{ url('/hr/student/resetPasswordSubmit') }}" method="post">

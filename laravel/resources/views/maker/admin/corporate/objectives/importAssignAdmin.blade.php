@@ -6,7 +6,7 @@
 
 
 @section("main-content")
-    @include("hr.message")
+    @include("maker.message")
     <div class="box">
         <div class="box-header">
             <button class="btn btn-success btn-sm pull-right"

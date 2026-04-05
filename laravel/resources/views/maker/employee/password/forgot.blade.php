@@ -6,7 +6,7 @@
 
 @section('content')
     <body class="hold-transition login-page">
-    @include("hr.message")
+    @include("maker.message")
     <div class="login-box">
         <div class="login-box-body">
             <p class="login-box-msg"><img src="https://worldmakers.in/wp-content/uploads/2021/12/WORLD-MAKERS.png"

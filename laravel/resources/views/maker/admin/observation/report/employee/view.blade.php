@@ -6,7 +6,7 @@
 @endsection
 
 @section("main-content")
-    @include("hr.message")
+    @include("maker.message")
     <div class="box box-success">
         <div class="box-body">
             <div class="table-responsive">

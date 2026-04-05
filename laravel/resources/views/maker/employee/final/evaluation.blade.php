@@ -1,11 +1,11 @@
-@extends("hr.layouts.app")
+@extends("maker.layouts.app")
 
 @section("contentheader_title")
     {{'Final Results'}}
 @endsection
 
 @section("main-content")
-    @include("hr.message")
+    @include("maker.message")
     <div class="box">
         <div class="box-header">
         </div>

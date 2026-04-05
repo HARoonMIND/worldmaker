@@ -8,6 +8,6 @@
     </a>
     <!-- Header Navbar -->
     <nav class="navbar navbar-static-top" role="navigation">
-        @include('hr.layouts.partials.notifs')
+        @include('maker.layouts.partials.notifs')
     </nav>
 </header>

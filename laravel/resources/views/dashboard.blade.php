@@ -1,4 +1,4 @@
-@extends("hr.layouts.app")
+@extends("maker.layouts.app")
 
 @section("contentheader_title")
     {{'Student Profile'}}
@@ -6,7 +6,7 @@
 
 @section("main-content")
 
-    @include("hr.message")
+    @include("maker.message")
 
     <!-- Bootstrap Icons (Free) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">

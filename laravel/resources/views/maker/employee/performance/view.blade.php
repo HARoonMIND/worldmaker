@@ -1,4 +1,4 @@
-@extends("hr.layouts.app")
+@extends("maker.layouts.app")
 
 @section("contentheader_title", "Performance")
 
@@ -16,7 +16,7 @@
 @endsection
 
 @section("main-content")
-    @include("hr.message")
+    @include("maker.message")
     <div class="box box-success">
         <div class="box-body">
             <!--            <div class="table-responsive">
