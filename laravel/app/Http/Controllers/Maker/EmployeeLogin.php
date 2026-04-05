@@ -28,7 +28,7 @@
 		 *
 		 * @var string
 		 */
-		protected $redirectTo = 'hr/employee/dashboard';
+		protected $redirectTo = '/dashboard';
 
 		protected $username = 'emp_code';
 

@@ -20,7 +20,7 @@
 		{
 			if (Auth::guard($guard)->check()) {
                 if ($guard == 'student') {
-					return redirect('hr/employee/dashboard');
+					return redirect('dashboard');
 				}
 				return redirect('/');
 			}

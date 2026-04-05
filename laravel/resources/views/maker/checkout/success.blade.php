@@ -56,7 +56,7 @@
 
         <div class="action-buttons">
             <a href="/subscription/plans" class="btn-continue">Continue Shopping</a>
-            <a href="/hr/employee/dashboard" class="btn-dashboard">Go to Dashboard</a>
+            <a href="/dashboard" class="btn-dashboard">Go to Dashboard</a>
         </div>
     </div>
 </div>

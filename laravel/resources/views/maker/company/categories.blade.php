@@ -29,7 +29,7 @@
             @endif
 
             <div class="back-button-container">
-                <a href="{{ url('/hr/employee/dashboard') }}" class="btn btn-default">
+                <a href="{{ url('/dashboard') }}" class="btn btn-default">
                     <i class="fa fa-arrow-left"></i> Back to Dashboard
                 </a>
             </div>
