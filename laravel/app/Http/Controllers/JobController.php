@@ -71,21 +71,23 @@ class JobController extends Controller
     public function create()
     {
         try {
-            \Log::info('JobController create method called');
+            // Get categories for dropdown
+            $categories = SupplierCategory::where('is_active', true)->orderBy('sort_order')->get();
 
-            // Minimal test - return view with hardcoded data
+            // Get user's job posting limit
+            $jobPostLimit = 4; // Default limit
+            $postedJobsCount = Job::where('user_id', Auth::id())->count();
+            $remainingPosts = max(0, $jobPostLimit - $postedJobsCount);
+
+            return view('jobs.create', compact('categories', 'jobPostLimit', 'postedJobsCount', 'remainingPosts'));
+        } catch (\Exception $e) {
+            // Fallback if database fails
             return view('jobs.create', [
                 'categories' => collect(),
-                'supplier' => null,
                 'jobPostLimit' => 4,
                 'postedJobsCount' => 0,
                 'remainingPosts' => 4
             ]);
-
-        } catch (\Exception $e) {
-            \Log::error('Error in JobController create: ' . $e->getMessage());
-            \Log::error('Stack trace: ' . $e->getTraceAsString());
-            return redirect('/jobs')->with('error', 'Unable to load job posting form: ' . $e->getMessage());
         }
     }
 
@@ -96,9 +98,11 @@ class JobController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'location' => 'nullable|string|max:255',
-            'job_type' => 'required|in:full_time,part_time,contract,internship,freelance',
-            'supplier_category_id' => 'required|exists:supplier_categories,id',
+            'location' => 'required|string|max:255',
+            'job_type' => 'required|in:full-time,part-time,contract,internship,freelance',
+            'job_poster_type' => 'required|in:supplier,company',
+            'category_id' => 'required|integer|min:1',
+            'type_category_id' => 'required|integer|min:1',
             'description' => 'required|string',
             'application_email' => 'required_without:application_url|nullable|email|max:255',
             'application_url' => 'required_without:application_email|nullable|url|max:255',
@@ -113,14 +117,14 @@ class JobController extends Controller
             'terms' => 'required|accepted',
         ]);
 
-        DB::beginTransaction();
-
         try {
             $job = new Job();
             $job->title = $validated['title'];
             $job->location = $validated['location'];
             $job->job_type = $validated['job_type'];
-            $job->supplier_category_id = $validated['supplier_category_id'];
+            $job->job_poster_type = $validated['job_poster_type'];
+            $job->category_id = $validated['category_id'];
+            $job->type_category_id = $validated['type_category_id'];
             $job->description = $validated['description'];
             $job->application_email = $validated['application_email'];
             $job->application_url = $validated['application_url'];
@@ -147,56 +151,76 @@ class JobController extends Controller
             }
 
             // Set relationships
-            if (Auth::guard('supplier')->check()) {
-                $job->supplier_id = Auth::guard('supplier')->id();
-            }
             $job->user_id = Auth::id();
             $job->published_at = now();
             $job->is_active = true;
 
             $job->save();
 
-            DB::commit();
-
             return redirect()->route('jobs.show', $job)
                 ->with('success', 'Job posted successfully!');
 
         } catch (\Exception $e) {
-            DB::rollBack();
-            return back()->with('error', 'Failed to post job. Please try again.')->withInput();
+            \Log::error('Job creation failed: ' . $e->getMessage());
+            return back()->with('error', 'Failed to post job: ' . $e->getMessage())->withInput();
         }
     }
 
     /**
      * Display the specified job
      */
-    public function show(Job $job)
+    public function show($id)
     {
-        if (!$job->is_active) {
-            abort(404);
+        try {
+            $job = Job::find($id);
+            
+            if (!$job) {
+                abort(404, 'Job not found');
+            }
+
+            if (!$job->is_active) {
+                abort(404, 'Job is not active');
+            }
+
+            // Load relationships if they exist
+            try {
+                $job->load(['supplierCategory', 'supplier']);
+            } catch (\Exception $e) {
+                // Relationships don't exist, continue without them
+            }
+
+            // Check if user has already applied
+            $hasApplied = false;
+            $userApplication = null;
+            if (Auth::check()) {
+                try {
+                    $userApplication = JobApplication::where('job_id', $job->id)
+                        ->where('user_id', Auth::id())
+                        ->first();
+                    $hasApplied = !is_null($userApplication);
+                } catch (\Exception $e) {
+                    // JobApplication table might not exist
+                }
+            }
+
+            // Get student's application limits
+            $applicationLimit = 10;
+            $userApplicationCount = 0;
+            if (Auth::check()) {
+                try {
+                    $userApplicationCount = JobApplication::where('user_id', Auth::id())->count();
+                } catch (\Exception $e) {
+                    // JobApplication table might not exist
+                }
+            }
+            $remainingApplications = max(0, $applicationLimit - $userApplicationCount);
+
+            return view('jobs.show', compact('job', 'hasApplied', 'userApplication', 'applicationLimit', 'userApplicationCount', 'remainingApplications'));
+            
+        } catch (\Exception $e) {
+            \Log::error('Error showing job: ' . $e->getMessage());
+            abort(404, 'Job not found');
         }
-
-        $job->load(['supplierCategory', 'supplier', 'applications']);
-
-        // Check if user has already applied
-        $hasApplied = false;
-        $userApplication = null;
-        if (Auth::check()) {
-            $userApplication = JobApplication::where('job_id', $job->id)
-                ->where('user_id', Auth::id())
-                ->first();
-            $hasApplied = !is_null($userApplication);
-        }
-
-        // Get student's application limits
-        $applicationLimit = 10; // Default as shown in screenshot
-        $userApplicationCount = 0;
-        if (Auth::check()) {
-            $userApplicationCount = JobApplication::where('user_id', Auth::id())->count();
-        }
-        $remainingApplications = max(0, $applicationLimit - $userApplicationCount);
-
-        return view('jobs.show', compact('job', 'hasApplied', 'userApplication', 'applicationLimit', 'userApplicationCount', 'remainingApplications'));
     }
 
     /**

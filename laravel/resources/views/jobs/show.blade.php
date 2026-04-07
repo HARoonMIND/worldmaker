@@ -1,23 +1,88 @@
-@extends('home.layouts.master')
+@extends('maker.layouts.app')
 
-@section('title', $job->title)
+@section('contentheader_title')
+    Job Details
+@endsection
 
-@section('styles')
-<style>
-    .job-detail {
-        background: #fff;
-        padding: 30px;
-        border-radius: 8px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-    .job-title {
-        color: #3498db;
-        font-size: 28px;
-        font-weight: 600;
-        margin-bottom: 15px;
-    }
-    .job-meta {
-        color: #7f8c8d;
+@section('main-content')
+    <div class="box">
+        <div class="box-header">
+            <h3 class="box-title">{{ $job->title }}</h3>
+            <div class="box-tools pull-right">
+                <a href="{{ route('jobs.index') }}" class="btn btn-default btn-sm">
+                    <i class="fa fa-arrow-left"></i> Back to Jobs
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <div class="job-detail">
+                <h2 class="job-title">{{ $job->title }}</h2>
+                
+                <div class="job-meta">
+                    <p><i class="fa fa-map-marker"></i> <strong>Location:</strong> {{ $job->location }}</p>
+                    <p><i class="fa fa-briefcase"></i> <strong>Type:</strong> {{ ucfirst($job->job_type) }}</p>
+                    <p><i class="fa fa-user"></i> <strong>Poster Type:</strong> {{ ucfirst($job->job_poster_type) }}</p>
+                    <p><i class="fa fa-tag"></i> <strong>Category:</strong> {{ $job->category_id }}</p>
+                    @if($job->type_category_id)
+                        <p><i class="fa fa-tags"></i> <strong>Type Category:</strong> {{ $job->type_category_id }}</p>
+                    @endif
+                    <p><i class="fa fa-calendar"></i> <strong>Posted:</strong> {{ $job->published_at->format('M d, Y') }}</p>
+                </div>
+
+                <div class="job-description">
+                    <h4>Job Description</h4>
+                    <div class="description-content">
+                        {!! nl2br(e($job->description)) !!}
+                    </div>
+                </div>
+
+                @if($job->application_email || $job->application_url)
+                <div class="job-application">
+                    <h4>How to Apply</h4>
+                    @if($job->application_email)
+                        <p><i class="fa fa-envelope"></i> <strong>Email:</strong> {{ $job->application_email }}</p>
+                    @endif
+                    @if($job->application_url)
+                        <p><i class="fa fa-link"></i> <strong>Website:</strong> <a href="{{ $job->application_url }}" target="_blank">{{ $job->application_url }}</a></p>
+                    @endif
+                </div>
+                @endif
+
+                <div class="company-info">
+                    <h4>Company Information</h4>
+                    <p><strong>Company:</strong> {{ $job->company_name }}</p>
+                    @if($job->company_website)
+                        <p><strong>Website:</strong> <a href="{{ $job->company_website }}" target="_blank">{{ $job->company_website }}</a></p>
+                    @endif
+                    @if($job->company_tagline)
+                        <p><strong>Tagline:</strong> {{ $job->company_tagline }}</p>
+                    @endif
+                </div>
+
+                @if(Auth::check())
+                <div class="job-actions">
+                    @if(!$hasApplied)
+                        <form method="POST" action="{{ route('jobs.apply', $job->id) }}">
+                            @csrf
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-paper-plane"></i> Apply for this Job
+                            </button>
+                        </form>
+                    @else
+                        <div class="alert alert-info">
+                            <i class="fa fa-info-circle"></i> You have already applied for this job.
+                        </div>
+                    @endif
+                </div>
+                @else
+                <div class="alert alert-warning">
+                    <i class="fa fa-warning"></i> Please <a href="{{ url('/login') }}">login</a> to apply for this job.
+                </div>
+                @endif
+            </div>
+        </div>
+    </div>
+@endsection
         font-size: 14px;
         margin-bottom: 20px;
     }

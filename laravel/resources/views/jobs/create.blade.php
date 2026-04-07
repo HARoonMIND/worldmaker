@@ -19,6 +19,25 @@
                     {{ session('error') }}
                 </div>
             @endif
+            
+            @if(session('success'))
+                <div class="alert alert-success">
+                    <i class="fa fa-check"></i>
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            @if($errors->any())
+                <div class="alert alert-danger">
+                    <i class="fa fa-exclamation-triangle"></i>
+                    <strong>Validation Errors:</strong>
+                    <ul>
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
             <form method="POST" action="{{ route('jobs.store') }}" enctype="multipart/form-data">
                 @csrf
@@ -53,21 +72,37 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
+                                <label>Job Poster Type <span class="text-danger">*</span></label>
+                                <select name="job_poster_type" id="job_poster_type" class="form-control" required>
+                                    <option value="">Select Type</option>
+                                    <option value="supplier" {{ old('job_poster_type') == 'supplier' ? 'selected' : '' }}>Supplier</option>
+                                    <option value="company" {{ old('job_poster_type') == 'company' ? 'selected' : '' }}>Company</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
                                 <label>Location <span class="text-danger">*</span></label>
                                 <input type="text" name="location" class="form-control" required 
                                        placeholder="e.g. New York, NY" value="{{ old('location') }}">
                             </div>
                         </div>
+                    </div>
+
+                    <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Category <span class="text-danger">*</span></label>
-                                <select name="supplier_category_id" class="form-control" required>
+                                <select name="category_id" id="category_id" class="form-control" required>
                                     <option value="">Select Category</option>
-                                    @foreach($categories as $category)
-                                        <option value="{{ $category->id }}" {{ old('supplier_category_id') == $category->id ? 'selected' : '' }}>
-                                            {{ $category->name }}
-                                        </option>
-                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Type Category <span class="text-danger">*</span></label>
+                                <select name="type_category_id" id="type_category_id" class="form-control" required>
+                                    <option value="">Select Type Category</option>
                                 </select>
                             </div>
                         </div>
@@ -89,7 +124,7 @@
                             <div class="form-group">
                                 <label>Company Name <span class="text-danger">*</span></label>
                                 <input type="text" name="company_name" class="form-control" required 
-                                       value="{{ old('company_name', $supplier->company_name ?? '') }}">
+                                       placeholder="Enter company name" value="{{ old('company_name') }}">
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -105,6 +140,32 @@
                         <label>Company Tagline</label>
                         <input type="text" name="company_tagline" class="form-control" 
                                placeholder="Brief description of your company" value="{{ old('company_tagline') }}">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Video (optional)</label>
+                                <input type="url" name="company_video" class="form-control" 
+                                       placeholder="https://youtube.com/watch?v=..." value="{{ old('company_video') }}">
+                                <small class="text-muted">YouTube or Vimeo URL</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Twitter Username (optional)</label>
+                                <input type="text" name="company_twitter" class="form-control" 
+                                       placeholder="@company" value="{{ old('company_twitter') }}">
+                                <small class="text-muted">Without @ symbol</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Logo (optional)</label>
+                                <input type="file" name="company_logo" class="form-control" accept="image/*">
+                                <small class="text-muted">Maximum file size: 5 MB</small>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -190,6 +251,13 @@
                             <strong>Mark as Featured</strong> - This job will be featured in the listings
                         </label>
                     </div>
+
+                    <div class="checkbox">
+                        <label>
+                            <input type="checkbox" name="terms" value="1" required>
+                            <strong>I accept the <a href="#" target="_blank">Terms and Conditions</a></strong>
+                        </label>
+                    </div>
                 </div>
 
                 <!-- Submit Section -->
@@ -204,7 +272,7 @@
                         <div class="col-md-6 text-right">
                             <a href="{{ route('jobs.index') }}" class="btn btn-default">Cancel</a>
                             <button type="submit" class="btn btn-primary">
-                                <i class="fa fa-save"></i> Post Job
+                                <i class="fa fa-save"></i> Submit Job
                             </button>
                         </div>
                     </div>
@@ -215,9 +283,154 @@
 @endsection
 
 @section('scripts')
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-$(document).ready(function() {
-    // Add any JavaScript for form interactions here
+// Check if jQuery is loaded
+if (typeof jQuery === 'undefined') {
+    console.error('jQuery is not loaded!');
+} else {
+    console.log('jQuery is loaded');
+}
+
+// Define categories for different poster types
+var categories = {
+    supplier: [
+        {id: 1, name: 'Non-Technical Jobs'},
+        {id: 2, name: 'Technical Jobs'},
+        {id: 3, name: 'Manufacturing'},
+        {id: 4, name: 'Construction'},
+        {id: 5, name: 'Logistics'}
+    ],
+    company: [
+        {id: 1, name: 'Software Development'},
+        {id: 2, name: 'Marketing'},
+        {id: 3, name: 'Sales'},
+        {id: 4, name: 'HR'},
+        {id: 5, name: 'Finance'}
+    ]
+};
+
+// Use jQuery noConflict mode if needed
+jQuery(document).ready(function($) {
+    console.log('Document ready, jQuery working');
+    
+    // Handle job poster type change
+    $('#job_poster_type').on('change', function() {
+        var posterType = $(this).val();
+        var categorySelect = $('#category_id');
+        var typeCategorySelect = $('#type_category_id');
+        
+        // Clear current options
+        categorySelect.html('<option value="">Select Category</option>');
+        typeCategorySelect.html('<option value="">Select Type Category</option>');
+        
+        if (posterType && categories[posterType]) {
+            // Add new options based on poster type for Category
+            categories[posterType].forEach(function(category) {
+                categorySelect.append('<option value="' + category.id + '">' + category.name + '</option>');
+            });
+            
+            // Fetch supplier/company data for Type Category
+            fetchTypeCategories(posterType);
+        }
+    });
+    
+    // Function to fetch type categories from database
+    function fetchTypeCategories(posterType) {
+        var typeCategorySelect = $('#type_category_id');
+        var url = posterType === 'supplier' ? '/api/supplier-categories' : '/api/company-categories';
+        
+        $.ajax({
+            url: url,
+            method: 'GET',
+            success: function(data) {
+                typeCategorySelect.html('<option value="">Select Type Category</option>');
+                if (data && data.length > 0) {
+                    data.forEach(function(item) {
+                        typeCategorySelect.append('<option value="' + item.id + '">' + item.name + '</option>');
+                    });
+                } else {
+                    // Fallback data if API fails
+                    var fallbackData = posterType === 'supplier' ? 
+                        [
+                            {id: 1, name: 'IT Hardware'},
+                            {id: 2, name: 'Software Services'},
+                            {id: 3, name: 'Consulting'}
+                        ] : 
+                        [
+                            {id: 1, name: 'Technology'},
+                            {id: 2, name: 'Healthcare'},
+                            {id: 3, name: 'Finance'}
+                        ];
+                    
+                    fallbackData.forEach(function(item) {
+                        typeCategorySelect.append('<option value="' + item.id + '">' + item.name + '</option>');
+                    });
+                }
+            },
+            error: function() {
+                console.log('Error fetching type categories, using fallback data');
+                // Fallback data
+                var fallbackData = posterType === 'supplier' ? 
+                    [
+                        {id: 1, name: 'IT Hardware'},
+                        {id: 2, name: 'Software Services'},
+                        {id: 3, name: 'Consulting'}
+                    ] : 
+                    [
+                        {id: 1, name: 'Technology'},
+                        {id: 2, name: 'Healthcare'},
+                        {id: 3, name: 'Finance'}
+                    ];
+                
+                typeCategorySelect.html('<option value="">Select Type Category</option>');
+                fallbackData.forEach(function(item) {
+                    typeCategorySelect.append('<option value="' + item.id + '">' + item.name + '</option>');
+                });
+            }
+        });
+    }
+    
+    // Basic form interactions
+    $('form').on('submit', function(e) {
+        console.log('Form submitted');
+        console.log('Form action:', $(this).attr('action'));
+        console.log('Form data:', $(this).serialize());
+        
+        // Check if required fields are filled
+        var title = $('input[name="title"]').val();
+        var description = $('textarea[name="description"]').val();
+        var company_name = $('input[name="company_name"]').val();
+        var job_poster_type = $('#job_poster_type').val();
+        var category = $('#category_id').val();
+        var type_category = $('#type_category_id').val();
+        var terms = $('input[name="terms"]').is(':checked');
+        
+        console.log('Required fields check:');
+        console.log('Title:', title);
+        console.log('Description:', description);
+        console.log('Company:', company_name);
+        console.log('Poster Type:', job_poster_type);
+        console.log('Category:', category);
+        console.log('Type Category:', type_category);
+        console.log('Terms:', terms);
+        
+        if (!title || !description || !company_name || !job_poster_type || !category || !type_category || !terms) {
+            console.error('Missing required fields');
+            alert('Please fill all required fields and accept terms');
+            e.preventDefault();
+            return false;
+        }
+        
+        // Allow form to submit normally
+        return true;
+    });
+    
+    // Character counter for textarea
+    $('textarea[name="description"]').on('input', function() {
+        var length = $(this).val().length;
+        console.log('Description length: ' + length);
+    });
 });
 </script>
 @endsection
