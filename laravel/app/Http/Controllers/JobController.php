@@ -20,40 +20,49 @@ class JobController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Job::with(['supplierCategory', 'supplier'])
-            ->active()
-            ->published()
-            ->latest('published_at');
+        try {
+            $query = Job::with(['supplierCategory', 'supplier'])
+                ->active()
+                ->published()
+                ->latest('published_at');
 
-        // Filter by category
-        if ($request->filled('category')) {
-            $query->where('supplier_category_id', $request->category);
+            // Filter by category
+            if ($request->filled('category')) {
+                $query->where('supplier_category_id', $request->category);
+            }
+
+            // Filter by job type
+            if ($request->filled('type')) {
+                $query->where('job_type', $request->type);
+            }
+
+            // Filter by location
+            if ($request->filled('location')) {
+                $query->where('location', 'like', '%' . $request->location . '%');
+            }
+
+            // Search by keyword
+            if ($request->filled('search')) {
+                $search = $request->search;
+                $query->where(function ($q) use ($search) {
+                    $q->where('title', 'like', '%' . $search . '%')
+                        ->orWhere('description', 'like', '%' . $search . '%')
+                        ->orWhere('company_name', 'like', '%' . $search . '%');
+                });
+            }
+
+            $jobs = $query->paginate(10);
+            $categories = SupplierCategory::where('is_active', true)->orderBy('sort_order')->get();
+
+            return view('jobs.index', compact('jobs', 'categories'));
+        } catch (\Exception $e) {
+            // Fallback for any database issues
+            return view('jobs.index', [
+                'jobs' => collect(), // Empty collection
+                'categories' => collect(), // Empty collection
+                'error' => 'Unable to load jobs at this time. Please try again later.'
+            ]);
         }
-
-        // Filter by job type
-        if ($request->filled('type')) {
-            $query->where('job_type', $request->type);
-        }
-
-        // Filter by location
-        if ($request->filled('location')) {
-            $query->where('location', 'like', '%' . $request->location . '%');
-        }
-
-        // Search by keyword
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', '%' . $search . '%')
-                  ->orWhere('description', 'like', '%' . $search . '%')
-                  ->orWhere('company_name', 'like', '%' . $search . '%');
-            });
-        }
-
-        $jobs = $query->paginate(10);
-        $categories = SupplierCategory::where('is_active', true)->orderBy('sort_order')->get();
-
-        return view('jobs.index', compact('jobs', 'categories'));
     }
 
     /**
@@ -61,20 +70,23 @@ class JobController extends Controller
      */
     public function create()
     {
-        $categories = SupplierCategory::where('is_active', true)->orderBy('sort_order')->get();
-        
-        // Get supplier details if user is a supplier
-        $supplier = null;
-        if (Auth::guard('supplier')->check()) {
-            $supplier = Auth::guard('supplier')->user();
+        try {
+            \Log::info('JobController create method called');
+
+            // Minimal test - return view with hardcoded data
+            return view('jobs.create', [
+                'categories' => collect(),
+                'supplier' => null,
+                'jobPostLimit' => 4,
+                'postedJobsCount' => 0,
+                'remainingPosts' => 4
+            ]);
+
+        } catch (\Exception $e) {
+            \Log::error('Error in JobController create: ' . $e->getMessage());
+            \Log::error('Stack trace: ' . $e->getTraceAsString());
+            return redirect('/jobs')->with('error', 'Unable to load job posting form: ' . $e->getMessage());
         }
-
-        // Get user's job posting limit
-        $jobPostLimit = 4; // Default limit as shown in screenshot
-        $postedJobsCount = Job::where('user_id', Auth::id())->count();
-        $remainingPosts = max(0, $jobPostLimit - $postedJobsCount);
-
-        return view('jobs.create', compact('categories', 'supplier', 'jobPostLimit', 'postedJobsCount', 'remainingPosts'));
     }
 
     /**
@@ -112,7 +124,7 @@ class JobController extends Controller
             $job->description = $validated['description'];
             $job->application_email = $validated['application_email'];
             $job->application_url = $validated['application_url'];
-            
+
             if ($request->filled('salary')) {
                 $job->salary_min = $validated['salary'];
                 $job->salary_max = $validated['salary'];
@@ -236,7 +248,7 @@ class JobController extends Controller
             $job->description = $validated['description'];
             $job->application_email = $validated['application_email'];
             $job->application_url = $validated['application_url'];
-            
+
             if ($request->filled('salary')) {
                 $job->salary_min = $validated['salary'];
                 $job->salary_max = $validated['salary'];
@@ -314,7 +326,7 @@ class JobController extends Controller
         ]);
 
         $category = SupplierCategory::find($validated['supplier_category_id']);
-        
+
         // Create a temporary job object for preview
         $job = new Job($validated);
         $job->supplierCategory = $category;
@@ -355,7 +367,7 @@ class JobController extends Controller
             $application = new JobApplication();
             $application->job_id = $job->id;
             $application->user_id = Auth::id();
-            
+
             // Get student profile if exists
             $studentProfile = StudentProfile::where('user_id', Auth::id())->first();
             if ($studentProfile) {

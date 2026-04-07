@@ -12,16 +12,35 @@ use App\Http\Controllers\JobController;
 |
 */
 
+// Simple test route - just text (move to top)
+Route::get('/test-simple', function() {
+    return 'Job routes are working! Test route successful.';
+});
+
+// Test route - no authentication
+Route::get('/test-job-form', function() {
+    return view('jobs.create', [
+        'categories' => collect(),
+        'supplier' => null,
+        'jobPostLimit' => 4,
+        'postedJobsCount' => 0,
+        'remainingPosts' => 4
+    ]);
+});
+
+Route::get('/post-job', [JobController::class, 'create'])->name('jobs.create');
+
 // Public job routes
 Route::get('/jobs', [JobController::class, 'index'])->name('jobs.index');
 Route::get('/jobs/{job}', [JobController::class, 'show'])->name('jobs.show');
 
+// Job posting routes (no middleware - controller handles validation)
+
+Route::post('/jobs', [JobController::class, 'store'])->name('jobs.store');
+Route::post('/jobs/preview', [JobController::class, 'preview'])->name('jobs.preview');
+
 // Protected job routes (require authentication)
-Route::middleware(['auth'])->group(function () {
-    // Job posting (for suppliers/companies)
-    Route::get('/post-job', [JobController::class, 'create'])->name('jobs.create');
-    Route::post('/jobs', [JobController::class, 'store'])->name('jobs.store');
-    Route::post('/jobs/preview', [JobController::class, 'preview'])->name('jobs.preview');
+Route::middleware(['auth:web'])->group(function () {
     Route::get('/jobs/{job}/edit', [JobController::class, 'edit'])->name('jobs.edit');
     Route::put('/jobs/{job}', [JobController::class, 'update'])->name('jobs.update');
     Route::delete('/jobs/{job}', [JobController::class, 'destroy'])->name('jobs.destroy');

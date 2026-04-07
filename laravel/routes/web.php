@@ -25,6 +25,11 @@ require __DIR__ . '/legacy.php';
 // Admin routes
 require __DIR__ . '/admin_routes.php';
 
+// Test route directly in web.php
+Route::get('/test-web-direct', function() {
+    return 'Web routes are working! This is from web.php';
+});
+
 // Job routes
 require __DIR__ . '/jobs.php';
 

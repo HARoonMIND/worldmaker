@@ -1,213 +1,151 @@
-@extends('home.layouts.master')
+@extends('maker.layouts.app')
 
-@section('title', 'Browse Jobs')
-
-@section('styles')
-<style>
-    .jobs-container {
-        background: #fff;
-        padding: 30px;
-        border-radius: 8px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-    .job-card {
-        border: 1px solid #e0e0e0;
-        padding: 20px;
-        margin-bottom: 20px;
-        border-radius: 4px;
-        transition: box-shadow 0.3s;
-    }
-    .job-card:hover {
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    }
-    .job-card-title {
-        color: #3498db;
-        font-size: 20px;
-        font-weight: 600;
-        margin-bottom: 10px;
-    }
-    .job-card-title a {
-        color: inherit;
-        text-decoration: none;
-    }
-    .job-card-title a:hover {
-        text-decoration: underline;
-    }
-    .job-card-meta {
-        color: #7f8c8d;
-        font-size: 13px;
-        margin-bottom: 10px;
-    }
-    .job-card-meta i {
-        margin-right: 5px;
-        color: #95a5a6;
-    }
-    .job-card-meta span {
-        margin-right: 15px;
-    }
-    .job-badge {
-        display: inline-block;
-        padding: 3px 10px;
-        background: #a4d65e;
-        color: #fff;
-        border-radius: 3px;
-        font-size: 11px;
-        font-weight: 500;
-        margin-right: 8px;
-    }
-    .search-box {
-        background: #f8f9fa;
-        padding: 20px;
-        border-radius: 4px;
-        margin-bottom: 30px;
-    }
-    .filter-section {
-        background: #fff;
-        padding: 20px;
-        border-radius: 4px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        margin-bottom: 20px;
-    }
-    .filter-title {
-        font-weight: 600;
-        color: #2c3e50;
-        margin-bottom: 15px;
-        border-bottom: 1px solid #eee;
-        padding-bottom: 10px;
-    }
-    .category-list {
-        list-style: none;
-        padding: 0;
-    }
-    .category-list li {
-        padding: 8px 0;
-        border-bottom: 1px solid #f0f0f0;
-    }
-    .category-list li a {
-        color: #555;
-        text-decoration: none;
-    }
-    .category-list li a:hover {
-        color: #3498db;
-    }
-    .category-list li.active a {
-        color: #3498db;
-        font-weight: 600;
-    }
-    .pagination {
-        justify-content: center;
-    }
-</style>
+@section('contentheader_title')
+    Browse Jobs
 @endsection
 
-@section('content')
-<div class="container">
-    <div class="row">
-        <!-- Sidebar -->
-        <div class="col-lg-3">
-            <div class="filter-section">
-                <div class="filter-title">
-                    <i class="fas fa-filter"></i> Filters
-                </div>
-                <form action="{{ route('jobs.index') }}" method="GET">
-                    <div class="mb-3">
-                        <label class="form-label">Search</label>
-                        <input type="text" name="search" class="form-control" value="{{ request('search') }}" placeholder="Job title, keyword...">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Location</label>
-                        <input type="text" name="location" class="form-control" value="{{ request('location') }}" placeholder="City, state...">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Job Type</label>
-                        <select name="type" class="form-select">
-                            <option value="">All Types</option>
-                            <option value="full_time" {{ request('type') == 'full_time' ? 'selected' : '' }}>Full Time</option>
-                            <option value="part_time" {{ request('type') == 'part_time' ? 'selected' : '' }}>Part Time</option>
-                            <option value="contract" {{ request('type') == 'contract' ? 'selected' : '' }}>Contract</option>
-                            <option value="internship" {{ request('type') == 'internship' ? 'selected' : '' }}>Internship</option>
-                            <option value="freelance" {{ request('type') == 'freelance' ? 'selected' : '' }}>Freelance</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">
-                        <i class="fas fa-search"></i> Search Jobs
-                    </button>
-                </form>
-            </div>
-
-            <div class="filter-section">
-                <div class="filter-title">
-                    <i class="fas fa-tags"></i> Categories
-                </div>
-                <ul class="category-list">
-                    <li class="{{ !request('category') ? 'active' : '' }}">
-                        <a href="{{ route('jobs.index') }}">All Categories</a>
-                    </li>
-                    @foreach($categories as $category)
-                        <li class="{{ request('category') == $category->id ? 'active' : '' }}">
-                            <a href="{{ route('jobs.index', ['category' => $category->id]) }}">
-                                {{ $category->name }}
-                            </a>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
+@section('main-content')
+    @if(isset($error))
+        <div class="alert alert-warning">
+            <i class="fa fa-exclamation-triangle"></i>
+            {{ $error }}
         </div>
+    @endif
 
-        <!-- Main Content -->
-        <div class="col-lg-9">
-            <div class="jobs-container">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h2>Available Jobs</h2>
-                    <span class="text-muted">{{ $jobs->total() }} job(s) found</span>
+    <div class="box">
+        <div class="box-header">
+            <h3 class="box-title">Browse Jobs</h3>
+            @if(Auth::check() && (Auth::user()->type == 'supplier' || Auth::user()->type == 'company'))
+                <a href="{{ route('jobs.create') }}" class="btn btn-primary btn-sm pull-right">
+                    <i class="fa fa-plus"></i> Post New Job
+                </a>
+            @endif
+        </div>
+        <div class="box-body">
+            <!-- Search and Filters -->
+            <div class="row">
+                <div class="col-md-12">
+                    <form method="GET" action="{{ route('jobs.index') }}" class="form-inline">
+                        <div class="form-group">
+                            <input type="text" name="search" class="form-control" placeholder="Search jobs..." value="{{ request('search') }}">
+                        </div>
+                        <div class="form-group">
+                            <select name="category" class="form-control">
+                                <option value="">All Categories</option>
+                                @foreach($categories as $category)
+                                    <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
+                                        {{ $category->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <select name="type" class="form-control">
+                                <option value="">All Types</option>
+                                <option value="full-time" {{ request('type') == 'full-time' ? 'selected' : '' }}>Full Time</option>
+                                <option value="part-time" {{ request('type') == 'part-time' ? 'selected' : '' }}>Part Time</option>
+                                <option value="contract" {{ request('type') == 'contract' ? 'selected' : '' }}>Contract</option>
+                                <option value="freelance" {{ request('type') == 'freelance' ? 'selected' : '' }}>Freelance</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-default">
+                            <i class="fa fa-search"></i> Search
+                        </button>
+                        <a href="{{ route('jobs.index') }}" class="btn btn-default">Clear</a>
+                    </form>
                 </div>
+            </div>
 
-                @if($jobs->count() > 0)
+            <hr>
+
+            <!-- Jobs List -->
+            @if($jobs->count() > 0)
+                <div class="row">
                     @foreach($jobs as $job)
-                        <div class="job-card">
-                            <div class="job-card-title">
-                                <a href="{{ route('jobs.show', $job) }}">{{ $job->title }}</a>
-                            </div>
-                            <div class="job-card-meta">
-                                <span class="job-badge">{{ $job->job_type_label }}</span>
-                                @if($job->location)
-                                    <span><i class="fas fa-map-marker-alt"></i> {{ $job->location }}</span>
-                                @endif
-                                <span><i class="far fa-clock"></i> {{ $job->published_at ? $job->published_at->diffForHumans() : 'recently' }}</span>
-                                @if($job->salary_min)
-                                    <span><i class="fas fa-money-bill-wave"></i> {{ number_format($job->salary_min) }} {{ $job->salary_currency }}</span>
-                                @endif
-                            </div>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div class="text-muted">
-                                    <i class="fas fa-building"></i> {{ $job->company_name }}
-                                    @if($job->supplierCategory)
-                                        <span class="mx-2">|</span>
-                                        <i class="fas fa-tag"></i> {{ $job->supplierCategory->name }}
-                                    @endif
+                        <div class="col-md-12">
+                            <div class="job-card" style="border: 1px solid #e0e0e0; padding: 20px; margin-bottom: 20px; border-radius: 4px;">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <h4 style="margin-top: 0;">
+                                            <a href="{{ route('jobs.show', $job) }}" style="color: #337ab7;">
+                                                {{ $job->title }}
+                                                @if($job->is_urgent)
+                                                    <span class="label label-danger">Urgent</span>
+                                                @endif
+                                                @if($job->is_featured)
+                                                    <span class="label label-warning">Featured</span>
+                                                @endif
+                                            </a>
+                                        </h4>
+                                        <p><strong>{{ $job->company_name }}</strong> - {{ $job->location }}</p>
+                                        <p>{{ Str::limit(strip_tags($job->description), 200) }}</p>
+                                        <div class="job-meta">
+                                            <span class="label label-default">{{ $job->job_type ?? 'N/A' }}</span>
+                                            @if($job->salary_min && $job->salary_max)
+                                                <span class="label label-success">
+                                                    {{ $job->salary_currency ?? '$' }}{{ number_format($job->salary_min) }} - {{ number_format($job->salary_max) }}
+                                                </span>
+                                            @endif
+                                            <small class="text-muted">Posted {{ $job->created_at->diffForHumans() }}</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-right">
+                                        <a href="{{ route('jobs.show', $job) }}" class="btn btn-primary">
+                                            <i class="fa fa-eye"></i> View Details
+                                        </a>
+                                        @if(Auth::check() && Auth::user()->type == 'student')
+                                            <br><br>
+                                            <a href="#" class="btn btn-success btn-apply" data-job-id="{{ $job->id }}">
+                                                <i class="fa fa-paper-plane"></i> Apply Now
+                                            </a>
+                                        @endif
+                                    </div>
                                 </div>
-                                <a href="{{ route('jobs.show', $job) }}" class="btn btn-outline-primary btn-sm">
-                                    View Details <i class="fas fa-arrow-right"></i>
-                                </a>
                             </div>
                         </div>
                     @endforeach
+                </div>
 
-                    <div class="mt-4">
-                        {{ $jobs->links() }}
-                    </div>
-                @else
-                    <div class="text-center py-5">
-                        <i class="fas fa-search fa-3x text-muted mb-3"></i>
-                        <h4>No jobs found</h4>
-                        <p class="text-muted">Try adjusting your search criteria or browse all categories.</p>
-                        <a href="{{ route('jobs.index') }}" class="btn btn-primary">
-                            View All Jobs
+                <!-- Pagination -->
+                <div class="pull-right">
+                    {{ $jobs->links() }}
+                </div>
+            @else
+                <div class="alert alert-info text-center">
+                    <i class="fa fa-info-circle fa-3x"></i>
+                    <h4>No jobs found</h4>
+                    <p>There are no jobs matching your criteria. Try adjusting your filters or check back later.</p>
+                    @if(Auth::check() && (Auth::user()->type == 'supplier' || Auth::user()->type == 'company'))
+                        <a href="{{ route('jobs.create') }}" class="btn btn-primary">
+                            <i class="fa fa-plus"></i> Post the First Job
                         </a>
-                    </div>
-                @endif
-            </div>
+                    @endif
+                </div>
+            @endif
         </div>
     </div>
-</div>
+@endsection
+
+@section('scripts')
+<script>
+$(document).ready(function() {
+    $('.btn-apply').click(function(e) {
+        e.preventDefault();
+        var jobId = $(this).data('job-id');
+        
+        if(confirm('Are you sure you want to apply for this job?')) {
+            $.post('/jobs/' + jobId + '/apply', function(response) {
+                if(response.success) {
+                    alert('Application submitted successfully!');
+                    location.reload();
+                } else {
+                    alert(response.message || 'Error submitting application');
+                }
+            }).fail(function() {
+                alert('Error submitting application');
+            });
+        }
+    });
+});
+</script>
 @endsection
