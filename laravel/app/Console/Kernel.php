@@ -14,6 +14,7 @@
 		 */
         protected $commands = [
             \App\Console\Commands\SendObjectiveReminders::class,
+            \App\Console\Commands\TestEmail::class,
         ];
 
 		/**

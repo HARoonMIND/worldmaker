@@ -110,7 +110,7 @@
 
                     <div class="form-group">
                         <label>Job Description <span class="text-danger">*</span></label>
-                        <textarea name="description" class="form-control" rows="6" required 
+                        <textarea name="description" id="job-description" class="form-control" rows="10" required 
                                   placeholder="Describe the job responsibilities, requirements, etc.">{{ old('description') }}</textarea>
                     </div>
                 </div>
@@ -284,6 +284,7 @@
 
 @section('scripts')
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.2/tinymce.min.js"></script>
 <script>
 // Check if jQuery is loaded
 if (typeof jQuery === 'undefined') {
@@ -291,6 +292,41 @@ if (typeof jQuery === 'undefined') {
 } else {
     console.log('jQuery is loaded');
 }
+
+// Initialize TinyMCE editor
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM Content Loaded, initializing TinyMCE...');
+    
+    try {
+        tinymce.init({
+            selector: '#job-description',
+            height: 400,
+            plugins: 'lists link image charmap preview code',
+            toolbar: 'undo redo | formatselect | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent | link',
+            menubar: false,
+            content_style: 'body { font-family: Arial, sans-serif; font_size: 14px; }',
+            branding: false,
+            promotion: false,
+            statusbar: true,
+            // Don't hide the textarea - keep it accessible
+            setup: function(editor) {
+                console.log('TinyMCE editor setup complete');
+                editor.on('init', function() {
+                    console.log('TinyMCE editor initialized successfully');
+                    // Don't hide the textarea - keep it for form validation
+                });
+                // Update textarea when editor content changes
+                editor.on('Change', function() {
+                    const content = editor.getContent();
+                    $('#job-description').val(content);
+                });
+            }
+        });
+    } catch (error) {
+        console.error('TinyMCE initialization failed:', error);
+        console.log('Falling back to basic textarea');
+    }
+});
 
 // Define categories for different poster types
 var categories = {
@@ -395,11 +431,14 @@ jQuery(document).ready(function($) {
     $('form').on('submit', function(e) {
         console.log('Form submitted');
         console.log('Form action:', $(this).attr('action'));
-        console.log('Form data:', $(this).serialize());
+        
+        // Get content from textarea (TinyMCE updates it automatically)
+        var description = $('textarea[name="description"]').val();
+        
+        console.log('Editor content length:', description.length);
         
         // Check if required fields are filled
         var title = $('input[name="title"]').val();
-        var description = $('textarea[name="description"]').val();
         var company_name = $('input[name="company_name"]').val();
         var job_poster_type = $('#job_poster_type').val();
         var category = $('#category_id').val();
@@ -408,7 +447,7 @@ jQuery(document).ready(function($) {
         
         console.log('Required fields check:');
         console.log('Title:', title);
-        console.log('Description:', description);
+        console.log('Description length:', description.length);
         console.log('Company:', company_name);
         console.log('Poster Type:', job_poster_type);
         console.log('Category:', category);
@@ -422,15 +461,18 @@ jQuery(document).ready(function($) {
             return false;
         }
         
+        console.log('Form validation passed, submitting...');
         // Allow form to submit normally
         return true;
     });
     
-    // Character counter for textarea
-    $('textarea[name="description"]').on('input', function() {
-        var length = $(this).val().length;
-        console.log('Description length: ' + length);
-    });
+    // Debug: Check if textarea exists
+    var textarea = $('#job-description');
+    if (textarea.length) {
+        console.log('Textarea found with ID: job-description');
+    } else {
+        console.error('Textarea with ID job-description not found!');
+    }
 });
 </script>
 @endsection

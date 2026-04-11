@@ -5,84 +5,109 @@
 @endsection
 
 @section('main-content')
-    <div class="box">
-        <div class="box-header">
-            <h3 class="box-title">{{ $job->title }}</h3>
-            <div class="box-tools pull-right">
-                <a href="{{ route('jobs.index') }}" class="btn btn-default btn-sm">
-                    <i class="fa fa-arrow-left"></i> Back to Jobs
-                </a>
-            </div>
-        </div>
-        <div class="box-body">
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
             <div class="job-detail">
-                <h2 class="job-title">{{ $job->title }}</h2>
-                
+                <!-- Job Title -->
+                <h1 class="job-title">{{ $job->title }}</h1>
+
+                <!-- Job Meta -->
                 <div class="job-meta">
-                    <p><i class="fa fa-map-marker"></i> <strong>Location:</strong> {{ $job->location }}</p>
-                    <p><i class="fa fa-briefcase"></i> <strong>Type:</strong> {{ ucfirst($job->job_type) }}</p>
-                    <p><i class="fa fa-user"></i> <strong>Poster Type:</strong> {{ ucfirst($job->job_poster_type) }}</p>
-                    <p><i class="fa fa-tag"></i> <strong>Category:</strong> {{ $job->category_id }}</p>
-                    @if($job->type_category_id)
-                        <p><i class="fa fa-tags"></i> <strong>Type Category:</strong> {{ $job->type_category_id }}</p>
-                    @endif
-                    <p><i class="fa fa-calendar"></i> <strong>Posted:</strong> {{ $job->published_at->format('M d, Y') }}</p>
+                    <span><i class="far fa-calendar-alt"></i> {{ $job->published_at ? $job->published_at->format('F d, Y') : now()->format('F d, Y') }}</span>
                 </div>
 
-                <div class="job-description">
-                    <h4>Job Description</h4>
-                    <div class="description-content">
-                        {!! nl2br(e($job->description)) !!}
+                <!-- Job Badges -->
+                <div class="mb-3">
+                    <span class="job-badge">{{ ucfirst(str_replace('-', ' ', $job->job_type ?? 'Full-time')) }}</span>
+                    @if($job->location)
+                        <span class="job-meta"><i class="fas fa-map-marker-alt"></i> {{ $job->location }}</span>
+                    @endif
+                    <span class="job-meta"><i class="far fa-clock"></i> Posted {{ $job->published_at ? $job->published_at->diffForHumans() : 'recently' }}</span>
+                    @if($job->salary_min)
+                        <span class="job-meta"><i class="fas fa-money-bill-wave"></i> {{ number_format($job->salary_min) }} {{ $job->salary_currency ?? 'USD' }} / Year</span>
+                    @endif
+                </div>
+
+                <!-- Company Box -->
+                <div class="company-box">
+                    <div class="company-logo">
+                        @if($job->company_logo)
+                            <img src="{{ asset('storage/' . $job->company_logo) }}" alt="{{ $job->company_name }}">
+                        @else
+                            <i class="fas fa-building fa-2x text-muted"></i>
+                        @endif
                     </div>
+                    <div class="company-name">{{ $job->company_name }}</div>
                 </div>
 
-                @if($job->application_email || $job->application_url)
-                <div class="job-application">
-                    <h4>How to Apply</h4>
-                    @if($job->application_email)
-                        <p><i class="fa fa-envelope"></i> <strong>Email:</strong> {{ $job->application_email }}</p>
-                    @endif
-                    @if($job->application_url)
-                        <p><i class="fa fa-link"></i> <strong>Website:</strong> <a href="{{ $job->application_url }}" target="_blank">{{ $job->application_url }}</a></p>
-                    @endif
-                </div>
-                @endif
-
-                <div class="company-info">
-                    <h4>Company Information</h4>
-                    <p><strong>Company:</strong> {{ $job->company_name }}</p>
-                    @if($job->company_website)
-                        <p><strong>Website:</strong> <a href="{{ $job->company_website }}" target="_blank">{{ $job->company_website }}</a></p>
-                    @endif
-                    @if($job->company_tagline)
-                        <p><strong>Tagline:</strong> {{ $job->company_tagline }}</p>
-                    @endif
+                <!-- Job Description -->
+                <div class="job-description">
+                    {!! $job->description !!}
                 </div>
 
-                @if(Auth::check())
-                <div class="job-actions">
-                    @if(!$hasApplied)
-                        <form method="POST" action="{{ route('jobs.apply', $job->id) }}">
-                            @csrf
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fa fa-paper-plane"></i> Apply for this Job
-                            </button>
-                        </form>
-                    @else
-                        <div class="alert alert-info">
-                            <i class="fa fa-info-circle"></i> You have already applied for this job.
+                <!-- Application Alert -->
+                <div class="application-alert">
+                    You have {{ $applicationLimit ?? 10 }} jobs application limits, and you already applied {{ $userApplicationCount ?? 0 }} job(s).
+                </div>
+
+                <!-- Apply Button -->
+                @auth
+                    @if($hasApplied)
+                        <button class="btn-applied" disabled>
+                            <i class="fas fa-check"></i> Already Applied
+                        </button>
+                        <div class="mt-2">
+                            <span class="status-badge status-applied">Status: {{ $userApplication->status ?? 'Pending' }}</span>
                         </div>
+                    @else
+                        @if($job->is_active ?? true)
+                            <form action="{{ route('jobs.apply', $job) }}" method="POST" enctype="multipart/form-data">
+                                @csrf
+                                <button type="submit" class="btn-apply">
+                                    <i class="fas fa-paper-plane"></i> Apply for Job
+                                </button>
+                            </form>
+                        @else
+                            <button class="btn-applied" disabled>
+                                <i class="fas fa-ban"></i> Applications Closed
+                            </button>
+                        @endif
                     @endif
-                </div>
                 @else
-                <div class="alert alert-warning">
-                    <i class="fa fa-warning"></i> Please <a href="{{ url('/login') }}">login</a> to apply for this job.
+                    <a href="{{ url('/login') }}?redirect={{ urlencode(request()->url()) }}" class="btn-apply d-inline-block text-decoration-none">
+                        <i class="fas fa-sign-in-alt"></i> Login to Apply
+                    </a>
+                @endauth
+
+                <!-- Back Link -->
+                <div>
+                    <a href="{{ route('jobs.index') }}" class="back-link">
+                        <i class="fas fa-arrow-left"></i> Back to Jobs
+                    </a>
                 </div>
-                @endif
             </div>
         </div>
     </div>
+</div>
 @endsection
+
+@section('styles')
+<style>
+    .job-detail {
+        background: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .job-title {
+        color: #3498db;
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+    .job-meta {
+        color: #7f8c8d;
         font-size: 14px;
         margin-bottom: 20px;
     }
@@ -262,7 +287,7 @@
                         @endif
                     @endif
                 @else
-                    <a href="{{ route('login') }}?redirect={{ urlencode(request()->url()) }}" class="btn-apply d-inline-block text-decoration-none">
+                    <a href="{{ url('/login') }}?redirect={{ urlencode(request()->url()) }}" class="btn-apply d-inline-block text-decoration-none">
                         <i class="fas fa-sign-in-alt"></i> Login to Apply
                     </a>
                 @endauth

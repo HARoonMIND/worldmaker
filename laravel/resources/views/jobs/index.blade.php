@@ -78,7 +78,7 @@
                                             </a>
                                         </h4>
                                         <p><strong>{{ $job->company_name }}</strong> - {{ $job->location }}</p>
-                                        <p>{{ Str::limit(strip_tags($job->description), 200) }}</p>
+                                        <p>{{ \Illuminate\Support\Str::limit(strip_tags($job->description ?? ''), 200) }}</p>
                                         <div class="job-meta">
                                             <span class="label label-default">{{ $job->job_type ?? 'N/A' }}</span>
                                             @if($job->salary_min && $job->salary_max)
@@ -86,7 +86,7 @@
                                                     {{ $job->salary_currency ?? '$' }}{{ number_format($job->salary_min) }} - {{ number_format($job->salary_max) }}
                                                 </span>
                                             @endif
-                                            <small class="text-muted">Posted {{ $job->created_at->diffForHumans() }}</small>
+                                            <small class="text-muted">Posted {{ $job->published_at?->diffForHumans() ?? 'recently' }}</small>
                                         </div>
                                     </div>
                                     <div class="col-md-4 text-right">

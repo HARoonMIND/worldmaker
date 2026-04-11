@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Mail\SubscriptionConfirmationEmail;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Mail;
 
 class CheckoutController extends Controller
 {
@@ -135,6 +137,13 @@ class CheckoutController extends Controller
             return redirect('/payu/checkout/' . $order->id);
         }
 
+        // For free plans, mark as completed and send confirmation email
+        $order->status = 'completed';
+        $order->save();
+
+        // Send subscription confirmation email for free plan
+        Mail::to($order->email)->send(new SubscriptionConfirmationEmail($order));
+
         return redirect('/checkout/success/' . $order->id)->with('success', 'Order placed successfully!');
     }
 
@@ -212,6 +221,9 @@ class CheckoutController extends Controller
         if ($verified && strtolower($status) === 'success') {
             $order->status = 'completed';
             $order->save();
+
+            // Send subscription confirmation email
+            Mail::to($order->email)->send(new SubscriptionConfirmationEmail($order));
 
             return redirect('/checkout/success/' . $order->id)->with('success', 'Payment successful.');
         }
