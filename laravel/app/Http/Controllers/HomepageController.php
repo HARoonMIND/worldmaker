@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\HomepageContent;
 use App\Models\HomepageCategory;
 use App\Models\HomepageStat;
+use App\Models\Job;
 
 class HomepageController extends Controller
 {
@@ -40,6 +41,14 @@ class HomepageController extends Controller
 
         // Get stats
         $stats = HomepageStat::where('is_active', 1)->orderBy('sort_order', 'asc')->get();
+
+        // Get featured jobs from job_listings table (latest 4 active published jobs)
+        $featuredJobs = Job::with(['supplierCategory'])
+            ->active()
+            ->published()
+            ->latest('published_at')
+            ->take(4)
+            ->get();
 
         // Get contact info
         $contactInfo = HomepageContent::where('section_name', 'contact')
@@ -79,7 +88,8 @@ class HomepageController extends Controller
             'featuredJobsContent',
             'categories',
             'stats',
-            'contactInfo'
+            'contactInfo',
+            'featuredJobs'
         ));
     }
 
@@ -213,5 +223,109 @@ class HomepageController extends Controller
         $stat->delete();
 
         return redirect()->back()->with('success', 'Stat deleted successfully');
+    }
+
+    /**
+     * Job Main page - alternative job listings view
+     */
+    public function jobMain(Request $request)
+    {
+        $query = Job::with(['supplierCategory'])
+            ->active()
+            ->published()
+            ->latest('published_at');
+
+        // Filter by category
+        if ($request->filled('category')) {
+            $query->whereIn('supplier_category_id', (array)$request->category);
+        }
+
+        // Filter by job type
+        if ($request->filled('type')) {
+            $query->whereIn('job_type', (array)$request->type);
+        }
+
+        // Filter by location
+        if ($request->filled('location')) {
+            $query->where('location', 'like', '%' . $request->location . '%');
+        }
+
+        // Search by keyword
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%' . $search . '%')
+                    ->orWhere('description', 'like', '%' . $search . '%')
+                    ->orWhere('company_name', 'like', '%' . $search . '%');
+            });
+        }
+
+        $jobs = $query->paginate(15);
+
+        // Get categories for filter
+        $categories = HomepageCategory::where('is_active', 1)->orderBy('sort_order', 'asc')->get();
+
+        return view('home.jobs', compact('jobs', 'categories'));
+    }
+
+    /**
+     * Browse all jobs - LinkedIn style job listings
+     */
+    public function browseJobs(Request $request)
+    {
+        $query = Job::with(['supplierCategory'])
+            ->active()
+            ->published()
+            ->latest('published_at');
+
+        // Filter by category
+        if ($request->filled('category')) {
+            $query->whereIn('supplier_category_id', (array)$request->category);
+        }
+
+        // Filter by job type
+        if ($request->filled('type')) {
+            $query->whereIn('job_type', (array)$request->type);
+        }
+
+        // Filter by location
+        if ($request->filled('location')) {
+            $query->where('location', 'like', '%' . $request->location . '%');
+        }
+
+        // Filter by date posted
+        if ($request->filled('date')) {
+            switch ($request->date) {
+                case '24h':
+                    $query->where('published_at', '>=', now()->subDay());
+                    break;
+                case '3d':
+                    $query->where('published_at', '>=', now()->subDays(3));
+                    break;
+                case '7d':
+                    $query->where('published_at', '>=', now()->subDays(7));
+                    break;
+            }
+        }
+
+        // Search by keyword
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%' . $search . '%')
+                    ->orWhere('description', 'like', '%' . $search . '%')
+                    ->orWhere('company_name', 'like', '%' . $search . '%');
+            });
+        }
+
+        $jobs = $query->paginate(15);
+        
+        // Get first job as selected for desktop view
+        $selectedJob = $jobs->first();
+
+        // Get categories for filter
+        $categories = HomepageCategory::where('is_active', 1)->orderBy('sort_order', 'asc')->get();
+
+        return view('home.jobs', compact('jobs', 'categories', 'selectedJob'));
     }
 }

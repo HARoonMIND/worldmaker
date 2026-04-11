@@ -41,3 +41,5 @@ Route::get('/refund-policy', function () {
 Route::get('/subscription', function () {
     return view('home.subscription');
 })->name('subscription');
+
+Route::get('/browse-jobs', [HomepageController::class, 'browseJobs'])->name('jobs.browse');

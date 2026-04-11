@@ -21,13 +21,13 @@
             <p>{{ isset($heroContent['subtitle']) ? $heroContent['subtitle'] : 'Placement Services | Company Listings | Material Suppliers' }}</p>
 
             <div class="search-box mt-4">
-                <form class="row g-3 justify-content-center">
+                <form method="GET" action="{{ route('jobs.browse') }}" class="row g-3 justify-content-center">
                     <div class="col-md-4">
-                        <input type="text" class="form-control form-control-lg"
+                        <input type="text" name="search" class="form-control form-control-lg"
                                placeholder="{{ isset($heroContent['search_placeholder_job']) ? $heroContent['search_placeholder_job'] : 'Job Title or Keywords' }}">
                     </div>
                     <div class="col-md-3">
-                        <input type="text" class="form-control form-control-lg"
+                        <input type="text" name="location" class="form-control form-control-lg"
                                placeholder="{{ isset($heroContent['search_placeholder_location']) ? $heroContent['search_placeholder_location'] : 'Location' }}">
                     </div>
                     <div class="col-md-2">
@@ -37,11 +37,11 @@
             </div>
 
             <div class="mt-4">
-                <a href="{{ url('/companies') }}" class="btn btn-light btn-lg me-2">
-                    <i class="fas fa-building me-2"></i>{{ isset($heroContent['browse_all_text']) ? $heroContent['browse_all_text'] : 'Browse Companies' }}
+                <a href="{{ route('jobs.browse') }}" class="btn btn-light btn-lg me-2">
+                    <i class="fas fa-briefcase me-2"></i>Browse All Jobs
                 </a>
                 <a href="{{ url('/suppliers') }}" class="btn btn-outline-light btn-lg">
-                    <i class="fas fa-truck me-2"></i>{{ isset($heroContent['employers_text']) ? $heroContent['employers_text'] : 'Browse Suppliers' }}
+                    <i class="fas fa-truck me-2"></i>For Employers
                 </a>
             </div>
         </div>
@@ -108,25 +108,27 @@
     <section class="featured-jobs">
         <div class="container">
             <div class="section-title">
-                <h2>{{ isset($featuredJobsContent['title']) ? $featuredJobsContent['title'] : 'Latest Job Openings' }}</h2>
-                <p>{{ isset($featuredJobsContent['subtitle']) ? $featuredJobsContent['subtitle'] : 'Recent opportunities from top employers' }}</p>
+                <h2>{{ isset($featuredJobsContent['title']) ? $featuredJobsContent['title'] : 'Featured Job Openings' }}</h2>
+                <p>{{ isset($featuredJobsContent['subtitle']) ? $featuredJobsContent['subtitle'] : 'Latest opportunities from top employers' }}</p>
             </div>
             <div class="row">
                 @forelse($featuredJobs ?? [] as $job)
                     <div class="col-md-6">
                         <div class="job-card">
-                            <img src="{{ $job->logo_url ?? 'https://via.placeholder.com/70' }}" alt="{{ $job->company_name }}" class="company-logo">
+                            <img src="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://via.placeholder.com/70/368ba2/ffffff?text=' . substr($job->company_name, 0, 2) }}" 
+                                 alt="{{ $job->company_name }}" class="company-logo">
                             <h4>{{ $job->title }}</h4>
                             <p class="company-name">{{ $job->company_name }}</p>
                             <div class="job-details">
-                                <span><i class="fas fa-map-marker-alt"></i> {{ $job->location }}</span>
-                                <span><i class="fas fa-briefcase"></i> {{ $job->experience }}</span>
-                                <span><i class="fas fa-rupee-sign"></i> {{ $job->salary }}</span>
+                                <span><i class="fas fa-map-marker-alt"></i> {{ $job->location ?? 'Not specified' }}</span>
+                                @if($job->salary_min || $job->salary_max)
+                                    <span><i class="fas fa-rupee-sign"></i> {{ $job->formatted_salary }}</span>
+                                @endif
                             </div>
                             <div class="d-flex justify-content-between align-items-center">
-                                <span class="badge bg-success">{{ $job->job_type ?? 'Full Time' }}</span>
-                                <a href="{{ url('/#') }}" class="btn btn-sm btn-primary apply-btn">
-                                    <i class="fas fa-paper-plane me-1"></i>Apply Now
+                                <span class="badge bg-success">{{ ucwords(str_replace('-', ' ', $job->job_type)) ?? 'Full Time' }}</span>
+                                <a href="{{ route('jobs.show', $job) }}" class="btn btn-sm btn-primary apply-btn">
+                                    <i class="fas fa-eye me-1"></i>View Details
                                 </a>
                             </div>
                         </div>
@@ -139,12 +141,11 @@
                             <p class="company-name">Aryan Infraheight Developers Pvt Ltd</p>
                             <div class="job-details">
                                 <span><i class="fas fa-map-marker-alt"></i> Noida, Uttar Pradesh</span>
-                                <span><i class="fas fa-briefcase"></i> 5-8 Years</span>
                                 <span><i class="fas fa-rupee-sign"></i> 8-12 LPA</span>
                             </div>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="badge bg-success">Full Time</span>
-                                <a href="#" class="btn btn-sm btn-primary">Apply Now</a>
+                                <a href="#" class="btn btn-sm btn-primary">View Details</a>
                             </div>
                         </div>
                     </div>
@@ -155,12 +156,11 @@
                             <p class="company-name">Supertech Limited</p>
                             <div class="job-details">
                                 <span><i class="fas fa-map-marker-alt"></i> Gurugram, Haryana</span>
-                                <span><i class="fas fa-briefcase"></i> 3-5 Years</span>
                                 <span><i class="fas fa-rupee-sign"></i> ₹25,000/month</span>
                             </div>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="badge bg-success">Full Time</span>
-                                <a href="#" class="btn btn-sm btn-primary">Apply Now</a>
+                                <a href="#" class="btn btn-sm btn-primary">View Details</a>
                             </div>
                         </div>
                     </div>
@@ -171,12 +171,11 @@
                             <p class="company-name">AssetMax Warehousing Pvt Ltd</p>
                             <div class="job-details">
                                 <span><i class="fas fa-map-marker-alt"></i> Delhi</span>
-                                <span><i class="fas fa-briefcase"></i> 2-4 Years</span>
                                 <span><i class="fas fa-rupee-sign"></i> ₹30,000/month</span>
                             </div>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="badge bg-success">Full Time</span>
-                                <a href="#" class="btn btn-sm btn-primary">Apply Now</a>
+                                <a href="#" class="btn btn-sm btn-primary">View Details</a>
                             </div>
                         </div>
                     </div>
@@ -187,19 +186,18 @@
                             <p class="company-name">Saurabh Steels</p>
                             <div class="job-details">
                                 <span><i class="fas fa-map-marker-alt"></i> Delhi NCR</span>
-                                <span><i class="fas fa-briefcase"></i> 1-3 Years</span>
                                 <span><i class="fas fa-rupee-sign"></i> ₹25,000/month</span>
                             </div>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="badge bg-success">Full Time</span>
-                                <a href="#" class="btn btn-sm btn-primary">Apply Now</a>
+                                <a href="#" class="btn btn-sm btn-primary">View Details</a>
                             </div>
                         </div>
                     </div>
                 @endforelse
             </div>
             <div class="text-center mt-4">
-                <a href="{{ url('/#') }}" class="btn btn-primary btn-lg">
+                <a href="{{ route('jobs.browse') }}" class="btn btn-primary btn-lg">
                     <i class="fas fa-search me-2"></i>View All Jobs
                 </a>
             </div>

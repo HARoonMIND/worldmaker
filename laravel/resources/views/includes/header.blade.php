@@ -40,7 +40,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url('/#') }}">
+                    <a class="nav-link" href="{{ route('jobs.browse') }}">
                         Find Jobs
                     </a>
                 </li>
