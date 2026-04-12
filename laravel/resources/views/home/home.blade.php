@@ -115,7 +115,7 @@
                 @forelse($featuredJobs ?? [] as $job)
                     <div class="col-md-6">
                         <div class="job-card">
-                            <img src="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://via.placeholder.com/70/368ba2/ffffff?text=' . substr($job->company_name, 0, 2) }}" 
+                            <img src="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://placehold.co/70x70/368ba2/ffffff?text=' . urlencode(substr($job->company_name, 0, 2)) }}" 
                                  alt="{{ $job->company_name }}" class="company-logo">
                             <h4>{{ $job->title }}</h4>
                             <p class="company-name">{{ $job->company_name }}</p>
@@ -127,16 +127,22 @@
                             </div>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="badge bg-success">{{ ucwords(str_replace('-', ' ', $job->job_type)) ?? 'Full Time' }}</span>
-                                <a href="{{ route('jobs.show', $job) }}" class="btn btn-sm btn-primary apply-btn">
-                                    <i class="fas fa-eye me-1"></i>View Details
-                                </a>
+                                @auth
+                                    <a href="{{ route('home.jobs.show', $job) }}" class="btn btn-sm btn-success apply-btn">
+                                        <i class="fas fa-paper-plane me-1"></i>Apply
+                                    </a>
+                                @else
+                                    <button class="btn btn-sm btn-success apply-btn-trigger" data-job-id="{{ $job->id }}">
+                                        <i class="fas fa-paper-plane me-1"></i>Apply
+                                    </button>
+                                @endauth
                             </div>
                         </div>
                     </div>
                 @empty
                     <div class="col-md-6">
                         <div class="job-card">
-                            <img src="https://via.placeholder.com/70/368ba2/ffffff?text=ABC" alt="Company" class="company-logo">
+                            <img src="https://placehold.co/70x70/368ba2/ffffff?text=ABC" alt="Company" class="company-logo">
                             <h4>Senior Civil Engineer</h4>
                             <p class="company-name">Aryan Infraheight Developers Pvt Ltd</p>
                             <div class="job-details">
@@ -151,7 +157,7 @@
                     </div>
                     <div class="col-md-6">
                         <div class="job-card">
-                            <img src="https://via.placeholder.com/70/00b19e/ffffff?text=XYZ" alt="Company" class="company-logo">
+                            <img src="https://placehold.co/70x70/00b19e/ffffff?text=XYZ" alt="Company" class="company-logo">
                             <h4>Site Supervisor (Civil)</h4>
                             <p class="company-name">Supertech Limited</p>
                             <div class="job-details">
@@ -344,7 +350,7 @@
         .featured-jobs { padding: 80px 0; }
         .job-card { background: white; border-radius: 10px; padding: 25px; margin-bottom: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: all 0.3s; }
         .job-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        .job-card .company-logo { width: 70px; height: 70px; border-radius: 10px; object-fit: cover; margin-bottom: 15px; }
+        .job-card .company-logo { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; }
         .job-card h4 { font-size: 18px; font-weight: 600; margin-bottom: 5px; color: #2c3e50; }
         .job-card .company-name { color: #368ba2; font-weight: 500; margin-bottom: 15px; }
         .job-card .job-details { margin-bottom: 15px; }
@@ -394,7 +400,7 @@
 
             // Handle Apply buttons for non-logged-in users
             function handleApplyButtons() {
-                const applyButtons = document.querySelectorAll('.apply-btn, [href*="apply"], .btn-apply');
+                const applyButtons = document.querySelectorAll('.apply-btn-trigger');
 
                 applyButtons.forEach(button => {
                     if (!button.dataset.loggedIn) {

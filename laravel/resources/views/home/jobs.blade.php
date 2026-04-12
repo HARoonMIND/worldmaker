@@ -105,14 +105,14 @@
                                              data-job-company="{{ $job->company_name }}"
                                              data-job-location="{{ $job->location ?? 'Not specified' }}"
                                              data-job-type="{{ ucwords(str_replace('-', ' ', $job->job_type)) }}"
-                                             data-job-logo="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://via.placeholder.com/48/368ba2/ffffff?text=' . substr($job->company_name, 0, 2) }}"
+                                             data-job-logo="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://placehold.co/48x48/368ba2/ffffff?text=' . urlencode(substr($job->company_name, 0, 2)) }}"
                                              data-job-salary="{{ ($job->salary_min || $job->salary_max) ? '₹'.number_format($job->salary_min).' - ₹'.number_format($job->salary_max) : '' }}"
                                              data-job-posted="{{ $job->published_at?->diffForHumans() ?? 'Recently' }}"
                                              data-job-description="{{ $job->description ? e($job->description) : 'No description available' }}"
-                                             data-job-url="{{ route('jobs.show', $job) }}">
+                                             data-job-url="{{ route('home.jobs.show', $job) }}">
                                             <div class="job-card-inner">
                                                 <div class="company-logo-small">
-                                                    <img src="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://via.placeholder.com/48/368ba2/ffffff?text=' . substr($job->company_name, 0, 2) }}" 
+                                                    <img src="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://placehold.co/48x48/368ba2/ffffff?text=' . urlencode(substr($job->company_name, 0, 2)) }}" 
                                                          alt="{{ $job->company_name }}">
                                                 </div>
                                                 <div class="job-info">
@@ -153,7 +153,7 @@
                                 <div class="detail-content" id="detailContent">
                                     <div class="detail-header">
                                         <div class="detail-company-logo">
-                                            <img src="{{ $selectedJob->company_logo ? asset('storage/' . $selectedJob->company_logo) : 'https://via.placeholder.com/80/368ba2/ffffff?text=' . substr($selectedJob->company_name, 0, 2) }}" 
+                                            <img src="{{ $selectedJob->company_logo ? asset('storage/' . $selectedJob->company_logo) : 'https://placehold.co/80x80/368ba2/ffffff?text=' . urlencode(substr($selectedJob->company_name, 0, 2)) }}" 
                                                  alt="{{ $selectedJob->company_name }}" id="detailLogo">
                                         </div>
                                         <div class="detail-title-section">
@@ -170,9 +170,15 @@
                                     </div>
                                     
                                     <div class="detail-actions">
-                                        <a href="{{ route('jobs.show', $selectedJob) }}" class="btn btn-primary btn-apply" id="detailApplyBtn">
-                                            <i class="fas fa-paper-plane me-2"></i>Apply Now
-                                        </a>
+                                        @auth
+                                            <button type="button" class="btn btn-primary btn-apply" id="detailApplyBtn" data-bs-toggle="modal" data-bs-target="#applyModal">
+                                                <i class="fas fa-paper-plane me-2"></i>Apply Now
+                                            </button>
+                                        @else
+                                            <a href="{{ url('/login') }}" class="btn btn-primary btn-apply">
+                                                <i class="fas fa-sign-in-alt me-2"></i>Login to Apply
+                                            </a>
+                                        @endauth
                                         <button class="btn btn-outline-secondary" onclick="alert('Job saved!')">
                                             <i class="far fa-bookmark me-2"></i>Save
                                         </button>
@@ -351,7 +357,7 @@
     .company-logo-small img {
         width: 56px;
         height: 56px;
-        border-radius: 4px;
+        border-radius: 50%;
         object-fit: cover;
         border: 1px solid #eee;
     }
@@ -458,7 +464,7 @@
     .detail-company-logo img {
         width: 80px;
         height: 80px;
-        border-radius: 8px;
+        border-radius: 50%;
         object-fit: cover;
         border: 1px solid #eee;
     }
@@ -677,6 +683,70 @@
         // Add click handlers for job cards
         document.querySelectorAll('.job-card-list').forEach(card => {
             card.style.cursor = 'pointer';
+        });
+    });
+</script>
+
+<!-- Application Modal -->
+<div class="modal fade" id="applyModal" tabindex="-1" aria-labelledby="applyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="applyModalLabel">
+                    <i class="fas fa-paper-plane me-2" style="color: #368ba2;"></i>Apply for Job
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{{ route('jobs.apply', 0) }}" method="POST" enctype="multipart/form-data" id="applyForm">
+                @csrf
+                <input type="hidden" name="job_id" id="modalJobId" value="{{ $selectedJob->id ?? '' }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="fullName" class="form-label">Full name</label>
+                        <input type="text" class="form-control" id="fullName" name="full_name" value="{{ auth()->user()->name ?? '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email address</label>
+                        <input type="email" class="form-control" id="email" name="email" value="{{ auth()->user()->email ?? '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="4" placeholder="Your cover letter/message sent to the employer" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cv" class="form-label">Upload CV</label>
+                        <input type="file" class="form-control" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                        <div class="form-text text-muted">
+                            Upload your CV/resume or any other relevant file. Max. file size: 512 MB.
+                        </div>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="terms" name="terms" required>
+                        <label class="form-check-label" for="terms">
+                            I accept the <a href="{{ route('terms') }}" target="_blank">Terms and Conditions</a>.
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="background: #368ba2; border-color: #368ba2;">
+                        <i class="fas fa-paper-plane me-2"></i>Send application
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Update modal job ID when job card is clicked
+    document.querySelectorAll('.job-card-list').forEach(card => {
+        card.addEventListener('click', function() {
+            const jobId = this.dataset.jobId;
+            document.getElementById('modalJobId').value = jobId;
+            // Update form action
+            const form = document.getElementById('applyForm');
+            form.action = form.action.replace(/\/\d+$/, '/' + jobId);
         });
     });
 </script>

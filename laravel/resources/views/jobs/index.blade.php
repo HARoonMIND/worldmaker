@@ -90,15 +90,15 @@
                                         </div>
                                     </div>
                                     <div class="col-md-4 text-right">
-                                        <a href="{{ route('jobs.show', $job) }}" class="btn btn-primary">
-                                            <i class="fa fa-eye"></i> View Details
-                                        </a>
-                                        @if(Auth::check() && Auth::user()->type == 'student')
-                                            <br><br>
-                                            <a href="#" class="btn btn-success btn-apply" data-job-id="{{ $job->id }}">
-                                                <i class="fa fa-paper-plane"></i> Apply Now
+                                        @auth
+                                            <a href="{{ route('jobs.show', $job) }}" class="btn btn-success">
+                                                <i class="fa fa-paper-plane"></i> Apply
                                             </a>
-                                        @endif
+                                        @else
+                                            <button class="btn btn-success btn-apply-trigger" data-job-id="{{ $job->id }}">
+                                                <i class="fa fa-paper-plane"></i> Apply
+                                            </button>
+                                        @endauth
                                     </div>
                                 </div>
                             </div>
@@ -129,23 +129,81 @@
 @section('scripts')
 <script>
 $(document).ready(function() {
-    $('.btn-apply').click(function(e) {
+    // Handle Apply button click for non-logged-in users
+    $('.btn-apply-trigger').click(function(e) {
         e.preventDefault();
-        var jobId = $(this).data('job-id');
-        
-        if(confirm('Are you sure you want to apply for this job?')) {
-            $.post('/jobs/' + jobId + '/apply', function(response) {
-                if(response.success) {
-                    alert('Application submitted successfully!');
-                    location.reload();
-                } else {
-                    alert(response.message || 'Error submitting application');
-                }
-            }).fail(function() {
-                alert('Error submitting application');
-            });
-        }
+        $('#subscriptionModal').modal('show');
     });
 });
 </script>
 @endsection
+
+@push('scripts')
+<!-- Subscription Modal for Non-Logged-In Users -->
+<div class="modal fade" id="subscriptionModal" tabindex="-1" aria-labelledby="subscriptionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="subscriptionModalLabel">
+                    <i class="fas fa-crown me-2" style="color: #00b19e;"></i>
+                    Choose Your Subscription Plan
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-4">
+                    <h4 class="text-primary">Student Subscription Plans</h4>
+                    <p class="text-muted">Unlock unlimited job opportunities and advance your career</p>
+                </div>
+
+                <div class="row">
+                    <!-- FREE Plan -->
+                    <div class="col-md-6">
+                        <div class="card h-100 border-primary">
+                            <div class="card-header bg-primary text-white text-center">
+                                <h5 class="mb-0">FREE</h5>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title text-center">₹0</h3>
+                                <ul class="list-unstyled mt-3">
+                                    <li><i class="fas fa-check text-success me-2"></i>Max 5 Jobs Apply</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Technical & Non-technical</li>
+                                </ul>
+                                <a href="{{ url('/subscription?plan=FREE') }}" class="btn btn-outline-primary w-100">
+                                    <i class="fas fa-user-plus me-2"></i>Subscribe
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PAID Plan -->
+                    <div class="col-md-6">
+                        <div class="card h-100 border-success">
+                            <div class="card-header bg-success text-white text-center">
+                                <h5 class="mb-0">PAID</h5>
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title text-center">₹10</h3>
+                                <ul class="list-unstyled mt-3">
+                                    <li><i class="fas fa-check text-success me-2"></i>Unlimited Technical Jobs</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Unlimited Non-technical Jobs</li>
+                                </ul>
+                                <a href="{{ url('/subscription?plan=PAID') }}" class="btn btn-success w-100">
+                                    <i class="fas fa-user-plus me-2"></i>Subscribe
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Need to register first?</strong> Click "Subscribe" to create your account and choose your plan.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endpush

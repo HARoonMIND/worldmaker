@@ -381,8 +381,11 @@ class JobController extends Controller
         }
 
         $validated = $request->validate([
-            'cover_letter' => 'nullable|string|max:5000',
-            'resume' => 'nullable|file|mimes:pdf,doc,docx|max:5120',
+            'full_name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'message' => 'required|string|max:5000',
+            'cv' => 'required|file|mimes:pdf,doc,docx|max:5120',
+            'terms' => 'required|accepted',
         ]);
 
         DB::beginTransaction();
@@ -398,24 +401,25 @@ class JobController extends Controller
                 $application->student_profile_id = $studentProfile->id;
             }
 
-            $application->cover_letter = $validated['cover_letter'] ?? null;
+            // Store the message as cover letter
+            $application->cover_letter = $validated['message'];
             $application->applied_at = now();
             $application->status = 'pending';
 
-            // Handle resume upload
-            if ($request->hasFile('resume')) {
-                $resume = $request->file('resume');
-                $resumeName = 'resume-' . Auth::id() . '-' . time() . '.' . $resume->getClientOriginalExtension();
-                $resumePath = $resume->storeAs('resumes', $resumeName, 'private');
-                $application->resume_path = $resumePath;
+            // Handle CV/resume upload
+            if ($request->hasFile('cv')) {
+                $cv = $request->file('cv');
+                $cvName = 'cv-' . Auth::id() . '-' . $job->id . '-' . time() . '.' . $cv->getClientOriginalExtension();
+                $cvPath = $cv->storeAs('resumes', $cvName, 'private');
+                $application->resume_path = $cvPath;
             }
 
             $application->save();
 
             DB::commit();
 
-            return redirect()->route('jobs.show', $job)
-                ->with('success', 'Application submitted successfully!');
+            return redirect()->back()
+                ->with('success', 'Application submitted successfully! You will be notified when the employer reviews your application.');
 
         } catch (\Exception $e) {
             DB::rollBack();

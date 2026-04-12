@@ -328,4 +328,38 @@ class HomepageController extends Controller
 
         return view('home.jobs', compact('jobs', 'categories', 'selectedJob'));
     }
+
+    /**
+     * Show job detail page for frontend
+     */
+    public function showJobDetail($job)
+    {
+        $job = Job::with(['supplierCategory'])
+            ->active()
+            ->published()
+            ->findOrFail($job);
+
+        // Check if user has already applied (for logged in students)
+        $hasApplied = false;
+        $userApplication = null;
+        $userApplicationCount = 0;
+        $applicationLimit = 10;
+
+        if (auth()->check()) {
+            $userApplication = \App\Models\JobApplication::where('job_id', $job->id)
+                ->where('user_id', auth()->id())
+                ->first();
+            $hasApplied = !is_null($userApplication);
+            $userApplicationCount = \App\Models\JobApplication::where('user_id', auth()->id())->count();
+            $applicationLimit = auth()->user()->job_application_limit ?? 10;
+        }
+
+        return view('home.job-detail', compact(
+            'job',
+            'hasApplied',
+            'userApplication',
+            'userApplicationCount',
+            'applicationLimit'
+        ));
+    }
 }

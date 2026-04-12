@@ -43,3 +43,5 @@ Route::get('/subscription', function () {
 })->name('subscription');
 
 Route::get('/browse-jobs', [HomepageController::class, 'browseJobs'])->name('jobs.browse');
+
+Route::get('/position/{job}', [HomepageController::class, 'showJobDetail'])->name('home.jobs.show');
