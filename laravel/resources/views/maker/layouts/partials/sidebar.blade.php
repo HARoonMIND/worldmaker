@@ -12,6 +12,29 @@ if (Auth::guard('student')->check()) {
     $user = Auth::user();
 }
 
+// Get subscription info for sidebar
+$userType = $user ? $user->type : 'student';
+$latestOrder = null;
+$jobsPosted = 0;
+$jobLimit = 2;
+$jobsRemaining = 2;
+
+if ($user) {
+    $latestOrder = \App\Models\Order::where('email', $user->email)
+        ->where('status', 'completed')
+        ->orderBy('created_at', 'desc')
+        ->first();
+    
+    $jobLimits = ['FREE' => 2, 'SILVER' => 10, 'GOLD' => 25, 'DIAMOND' => 50];
+    $currentPlan = $latestOrder ? $latestOrder->plan_name : 'FREE';
+    $jobLimit = $jobLimits[$currentPlan] ?? 2;
+    
+    if (in_array($userType, ['supplier', 'company'])) {
+        $jobsPosted = \App\Models\Job::where('user_id', $user->id)->count();
+    }
+    $jobsRemaining = max(0, $jobLimit - $jobsPosted);
+}
+
 if (strpos(Request::url(), '/hr/employee/performance') !== false) {
 
 }
@@ -22,6 +45,12 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
         <ul class="sidebar-menu">
             <li <?php if (strpos(Request::url(), '/dashboard') !== false || strpos(Request::url(), '/supplier-dashboard') !== false || strpos(Request::url(), '/company-dashboard') !== false): ?> class="active" <?php endif; ?>>
                 <a href="{{ $user && $user->type == 'supplier' ? url('/supplier-dashboard') : ($user && $user->type == 'company' ? url('/company-dashboard') : url('/dashboard')) }}">
+                    <i class="fa fa-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li <?php if (strpos(Request::url(), '/profile') !== false): ?> class="active" <?php endif; ?>>
+                <a href="{{ url('/profile') }}">
                     <i class="fa fa-user"></i>
                     <span>My Profile {{ $user ? ' - ' . $user->name : '' }}</span>
                 </a>
@@ -32,8 +61,24 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                 </a>
             </li>
 
-            {{-- Job Options for Supplier and Company Users --}}
+            {{-- Subscription Info for Supplier and Company Users --}}
             @if($user && ($user->type == 'supplier' || $user->type == 'company'))
+                <li class="header">SUBSCRIPTION</li>
+                <li style="pointer-events: none;">
+                    <a href="#">
+                        <span>
+                            <small><strong>Plan:</strong> {{ $latestOrder ? $latestOrder->plan_name : 'FREE' }}</small><br>
+                            <small><strong>Jobs Left:</strong> {{ $jobsRemaining }}/{{ $jobLimit }}</small>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url('/subscription') }}">
+                        <i class="fa fa-star"></i>
+                        <span>Upgrade Plan</span>
+                    </a>
+                </li>
+                
                 <li class="header">JOBS</li>
                 <li <?php if (strpos(Request::url(), '/jobs') !== false && strpos(Request::url(), '/my-jobs') === false): ?> class="active" <?php endif; ?>>
                     <a href="{{ url('/jobs') }}">

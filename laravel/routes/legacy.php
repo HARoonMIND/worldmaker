@@ -47,11 +47,7 @@ Route::get('/terms-and-conditions', function () {
     return view('home.terms');
 })->name('terms.conditions');
 
-// Login Route - using existing view
-Route::get('/login', function () {
-    return view('maker.login');
-})->name('login');
-
+// Login submission route (uses StudentLogin controller)
 Route::post('/action-login', [StudentLogin::class, 'login'])->name('login.submit');
 Route::get('/action-logout', [StudentLogin::class, 'logout'])->name('logout');
 

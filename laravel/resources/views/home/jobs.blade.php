@@ -80,68 +80,147 @@
                     </div>
                 </div>
 
-                <!-- Jobs List -->
+                <!-- Jobs List & Details -->
                 <div class="col-lg-9 col-md-8">
-                    <div class="jobs-header-bar">
-                        <h4>{{ $jobs->total() ?? 0 }} Jobs Found</h4>
-                        <div class="sort-options">
-                            <select class="form-select form-select-sm" onchange="window.location.href=this.value">
-                                <option value="{{ request()->fullUrlWithQuery(['sort' => 'latest']) }}">Latest First</option>
-                                <option value="{{ request()->fullUrlWithQuery(['sort' => 'oldest']) }}">Oldest First</option>
-                            </select>
-                        </div>
-                    </div>
+                    <div class="jobs-split-view">
+                        <!-- Left: Jobs List -->
+                        <div class="jobs-list-panel">
+                            <div class="jobs-header-bar">
+                                <h4>{{ $jobs->total() ?? 0 }} Jobs Found</h4>
+                                <div class="sort-options">
+                                    <select class="form-select form-select-sm" onchange="window.location.href=this.value">
+                                        <option value="{{ request()->fullUrlWithQuery(['sort' => 'latest']) }}">Latest First</option>
+                                        <option value="{{ request()->fullUrlWithQuery(['sort' => 'oldest']) }}">Oldest First</option>
+                                    </select>
+                                </div>
+                            </div>
 
-                    @if($jobs->count() > 0)
-                        <div class="jobs-container">
-                            @foreach($jobs as $job)
-                                <div class="job-card-list">
-                                    <div class="job-card-inner">
-                                        <div class="company-logo-small">
-                                            <img src="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://via.placeholder.com/48/368ba2/ffffff?text=' . substr($job->company_name, 0, 2) }}" 
-                                                 alt="{{ $job->company_name }}">
-                                        </div>
-                                        <div class="job-info">
-                                            <h5 class="job-title-link">
-                                                <a href="{{ route('jobs.show', $job) }}">{{ $job->title }}</a>
-                                            </h5>
-                                            <p class="company-text">{{ $job->company_name }}</p>
-                                            <p class="location-text">
-                                                <i class="fas fa-map-marker-alt"></i> {{ $job->location ?? 'Not specified' }}
-                                                @if($job->salary_min || $job->salary_max)
-                                                    <span class="salary-separator">|</span>
-                                                    <i class="fas fa-rupee-sign"></i> {{ number_format($job->salary_min) }} - {{ number_format($job->salary_max) }}
-                                                @endif
-                                            </p>
-                                            <div class="job-tags">
-                                                <span class="badge badge-job-type">{{ ucwords(str_replace('-', ' ', $job->job_type)) }}</span>
-                                                <span class="post-time">{{ $job->published_at?->diffForHumans() ?? 'Recently' }}</span>
+                            @if($jobs->count() > 0)
+                                <div class="jobs-container">
+                                    @foreach($jobs as $job)
+                                        <div class="job-card-list {{ $selectedJob && $selectedJob->id == $job->id ? 'active' : '' }}" 
+                                             onclick="showJobDetail({{ $job->id }})" 
+                                             data-job-id="{{ $job->id }}"
+                                             data-job-title="{{ $job->title }}"
+                                             data-job-company="{{ $job->company_name }}"
+                                             data-job-location="{{ $job->location ?? 'Not specified' }}"
+                                             data-job-type="{{ ucwords(str_replace('-', ' ', $job->job_type)) }}"
+                                             data-job-logo="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://via.placeholder.com/48/368ba2/ffffff?text=' . substr($job->company_name, 0, 2) }}"
+                                             data-job-salary="{{ ($job->salary_min || $job->salary_max) ? '₹'.number_format($job->salary_min).' - ₹'.number_format($job->salary_max) : '' }}"
+                                             data-job-posted="{{ $job->published_at?->diffForHumans() ?? 'Recently' }}"
+                                             data-job-description="{{ $job->description ? e($job->description) : 'No description available' }}"
+                                             data-job-url="{{ route('jobs.show', $job) }}">
+                                            <div class="job-card-inner">
+                                                <div class="company-logo-small">
+                                                    <img src="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://via.placeholder.com/48/368ba2/ffffff?text=' . substr($job->company_name, 0, 2) }}" 
+                                                         alt="{{ $job->company_name }}">
+                                                </div>
+                                                <div class="job-info">
+                                                    <h5 class="job-title-link">{{ $job->title }}</h5>
+                                                    <p class="company-text">{{ $job->company_name }}</p>
+                                                    <p class="location-text">
+                                                        <i class="fas fa-map-marker-alt"></i> {{ $job->location ?? 'Not specified' }}
+                                                    </p>
+                                                    <div class="job-tags">
+                                                        <span class="badge badge-job-type">{{ ucwords(str_replace('-', ' ', $job->job_type)) }}</span>
+                                                        <span class="post-time">{{ $job->published_at?->diffForHumans() ?? 'Recently' }}</span>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="job-action">
-                                            <a href="{{ route('jobs.show', $job) }}" class="btn btn-sm btn-outline-primary">
-                                                <i class="fas fa-eye me-1"></i>View
-                                            </a>
-                                        </div>
-                                    </div>
+                                    @endforeach
                                 </div>
-                            @endforeach
+
+                                <!-- Pagination -->
+                                <div class="pagination-area">
+                                    {{ $jobs->links() }}
+                                </div>
+                            @else
+                                <div class="no-results">
+                                    <div class="no-results-icon">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                    <h3>No jobs found</h3>
+                                    <p>Try adjusting your search criteria or check back later.</p>
+                                    <a href="{{ route('jobs.browse') }}" class="btn btn-primary">Clear All Filters</a>
+                                </div>
+                            @endif
                         </div>
 
-                        <!-- Pagination -->
-                        <div class="pagination-area">
-                            {{ $jobs->links() }}
+                        <!-- Right: Job Details Panel -->
+                        <div class="job-detail-panel" id="jobDetailPanel">
+                            @if($selectedJob)
+                                <div class="detail-content" id="detailContent">
+                                    <div class="detail-header">
+                                        <div class="detail-company-logo">
+                                            <img src="{{ $selectedJob->company_logo ? asset('storage/' . $selectedJob->company_logo) : 'https://via.placeholder.com/80/368ba2/ffffff?text=' . substr($selectedJob->company_name, 0, 2) }}" 
+                                                 alt="{{ $selectedJob->company_name }}" id="detailLogo">
+                                        </div>
+                                        <div class="detail-title-section">
+                                            <h3 id="detailTitle">{{ $selectedJob->title }}</h3>
+                                            <p class="detail-company" id="detailCompany">{{ $selectedJob->company_name }}</p>
+                                            <p class="detail-location" id="detailLocation">
+                                                <i class="fas fa-map-marker-alt"></i> {{ $selectedJob->location ?? 'Not specified' }}
+                                                @if($selectedJob->salary_min || $selectedJob->salary_max)
+                                                    <span class="mx-2">|</span>
+                                                    <i class="fas fa-rupee-sign"></i> {{ number_format($selectedJob->salary_min) }} - {{ number_format($selectedJob->salary_max) }}
+                                                @endif
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="detail-actions">
+                                        <a href="{{ route('jobs.show', $selectedJob) }}" class="btn btn-primary btn-apply" id="detailApplyBtn">
+                                            <i class="fas fa-paper-plane me-2"></i>Apply Now
+                                        </a>
+                                        <button class="btn btn-outline-secondary" onclick="alert('Job saved!')">
+                                            <i class="far fa-bookmark me-2"></i>Save
+                                        </button>
+                                    </div>
+
+                                    <div class="detail-meta">
+                                        <div class="meta-tag">
+                                            <i class="fas fa-briefcase"></i>
+                                            <span id="detailJobType">{{ ucwords(str_replace('-', ' ', $selectedJob->job_type)) }}</span>
+                                        </div>
+                                        @if($selectedJob->salary_min || $selectedJob->salary_max)
+                                        <div class="meta-tag">
+                                            <i class="fas fa-rupee-sign"></i>
+                                            <span>₹{{ number_format($selectedJob->salary_min) }} - ₹{{ number_format($selectedJob->salary_max) }}</span>
+                                        </div>
+                                        @endif
+                                        <div class="meta-tag">
+                                            <i class="fas fa-clock"></i>
+                                            <span id="detailPosted">{{ $selectedJob->published_at?->diffForHumans() ?? 'Recently' }}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="detail-description">
+                                        <h4>About the Job</h4>
+                                        <div id="detailDescription">
+                                            {!! $selectedJob->description ?? '<p>No description available</p>' !!}
+                                        </div>
+                                    </div>
+
+                                    @if($selectedJob->company_website)
+                                    <div class="detail-company-info">
+                                        <h4>Company Website</h4>
+                                        <a href="{{ $selectedJob->company_website }}" target="_blank" class="company-link">
+                                            <i class="fas fa-globe me-2"></i>{{ $selectedJob->company_website }}
+                                        </a>
+                                    </div>
+                                    @endif
+                                </div>
+                            @else
+                                <div class="detail-empty">
+                                    <div class="empty-icon">
+                                        <i class="fas fa-briefcase"></i>
+                                    </div>
+                                    <p>Select a job to view details</p>
+                                </div>
+                            @endif
                         </div>
-                    @else
-                        <div class="no-results">
-                            <div class="no-results-icon">
-                                <i class="fas fa-search"></i>
-                            </div>
-                            <h3>No jobs found</h3>
-                            <p>Try adjusting your search criteria or check back later.</p>
-                            <a href="{{ route('jobs.browse') }}" class="btn btn-primary">Clear All Filters</a>
-                        </div>
-                    @endif
+                    </div>
                 </div>
             </div>
         </div>
@@ -326,14 +405,144 @@
     .post-time {
         color: #999;
     }
-    .job-action {
-        flex-shrink: 0;
-        align-self: center;
+    .job-card-list {
+        cursor: pointer;
+    }
+    .job-card-list.active {
+        background: #e8f4f8;
+        border-left: 3px solid #368ba2;
+    }
+    
+    /* Split View Layout */
+    .jobs-split-view {
+        display: flex;
+        gap: 20px;
+        height: calc(100vh - 280px);
+        min-height: 500px;
+    }
+    .jobs-list-panel {
+        flex: 0 0 45%;
+        overflow-y: auto;
+        padding-right: 5px;
+    }
+    .job-detail-panel {
+        flex: 1;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        overflow-y: auto;
+    }
+    
+    /* Job Detail Panel Styles */
+    .detail-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: #999;
+    }
+    .empty-icon {
+        font-size: 64px;
+        color: #ddd;
+        margin-bottom: 16px;
+    }
+    .detail-content {
+        padding: 24px;
+    }
+    .detail-header {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+    .detail-company-logo img {
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid #eee;
+    }
+    .detail-title-section h3 {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0 0 8px 0;
+        color: #2c3e50;
+    }
+    .detail-company {
+        font-size: 16px;
+        color: #0a66c2;
+        margin: 0 0 4px 0;
+        font-weight: 500;
+    }
+    .detail-location {
+        font-size: 14px;
+        color: #666;
+        margin: 0;
+    }
+    .detail-actions {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+    .btn-apply {
+        flex: 1;
+        padding: 12px 24px;
+        font-weight: 600;
+    }
+    .detail-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+    }
+    .meta-tag {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        background: #f3f2ef;
+        border-radius: 20px;
+        font-size: 13px;
+        color: #555;
+    }
+    .meta-tag i {
+        color: #666;
+    }
+    .detail-description h4 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #2c3e50;
+    }
+    .detail-description {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #444;
+    }
+    .detail-company-info {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+    .detail-company-info h4 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #2c3e50;
+    }
+    .company-link {
+        color: #0a66c2;
+        text-decoration: none;
+    }
+    .company-link:hover {
+        text-decoration: underline;
     }
     
     /* Pagination */
     .pagination-area {
-        margin-top: 30px;
+        margin-top: 20px;
         display: flex;
         justify-content: center;
     }
@@ -341,7 +550,7 @@
     /* No Results */
     .no-results {
         text-align: center;
-        padding: 80px 20px;
+        padding: 60px 20px;
         background: white;
         border-radius: 8px;
         box-shadow: 0 2px 8px rgba(0,0,0,0.06);
@@ -371,14 +580,31 @@
         .page-header h1 {
             font-size: 32px;
         }
+        .jobs-split-view {
+            flex-direction: column;
+            height: auto;
+        }
+        .jobs-list-panel {
+            flex: 1;
+        }
+        .job-detail-panel {
+            display: none;
+        }
+        .job-detail-panel.active {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1050;
+            border-radius: 0;
+        }
     }
     @media (max-width: 576px) {
         .job-card-inner {
             flex-direction: column;
             gap: 12px;
-        }
-        .job-action {
-            align-self: flex-start;
         }
         .page-header {
             padding: 40px 0;
@@ -386,19 +612,71 @@
         .page-header h1 {
             font-size: 28px;
         }
+        .detail-header {
+            flex-direction: column;
+        }
     }
 </style>
 @endsection
 
 @section('scripts')
 <script>
+    function showJobDetail(jobId) {
+        // Update active state on job cards
+        document.querySelectorAll('.job-card-list').forEach(card => {
+            card.classList.remove('active');
+        });
+        
+        const clickedCard = document.querySelector(`[data-job-id="${jobId}"]`);
+        if (clickedCard) {
+            clickedCard.classList.add('active');
+        }
+        
+        // Get job data from data attributes
+        const jobData = {
+            id: clickedCard.dataset.jobId,
+            title: clickedCard.dataset.jobTitle,
+            company: clickedCard.dataset.jobCompany,
+            location: clickedCard.dataset.jobLocation,
+            type: clickedCard.dataset.jobType,
+            logo: clickedCard.dataset.jobLogo,
+            salary: clickedCard.dataset.jobSalary,
+            posted: clickedCard.dataset.jobPosted,
+            description: clickedCard.dataset.jobDescription,
+            url: clickedCard.dataset.jobUrl
+        };
+        
+        // Update detail panel content
+        const detailPanel = document.getElementById('jobDetailPanel');
+        const detailContent = document.getElementById('detailContent');
+        
+        // Show detail panel on mobile
+        detailPanel.classList.add('active');
+        
+        // Update content
+        document.getElementById('detailTitle').textContent = jobData.title;
+        document.getElementById('detailCompany').textContent = jobData.company;
+        document.getElementById('detailLocation').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${jobData.location}`;
+        if (jobData.salary) {
+            document.getElementById('detailLocation').innerHTML += `<span class="mx-2">|</span><i class="fas fa-rupee-sign"></i> ${jobData.salary}`;
+        }
+        document.getElementById('detailLogo').src = jobData.logo;
+        document.getElementById('detailLogo').alt = jobData.company;
+        document.getElementById('detailJobType').textContent = jobData.type;
+        document.getElementById('detailPosted').textContent = jobData.posted;
+        document.getElementById('detailDescription').innerHTML = jobData.description;
+        document.getElementById('detailApplyBtn').href = jobData.url;
+        
+        // On mobile, scroll to top
+        if (window.innerWidth <= 991) {
+            detailPanel.scrollTop = 0;
+        }
+    }
+    
     document.addEventListener('DOMContentLoaded', function() {
-        // Add smooth scrolling for better UX
-        const jobCards = document.querySelectorAll('.job-card-list');
-        jobCards.forEach(card => {
-            card.addEventListener('mouseenter', function() {
-                this.style.cursor = 'pointer';
-            });
+        // Add click handlers for job cards
+        document.querySelectorAll('.job-card-list').forEach(card => {
+            card.style.cursor = 'pointer';
         });
     });
 </script>

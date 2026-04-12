@@ -33,7 +33,8 @@ Route::get('/test-log', function () {
     return 'Log test - check middleware_test.log file';
 });
 
-Route::middleware('auth:student')->group(function () {
+// Dashboard routes - accessible by any authenticated user (student, company, or supplier)
+Route::middleware('auth:student,web')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     
     // Test route to verify file writing
@@ -43,7 +44,7 @@ Route::middleware('auth:student')->group(function () {
         return 'Log test - check middleware_test.log file';
     });
     
-    // Main dashboard route - middleware will handle redirection
+    // Main dashboard route - middleware will handle redirection based on user type
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard')->middleware('check.user.type');
@@ -56,4 +57,9 @@ Route::middleware('auth:student')->group(function () {
     Route::get('/company-dashboard', function () {
         return view('company-dashboard');
     })->name('company.dashboard')->middleware('check.user.type');
+    
+    // Profile route
+    Route::get('/profile', function () {
+        return view('profile');
+    })->name('profile');
 });

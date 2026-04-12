@@ -217,7 +217,7 @@
                 </div>
             @endif
 
-            <form action="{{ route('login.submit') }}" method="post">
+            <form action="/action-login" method="post">
                 @csrf
 
                 <div class="form-group">

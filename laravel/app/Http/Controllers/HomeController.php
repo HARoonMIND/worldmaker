@@ -173,7 +173,7 @@ class HomeController extends BaseController
                 'supplier_category_id' => $validated['supplier_category_id'],
                 'address' => $validated['address'],
                 'pincode' => $validated['pincode'],
-                'phone' => $validated['phone'],
+                'phone' => $validated['telephone'],
                 'city' => $validated['city'],
                 'opening_time' => $validated['opening_time'] ?? null,
                 'closing_time' => $validated['closing_time'] ?? null,
@@ -217,10 +217,11 @@ class HomeController extends BaseController
     {
         $validated = $request->validate([
             'company_name' => 'required|string|max:255',
-            'industry' => 'required|string|max:255',
+            'company_type' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'phone' => 'required|string|max:20',
             'address' => 'required|string|max:500',
+            'username' => 'required|string|max:255|unique:users,username',
             'password' => 'required|string|min:8|confirmed',
             'terms_accepted' => 'required|accepted',
         ]);
@@ -230,7 +231,7 @@ class HomeController extends BaseController
             $user = \App\Models\User::create([
                 'name' => $validated['company_name'],
                 'email' => $validated['email'],
-                'username' => strtolower(str_replace(' ', '', $validated['company_name'])) . rand(100, 999),
+                'username' => $validated['username'],
                 'phone' => $validated['phone'],
                 'password' => bcrypt($validated['password']),
                 'type' => 'company',
@@ -241,7 +242,7 @@ class HomeController extends BaseController
             $company = \App\Models\CompanyProfile::create([
                 'user_id' => $user->id,
                 'company_name' => $validated['company_name'],
-                'company_type' => $validated['industry'],
+                'company_type' => $validated['company_type'],
                 'address' => $validated['address'],
                 'mobile' => $validated['phone'],
                 'terms_accepted' => true,

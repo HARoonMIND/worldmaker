@@ -21,12 +21,17 @@ class CheckUserTypeDashboard
         $logMessage = "Middleware executed at " . date('Y-m-d H:i:s') . "\n";
         file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
         
-        // Use student guard since that's where users are authenticated
+        // Try student guard first, then web guard for company/supplier users
         $user = Auth::guard('student')->user();
         $foundGuard = 'student';
         
         if (!$user) {
-            $logMessage = "No user found in student guard, redirecting to login at " . date('Y-m-d H:i:s') . "\n";
+            $user = Auth::guard('web')->user();
+            $foundGuard = 'web';
+        }
+        
+        if (!$user) {
+            $logMessage = "No user found in student or web guard, redirecting to login at " . date('Y-m-d H:i:s') . "\n";
             file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
             return redirect('/login');
         }
@@ -38,23 +43,19 @@ class CheckUserTypeDashboard
         $logMessage = "User ID: {$user->id}, Type: {$userType}, Path: {$currentPath}, Guard: {$foundGuard} at " . date('Y-m-d H:i:s') . "\n";
         file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
         
-        // Always redirect to correct dashboard based on user type
-        if ($userType === 'supplier' && $currentPath !== 'supplier-dashboard') {
-            $logMessage = "Redirecting supplier to supplier-dashboard at " . date('Y-m-d H:i:s') . "\n";
-            file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
-            return redirect('/supplier-dashboard');
-        }
-        
-        if ($userType === 'company' && $currentPath !== 'company-dashboard') {
-            $logMessage = "Redirecting company to company-dashboard at " . date('Y-m-d H:i:s') . "\n";
-            file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
-            return redirect('/company-dashboard');
-        }
-        
-        if ($userType === 'student' && $currentPath !== 'dashboard') {
-            $logMessage = "Redirecting student to dashboard at " . date('Y-m-d H:i:s') . "\n";
-            file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
-            return redirect('/dashboard');
+        // Redirect to correct dashboard if on generic /dashboard
+        if ($currentPath === 'dashboard') {
+            if ($userType === 'supplier') {
+                $logMessage = "Redirecting supplier to supplier-dashboard at " . date('Y-m-d H:i:s') . "\n";
+                file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
+                return redirect('/supplier-dashboard');
+            }
+            
+            if ($userType === 'company') {
+                $logMessage = "Redirecting company to company-dashboard at " . date('Y-m-d H:i:s') . "\n";
+                file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
+                return redirect('/company-dashboard');
+            }
         }
         
         $logMessage = "No redirect needed at " . date('Y-m-d H:i:s') . "\n";

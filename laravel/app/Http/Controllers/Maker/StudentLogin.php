@@ -3,13 +3,11 @@
 namespace App\Http\Controllers\Maker;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Auth;
 
 class StudentLogin extends Controller
 {
-    use AuthenticatesUsers;
 
     /**
      * Where to redirect users after login.
@@ -24,8 +22,8 @@ class StudentLogin extends Controller
 
     public function __construct()
     {
-        // Remove cookie interference - always redirect to dashboard
-        $this->middleware('guest:student', ['except' => 'logout']);
+        // Allow guests to access login
+        $this->middleware('guest', ['except' => 'logout']);
     }
 
     public function showLoginForm()
@@ -62,17 +60,29 @@ class StudentLogin extends Controller
         // Determine if login is email or emp_code
         $loginField = filter_var($request->input('emp_code'), FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
-        // Attempt to log the user in
+        // Try student guard first
         if (Auth::guard('student')->attempt([
             $loginField => $request->input('emp_code'),
             'password' => $request->input('password'),
             'is_active' => true
         ], $request->has('remember'))) {
-
-            // Regenerate session
             $request->session()->regenerate();
+            return redirect()->intended('dashboard');
+        }
 
-            // Redirect all user types to dashboard
+        // Try web guard (for company and other users)
+        if (Auth::guard('web')->attempt([
+            $loginField => $request->input('emp_code'),
+            'password' => $request->input('password'),
+        ], $request->has('remember'))) {
+            $request->session()->regenerate();
+            
+            // Check user type and redirect accordingly
+            $user = Auth::guard('web')->user();
+            if ($user && $user->type === 'company') {
+                return redirect()->intended('company.dashboard');
+            }
+            
             return redirect()->intended('dashboard');
         }
 

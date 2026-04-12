@@ -105,7 +105,16 @@
                                 <i class="fas fa-user-circle me-1"></i> {{ auth()->user()->student_name ?? auth()->user()->name ?? auth()->user()->email ?? 'User' }}
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                                <li><a class="dropdown-item" href="{{ url('/dashboard') }}">
+                                @php
+                                    $dashboardUrl = '/dashboard';
+                                    $userType = auth()->user()->type ?? null;
+                                    if ($userType === 'company') {
+                                        $dashboardUrl = '/company-dashboard';
+                                    } elseif ($userType === 'supplier') {
+                                        $dashboardUrl = '/supplier-dashboard';
+                                    }
+                                @endphp
+                                <li><a class="dropdown-item" href="{{ url($dashboardUrl) }}">
                                     <i class="fas fa-tachometer-alt me-2" style="color: #00b19e;"></i>Dashboard
                                 </a></li>
                                 <li><a class="dropdown-item" href="{{ url('/profile') }}">

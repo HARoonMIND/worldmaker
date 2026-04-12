@@ -16,19 +16,22 @@
 		 *
 		 * @return mixed
 		 */
-		public function handle($request, Closure $next, $guard = null)
-		{
-			if (Auth::guard($guard)->guest()) {
-				if ($request->ajax() || $request->wantsJson()) {
-					return response('Unauthorized.', 401);
-				} else {
-					if ($guard == 'employee') {
-						return redirect('hr/login');
-					}
-					return redirect()->guest('admin/login');
-				}
-			}
-
-			return $next($request);
-		}
+        public function handle($request, Closure $next, $guard = null)
+        {
+            // Check if authenticated in the specified guard
+            if (!Auth::guard($guard)->guest()) {
+                return $next($request);
+            }
+            
+            // If not authenticated and guard is not web, try web guard as fallback
+            if ($guard !== 'web' && !Auth::guard('web')->guest()) {
+                return $next($request);
+            }
+            
+            // Not authenticated in any guard, redirect to login
+            if ($request->ajax() || $request->wantsJson()) {
+                return response('Unauthorized.', 401);
+            }
+            return redirect()->guest('/login');
+        }
 	}
