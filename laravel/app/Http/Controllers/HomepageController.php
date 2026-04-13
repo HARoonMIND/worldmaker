@@ -7,6 +7,7 @@ use App\Models\HomepageContent;
 use App\Models\HomepageCategory;
 use App\Models\HomepageStat;
 use App\Models\Job;
+use App\Models\Banner;
 
 class HomepageController extends Controller
 {
@@ -50,6 +51,9 @@ class HomepageController extends Controller
             ->take(4)
             ->get();
 
+        // Get active banners
+        $activeBanners = Banner::active()->ordered()->get();
+
         // Get contact info
         $contactInfo = HomepageContent::where('section_name', 'contact')
             ->where('is_active', 1)
@@ -89,7 +93,8 @@ class HomepageController extends Controller
             'categories',
             'stats',
             'contactInfo',
-            'featuredJobs'
+            'featuredJobs',
+            'activeBanners'
         ));
     }
 

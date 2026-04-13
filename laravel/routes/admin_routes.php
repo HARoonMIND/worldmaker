@@ -208,4 +208,10 @@ Route::middleware(['auth'])->group(function () {
 
     /* ================== HR Management Routes End ================== */
 
+    /* ================== Banners ================== */
+    Route::resource(config('laraadmin.adminRoute') . '/banners', 'BannerController', [
+        'as' => 'admin.banners'
+    ]);
+    Route::post(config('laraadmin.adminRoute') . '/banners/{banner}/toggle', 'BannerController@toggleStatus')->name('admin.banners.toggle');
+
 });

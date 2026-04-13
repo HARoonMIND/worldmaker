@@ -14,6 +14,53 @@
         </div>
     </div>
 
+    <!-- Banner Slider -->
+    @if(isset($activeBanners) && $activeBanners->count() > 0)
+    <section class="banner-slider-section">
+        <div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                @foreach($activeBanners as $index => $banner)
+                    <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="{{ $index }}"
+                        class="{{ $index === 0 ? 'active' : '' }}" {{ $index === 0 ? 'aria-current="true"' : '' }}></button>
+                @endforeach
+            </div>
+            <div class="carousel-inner">
+                @foreach($activeBanners as $index => $banner)
+                    <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
+                        @if($banner->link_url)
+                            <a href="{{ $banner->link_url }}" target="{{ $banner->link_target }}">
+                        @endif
+                        <img src="{{ asset('storage/' . $banner->image_path) }}" alt="{{ $banner->title }}" class="d-block w-100">
+                        @if($banner->link_url)
+                            </a>
+                        @endif
+                        @if($banner->title || $banner->caption)
+                        <div class="carousel-caption">
+                            @if($banner->title)
+                                <h3>{{ $banner->title }}</h3>
+                            @endif
+                            @if($banner->caption)
+                                <p>{{ $banner->caption }}</p>
+                            @endif
+                        </div>
+                        @endif
+                    </div>
+                @endforeach
+            </div>
+            @if($activeBanners->count() > 1)
+            <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+            @endif
+        </div>
+    </section>
+    @endif
+
     <!-- Hero Section -->
     <section class="hero-section">
         <div class="container">
@@ -324,6 +371,40 @@
 
 @section('styles')
     <style>
+        .banner-slider-section {
+            margin-bottom: 0;
+        }
+        .banner-slider-section .carousel {
+            height: 400px;
+            background: #f0f0f0;
+        }
+        .banner-slider-section .carousel-inner {
+            height: 100%;
+        }
+        .banner-slider-section .carousel-item {
+            height: 400px;
+            background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
+        }
+        .banner-slider-section .carousel-item img {
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            width: 100%;
+        }
+        .banner-slider-section .carousel-caption {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .banner-slider-section .carousel-caption h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .banner-slider-section .carousel-caption p {
+            font-size: 16px;
+            margin-bottom: 0;
+        }
         .hero-section {
             background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
             color: white;
