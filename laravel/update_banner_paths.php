@@ -11,19 +11,19 @@ use App\Models\Banner;
 $bannerUpdates = [
     [
         'title' => 'Find Your Dream Civil Engineering Job',
-        'image_path' => 'banners/banner-1.jpg',
+        'image_path' => '/laravel/storage/app/public/banners/banner-1.jpg',
     ],
     [
         'title' => 'Top Construction Companies Hiring Now',
-        'image_path' => 'banners/banner-2.jpg',
+        'image_path' => '/laravel/storage/app/public/banners/banner-2.jpg',
     ],
     [
         'title' => 'Material Suppliers & Contractors',
-        'image_path' => 'banners/banner-3.jpg',
+        'image_path' => '/laravel/storage/app/public/banners/banner-3.jpg',
     ],
     [
         'title' => 'Career Growth in Civil Engineering',
-        'image_path' => 'banners/banner-4.jpg',
+        'image_path' => '/laravel/storage/app/public/banners/banner-4.jpg',
     ],
 ];
 

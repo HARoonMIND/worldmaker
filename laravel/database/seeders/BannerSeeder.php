@@ -19,7 +19,7 @@ class BannerSeeder extends Seeder
                 'title' => 'Find Your Dream Civil Engineering Job',
                 'caption' => 'Explore thousands of opportunities in construction, infrastructure, and more',
                 'image_path' => 'banners/banner-1.jpg',
-                'link_url' => route('jobs.browse'),
+                'link_url' => '/browse-jobs',
                 'link_target' => '_self',
                 'priority' => 1,
                 'is_enabled' => true,
@@ -30,7 +30,7 @@ class BannerSeeder extends Seeder
                 'title' => 'Top Construction Companies Hiring Now',
                 'caption' => 'Connect with leading employers in the civil engineering industry',
                 'image_path' => 'banners/banner-2.jpg',
-                'link_url' => route('jobs.browse'),
+                'link_url' => '/browse-jobs',
                 'link_target' => '_self',
                 'priority' => 2,
                 'is_enabled' => true,
@@ -41,7 +41,7 @@ class BannerSeeder extends Seeder
                 'title' => 'Material Suppliers & Contractors',
                 'caption' => 'Find trusted suppliers and contractors for your projects',
                 'image_path' => 'banners/banner-3.jpg',
-                'link_url' => url('/suppliers'),
+                'link_url' => '/suppliers',
                 'link_target' => '_self',
                 'priority' => 3,
                 'is_enabled' => true,
@@ -52,7 +52,7 @@ class BannerSeeder extends Seeder
                 'title' => 'Career Growth in Civil Engineering',
                 'caption' => 'Build your career with world-class projects and opportunities',
                 'image_path' => 'banners/banner-4.jpg',
-                'link_url' => route('jobs.browse'),
+                'link_url' => '/browse-jobs',
                 'link_target' => '_self',
                 'priority' => 4,
                 'is_enabled' => true,
@@ -62,7 +62,10 @@ class BannerSeeder extends Seeder
         ];
 
         foreach ($banners as $banner) {
-            Banner::create($banner);
+            Banner::updateOrCreate(
+                ['title' => $banner['title']],
+                $banner
+            );
         }
     }
 }
