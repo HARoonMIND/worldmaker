@@ -73,13 +73,19 @@
                                     </div>
                                 @else
                                     @if($job->is_active ?? true)
-                                        <div class="alert alert-info mb-3">
-                                            <i class="fas fa-info-circle me-2"></i>
-                                            You have {{ $applicationLimit ?? 10 }} job application limits, and you already applied {{ $userApplicationCount ?? 0 }} job(s).
-                                        </div>
-                                        <button type="button" class="btn btn-apply-main" data-bs-toggle="modal" data-bs-target="#applyModal">
-                                            <i class="fas fa-paper-plane me-2"></i>Apply for this Job
-                                        </button>
+                                        @if(auth()->user()->user_type === 'student' || auth()->user()->role === 'student')
+                                            <div class="alert alert-info mb-3">
+                                                <i class="fas fa-info-circle me-2"></i>
+                                                You have {{ $applicationLimit ?? 10 }} job application limits, and you already applied {{ $userApplicationCount ?? 0 }} job(s).
+                                            </div>
+                                            <button type="button" class="btn btn-apply-main" data-bs-toggle="modal" data-bs-target="#applyModal">
+                                                <i class="fas fa-paper-plane me-2"></i>Apply for this Job    </button>
+                                        @else
+                                            <div class="alert alert-info">
+                                                <i class="fas fa-info-circle me-2"></i>
+                                                Only students can apply for jobs.
+                                            </div>
+                                        @endif
                                     @else
                                         <div class="alert alert-warning">
                                             <i class="fas fa-ban me-2"></i>Applications are currently closed for this position.
@@ -87,13 +93,9 @@
                                     @endif
                                 @endif
                             @else
-                                <div class="alert alert-info">
-                                    <i class="fas fa-info-circle me-2"></i>
-                                    Please <a href="{{ url('/login') }}?redirect={{ urlencode(request()->url()) }}" class="alert-link">login</a> to apply for this job.
-                                </div>
-                                <a href="{{ url('/login') }}?redirect={{ urlencode(request()->url()) }}" class="btn btn-apply-main">
-                                    <i class="fas fa-sign-in-alt me-2"></i>Login to Apply
-                                </a>
+                                <button type="button" class="btn btn-apply-main" onclick="window.location.href='{{ url('/login') }}?redirect={{ urlencode(request()->url()) }}'">
+                                    <i class="fas fa-paper-plane me-2"></i>Apply for this Job
+                                </button>
                             @endauth
                         </div>
 
@@ -263,13 +265,29 @@
         margin-bottom: 8px;
     }
 
-    /* Application Section */
+    /* Application Section - Fixed at bottom on desktop */
     .application-section {
         background: #f8f9fa;
         border-radius: 8px;
         padding: 25px;
         margin-bottom: 25px;
         text-align: center;
+    }
+    @media (min-width: 992px) {
+        .application-section {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 800px;
+            z-index: 1000;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 0;
+        }
+        .back-section {
+            margin-bottom: 120px;
+        }
     }
     .btn-apply-main {
         background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);

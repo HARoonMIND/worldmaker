@@ -48,6 +48,10 @@
                 'driver' => 'session',
                 'provider' => 'users',
             ],
+            'supplier' => [
+                'driver' => 'session',
+                'provider' => 'users',
+            ],
 			'employee' => [
 				'driver' => 'session',
 				'provider' => 'employees',

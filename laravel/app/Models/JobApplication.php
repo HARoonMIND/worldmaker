@@ -14,6 +14,9 @@ class JobApplication extends Model
         'job_id',
         'user_id',
         'student_profile_id',
+        'job_post_user_id',
+        'full_name',
+        'email',
         'cover_letter',
         'resume_path',
         'answers',
@@ -42,6 +45,11 @@ class JobApplication extends Model
     public function studentProfile(): BelongsTo
     {
         return $this->belongsTo(StudentProfile::class);
+    }
+
+    public function jobPostUser(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'job_post_user_id');
     }
 
     public function getStatusLabelAttribute(): string

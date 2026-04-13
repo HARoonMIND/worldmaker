@@ -394,6 +394,7 @@ class JobController extends Controller
             $application = new JobApplication();
             $application->job_id = $job->id;
             $application->user_id = Auth::id();
+            $application->job_post_user_id = $job->user_id;
 
             // Get student profile if exists
             $studentProfile = StudentProfile::where('user_id', Auth::id())->first();
@@ -401,7 +402,9 @@ class JobController extends Controller
                 $application->student_profile_id = $studentProfile->id;
             }
 
-            // Store the message as cover letter
+            // Store form data
+            $application->full_name = $validated['full_name'];
+            $application->email = $validated['email'];
             $application->cover_letter = $validated['message'];
             $application->applied_at = now();
             $application->status = 'pending';
@@ -451,6 +454,82 @@ class JobController extends Controller
             ->paginate(10);
 
         return view('jobs.my-applications', compact('applications'));
+    }
+
+    /**
+     * View applications for a specific job (for suppliers/companies)
+     */
+    public function jobApplications(Job $job)
+    {
+        $this->authorizeJob($job);
+
+        $applications = JobApplication::with(['user', 'studentProfile'])
+            ->where('job_id', $job->id)
+            ->latest('applied_at')
+            ->paginate(15);
+
+        return view('jobs.applications', compact('job', 'applications'));
+    }
+
+    /**
+     * Update application status (approve/reject) with reason
+     */
+    public function updateApplicationStatus(Request $request, JobApplication $application)
+    {
+        $job = $application->job;
+        $this->authorizeJob($job);
+
+        $validated = $request->validate([
+            'status' => 'required|in:pending,reviewing,shortlisted,rejected,hired',
+            'admin_notes' => 'nullable|string|max:5000',
+        ]);
+
+        $application->status = $validated['status'];
+        $application->admin_notes = $validated['admin_notes'];
+        $application->reviewed_at = now();
+        $application->save();
+
+        $statusLabel = match($validated['status']) {
+            'pending' => 'Pending',
+            'reviewing' => 'Under Review',
+            'shortlisted' => 'Shortlisted',
+            'rejected' => 'Rejected',
+            'hired' => 'Hired',
+            default => 'Updated',
+        };
+
+        return back()->with('success', 'Application status updated to: ' . $statusLabel);
+    }
+
+    /**
+     * View single application detail
+     */
+    public function viewApplication(JobApplication $application)
+    {
+        $job = $application->job;
+        $this->authorizeJob($job);
+
+        return view('jobs.application-detail', compact('application', 'job'));
+    }
+
+    /**
+     * Download resume/CV file
+     */
+    public function downloadResume(JobApplication $application)
+    {
+        $job = $application->job;
+        $this->authorizeJob($job);
+
+        if (!$application->resume_path) {
+            return back()->with('error', 'No resume file available.');
+        }
+
+        $path = storage_path('app/private/' . $application->resume_path);
+        if (!file_exists($path)) {
+            return back()->with('error', 'Resume file not found.');
+        }
+
+        return response()->download($path);
     }
 
     /**

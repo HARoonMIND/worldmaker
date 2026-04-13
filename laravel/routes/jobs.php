@@ -48,6 +48,12 @@ Route::middleware(['auth:web'])->group(function () {
     // My jobs (for employers)
     Route::get('/my-jobs', [JobController::class, 'myJobs'])->name('jobs.my-jobs');
     
+    // Job applications management (for suppliers/companies)
+    Route::get('/jobs/{job}/applications', [JobController::class, 'jobApplications'])->name('jobs.applications');
+    Route::get('/applications/{application}', [JobController::class, 'viewApplication'])->name('jobs.application.view');
+    Route::patch('/applications/{application}/status', [JobController::class, 'updateApplicationStatus'])->name('jobs.application.update-status');
+    Route::get('/applications/{application}/download', [JobController::class, 'downloadResume'])->name('jobs.application.download');
+    
     // Job applications (for students)
     Route::post('/jobs/{job}/apply', [JobController::class, 'apply'])->name('jobs.apply');
     Route::get('/my-applications', [JobController::class, 'myApplications'])->name('jobs.my-applications');
