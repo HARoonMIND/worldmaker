@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
@@ -34,7 +35,44 @@ class LoginController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('guest')->except('logout');
+        $this->middleware('guest')->except('logout', 'showLoginForm');
         $this->middleware('auth')->only('logout');
+    }
+
+    /**
+     * Show the application's login form.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function showLoginForm()
+    {
+        // Check all guards for authentication
+        $user = Auth::user();
+        if (!$user) {
+            $user = Auth::guard('student')->user();
+        }
+        if (!$user) {
+            $user = Auth::guard('main')->user();
+        }
+        if (!$user) {
+            $user = Auth::guard('supplier')->user();
+        }
+
+        if ($user) {
+            $userType = $user->type ?? null;
+
+            // Redirect based on user type
+            if ($userType === 'company') {
+                return redirect('/company-dashboard');
+            } elseif ($userType === 'supplier') {
+                return redirect('/supplier-dashboard');
+            } elseif ($userType === 'student') {
+                return redirect('/dashboard');
+            } else {
+                return redirect('/dashboard');
+            }
+        }
+
+        return view('auth.login');
     }
 }

@@ -60,6 +60,16 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                     <i class="fa fa-users"></i> <span>Students</span>
                 </a>
             </li>
+            <li>
+                <a href="{{ url('/suppliers') }}">
+                    <i class="fa fa-truck"></i> <span>Suppliers</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url('/companies') }}">
+                    <i class="fa fa-industry"></i> <span>Companies</span>
+                </a>
+            </li>
 
             {{-- Subscription Info for Supplier and Company Users --}}
             @if($user && ($user->type == 'supplier' || $user->type == 'company'))

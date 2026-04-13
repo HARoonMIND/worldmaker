@@ -84,36 +84,69 @@
                     </ul>
                 </li>
 
-                <!-- Post a Job - Hidden for students -->
-                @if(!auth()->check() || !(auth()->user() instanceof \App\Models\Student))
+                <!-- Post a Job - Show for supplier/company, redirect to registration for guests, hide for students -->
+                @php
+                    $postJobUser = auth()->user();
+                    if (!$postJobUser) {
+                        $postJobUser = auth()->guard('student')->user();
+                    }
+                    if (!$postJobUser) {
+                        $postJobUser = auth()->guard('main')->user();
+                    }
+                    if (!$postJobUser) {
+                        $postJobUser = auth()->guard('supplier')->user();
+                    }
+                    $userType = $postJobUser->type ?? null;
+                    $showPostJob = ($userType === 'supplier' || $userType === 'company');
+                @endphp
+                @if($showPostJob)
                 <li class="nav-item ms-2">
-                    <a class="btn btn-primary" href="{{ url('/#') }}">
+                    <a class="btn btn-primary" href="{{ url('/register/company') }}">
                         Post a Job
                     </a>
                 </li>
+                @elseif(!$postJobUser)
+
                 @endif
 
                 <li class="nav-item ms-2">
-                    @guest
+                    @if(!auth()->check() && !auth()->guard('student')->check() && !auth()->guard('main')->check() && !auth()->guard('supplier')->check())
                         <a class="btn btn-outline-primary" href="{{ url('/login') }}">
                             <i class="fas fa-sign-in-alt me-1"></i> Login
                         </a>
                     @else
+                        @php
+                            $user = auth()->user();
+                            if (!$user) {
+                                $user = auth()->guard('student')->user();
+                            }
+                            if (!$user) {
+                                $user = auth()->guard('main')->user();
+                            }
+                            if (!$user) {
+                                $user = auth()->guard('supplier')->user();
+                            }
+                        @endphp
                         <div class="dropdown">
                             <a class="btn btn-outline-primary dropdown-toggle" href="#" id="userDropdown" role="button"
                                data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="fas fa-user-circle me-1"></i> {{ auth()->user()->student_name ?? auth()->user()->name ?? auth()->user()->email ?? 'User' }}
+                                <i class="fas fa-user-circle me-1"></i> {{ $user->student_name ?? $user->name ?? $user->email ?? 'User' }}
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
                                 @php
                                     $dashboardUrl = '/dashboard';
-                                    $userType = auth()->user()->type ?? null;
+                                    $userType = $user->type ?? null;
                                     if ($userType === 'company') {
                                         $dashboardUrl = '/company-dashboard';
                                     } elseif ($userType === 'supplier') {
                                         $dashboardUrl = '/supplier-dashboard';
                                     }
+                                    $userTypeText = ucfirst($userType ?? 'User');
                                 @endphp
+                                <li><span class="dropdown-item-text" style="font-weight: 600; color: #666;">
+                                    <i class="fas fa-user-tag me-2" style="color: #368ba2;"></i>{{ $userTypeText }}
+                                </span></li>
+                                <li><hr class="dropdown-divider"></li>
                                 <li><a class="dropdown-item" href="{{ url($dashboardUrl) }}">
                                     <i class="fas fa-tachometer-alt me-2" style="color: #00b19e;"></i>Dashboard
                                 </a></li>

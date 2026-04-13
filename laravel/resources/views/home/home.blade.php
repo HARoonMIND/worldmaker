@@ -30,7 +30,7 @@
                         @if($banner->link_url)
                             <a href="{{ $banner->link_url }}" target="{{ $banner->link_target }}">
                         @endif
-                        <img src="{{ asset('storage/' . $banner->image_path) }}" alt="{{ $banner->title }}" class="d-block w-100">
+                        <img src="{{ asset($banner->image_path) }}" alt="{{ $banner->title }}" class="d-block w-100">
                         @if($banner->link_url)
                             </a>
                         @endif
@@ -373,23 +373,37 @@
     <style>
         .banner-slider-section {
             margin-bottom: 0;
+            width: 100%;
         }
         .banner-slider-section .carousel {
             height: 400px;
-            background: #f0f0f0;
+            min-height: 400px;
+            max-height: 400px;
+            background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
+            width: 100%;
+            overflow: hidden;
         }
         .banner-slider-section .carousel-inner {
             height: 100%;
+            width: 100%;
         }
         .banner-slider-section .carousel-item {
             height: 400px;
+            min-height: 400px;
             background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
+            width: 100%;
         }
         .banner-slider-section .carousel-item img {
             height: 100%;
+            min-height: 400px;
             object-fit: cover;
             object-position: center;
             width: 100%;
+            display: block;
+        }
+        .banner-slider-section .carousel-item img[src=""],
+        .banner-slider-section .carousel-item img:not([src]) {
+            display: none;
         }
         .banner-slider-section .carousel-caption {
             background: rgba(0, 0, 0, 0.5);
