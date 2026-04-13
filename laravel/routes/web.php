@@ -35,6 +35,11 @@ Route::get('/test-web-direct', function() {
     return 'Web routes are working! This is from web.php';
 });
 
+// Route to refresh CSRF token
+Route::get('/refresh-csrf', function() {
+    return response()->json(['csrf_token' => csrf_token()]);
+})->name('refresh-csrf');
+
 // Email Test Routes
 Route::get('/test-email/welcome', function() {
     $email = request('email', 'test@example.com');

@@ -277,7 +277,7 @@
 function togglePassword() {
     const passwordInput = document.getElementById('password');
     const passwordIcon = document.getElementById('password-icon');
-    
+
     if (passwordInput.type === 'password') {
         passwordInput.type = 'text';
         passwordIcon.classList.remove('far', 'fa-eye');
@@ -288,6 +288,53 @@ function togglePassword() {
         passwordIcon.classList.add('far', 'fa-eye');
     }
 }
+
+// Handle page expiration by refreshing CSRF token
+let hasRefreshedCsrf = false;
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Check if we have already tried to refresh
+    if (sessionStorage.getItem('csrfRefreshed')) {
+        sessionStorage.removeItem('csrfRefreshed');
+        return;
+    }
+
+    // Check for page expired error messages
+    const pageContent = document.body.innerHTML.toLowerCase();
+    if (pageContent.includes('page expired') ||
+        pageContent.includes('419') ||
+        pageContent.includes('token mismatch') ||
+        pageContent.includes('csrf')) {
+
+        // Refresh CSRF token via AJAX
+        fetch('/refresh-csrf')
+            .then(response => response.json())
+            .then(data => {
+                if (data.csrf_token) {
+                    // Update CSRF meta tag
+                    const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+                    if (csrfMeta) {
+                        csrfMeta.setAttribute('content', data.csrf_token);
+                    }
+
+                    // Update CSRF input field
+                    const csrfInput = document.querySelector('input[name="_token"]');
+                    if (csrfInput) {
+                        csrfInput.value = data.csrf_token;
+                    }
+
+                    // Set flag to prevent infinite loop
+                    sessionStorage.setItem('csrfRefreshed', 'true');
+
+                    // Reload the page
+                    window.location.reload();
+                }
+            })
+            .catch(error => {
+                console.error('Failed to refresh CSRF token:', error);
+            });
+    }
+});
 </script>
 </body>
 </html>

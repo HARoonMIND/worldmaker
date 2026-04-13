@@ -63,7 +63,7 @@ class LoginController extends Controller
 
             // Redirect based on user type
             if ($userType === 'company') {
-                return redirect('/company-dashboard');
+                return redirect()->route('company.dashboard');
             } elseif ($userType === 'supplier') {
                 return redirect('/supplier-dashboard');
             } elseif ($userType === 'student') {

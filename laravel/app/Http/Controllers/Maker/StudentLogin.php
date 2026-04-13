@@ -76,14 +76,14 @@ class StudentLogin extends Controller
             'password' => $request->input('password'),
         ], $request->has('remember'))) {
             $request->session()->regenerate();
-            
+
             // Check user type and redirect accordingly
             $user = Auth::guard('web')->user();
             if ($user && $user->type === 'company') {
-                return redirect()->intended('company.dashboard');
+                return redirect()->route('company.dashboard');
             }
-            
-            return redirect()->intended('dashboard');
+
+            return redirect()->intended('/dashboard');
         }
 
         // If login fails, redirect back with error
