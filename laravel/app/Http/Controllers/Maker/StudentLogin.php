@@ -97,6 +97,11 @@ class StudentLogin extends Controller
     public function logout(Request $request)
     {
         Auth::guard('student')->logout();
+        Auth::guard('web')->logout();
+        
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
         return redirect('/');
     }
 }

@@ -19,7 +19,7 @@
         </li>
         <li class="user-menu sign-out">
             <div>
-                <a href="{{ url('/action-logout') }}">Sign out</a>
+                <a href="{{ url('/logout') }}">Sign out</a>
             </div>
         </li>
     </ul>
