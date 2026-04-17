@@ -7,8 +7,7 @@
                 <span class="hidden-xs">
                     @if(Auth::guard('student')->check())
                         {{Auth::guard('student')->user()->name}}
-                    @elseif(Auth::guard('employee')->check())
-                        {{Auth::guard('employee')->user()->name}}
+
                     @elseif(Auth::check())
                         {{Auth::user()->name}}
                     @else

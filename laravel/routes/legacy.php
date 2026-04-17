@@ -49,7 +49,7 @@ Route::get('/terms-and-conditions', function () {
 
 // Login submission route (uses StudentLogin controller)
 Route::post('/action-login', [StudentLogin::class, 'login'])->name('login.submit');
-Route::get('/action-logout', [StudentLogin::class, 'logout'])->name('logout');
+Route::get('/logout', [StudentLogin::class, 'logout'])->name('logout');
 
 // Password Reset Routes
 Route::get('/forgot-password', [ForgotPasswordController::class, 'showForgotPasswordForm'])->name('password.request');
@@ -65,6 +65,7 @@ Route::get('/contact-us-support-team-help', [ContactController::class, 'index'])
 // Student/Employee authenticated routes
 Route::middleware('auth:student')->group(function () {
     Route::get('/dashboard', [StudentController::class, 'viewDashboard']);
+
     Route::get('hr/employee/viewSurvey', [StudentController::class, 'viewSurvey']);
     Route::get('hr/employee/survey', [StudentController::class, 'survey']);
     Route::post('hr/employee/surveySubmit', [StudentController::class, 'surveySubmit']);
@@ -117,7 +118,7 @@ Route::get('/api/suppliers/{supplierId}', [SupplierController::class, 'getSuppli
 Route::get('/api/supplier-categories', [SupplierController::class, 'getCategories']);
 
 // Subscription Routes
-Route::get('/subscription/plans', function() {
+Route::get('/subscription/plans', function () {
     return view('maker.subscription.plans');
 });
 

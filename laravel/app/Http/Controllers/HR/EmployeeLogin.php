@@ -56,7 +56,7 @@
 
 		public function logout(Request $request)
 		{
-			Auth::guard('employee')->logout();
+			Auth::guard('student')->logout();
 			return redirect('/');
 		}
 	}

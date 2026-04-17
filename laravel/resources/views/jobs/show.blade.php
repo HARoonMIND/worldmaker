@@ -54,7 +54,7 @@
                     </div>
 
                     <!-- Apply Button -->
-                    @auth
+                    @if(Auth::check() || Auth::guard('student')->check())
                         @if($hasApplied)
                             <button class="btn-applied" disabled>
                                 <i class="fas fa-check"></i> Already Applied
@@ -82,7 +82,7 @@
                            class="btn-apply d-inline-block text-decoration-none">
                             <i class="fas fa-sign-in-alt"></i> Login to Apply
                         </a>
-                    @endauth
+                    @endif
 
                     <!-- Back Link -->
                     <div>
@@ -290,8 +290,8 @@
                     </div>
 
                     <!-- Apply Button -->
-                    @auth
-                        @if(in_array(auth()->user()->user_type, ['supplier', 'company']))
+                    @if(Auth::check() || Auth::guard('student')->check())
+                        @if(Auth::check() && in_array(Auth::user()->user_type ?? '', ['supplier', 'company']))
                             {{-- Supplier and Company accounts can only view jobs, not apply --}}
                         @elseif($hasApplied)
                             <button class="btn-applied" disabled>
@@ -320,7 +320,7 @@
                            class="btn-apply d-inline-block text-decoration-none">
                             <i class="fas fa-sign-in-alt"></i> Login to Apply
                         </a>
-                    @endauth
+                    @endif
 
                     <!-- Back Link -->
                     <div>

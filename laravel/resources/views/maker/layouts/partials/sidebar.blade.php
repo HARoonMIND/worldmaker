@@ -1,13 +1,11 @@
 <?php
 $employeeController = new \App\Http\Controllers\Maker\StudentController();
-$currentEmployee = Auth::guard('employee')->user();
 
 // Try different guards to get the user
 $user = null;
 if (Auth::guard('student')->check()) {
     $user = Auth::guard('student')->user();
-} elseif (Auth::guard('employee')->check()) {
-    $user = Auth::guard('employee')->user();
+
 } elseif (Auth::check()) {
     $user = Auth::user();
 }

@@ -127,7 +127,7 @@ class StudentController extends Controller
 
     private function getLoggedInEmployee()
     {
-        return Auth::guard('employee')->user();
+        return Auth::guard('student')->user();
     }
 
     private function getLineManager($managerEmpCode)

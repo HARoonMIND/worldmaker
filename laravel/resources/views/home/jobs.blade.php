@@ -170,7 +170,7 @@
                                     </div>
                                     
                                     <div class="detail-actions">
-                                        @auth
+                                        @if(Auth::check() || Auth::guard('student')->check())
                                             <button type="button" class="btn btn-primary btn-apply" id="detailApplyBtn" data-bs-toggle="modal" data-bs-target="#applyModal">
                                                 <i class="fas fa-paper-plane me-2"></i>Apply Now
                                             </button>
@@ -178,7 +178,7 @@
                                             <a href="{{ url('/login') }}" class="btn btn-primary btn-apply">
                                                 <i class="fas fa-sign-in-alt me-2"></i>Login to Apply
                                             </a>
-                                        @endauth
+                                        @endif
                                         <button class="btn btn-outline-secondary" onclick="alert('Job saved!')">
                                             <i class="far fa-bookmark me-2"></i>Save
                                         </button>
@@ -700,14 +700,15 @@
             <form action="{{ route('jobs.apply', 0) }}" method="POST" enctype="multipart/form-data" id="applyForm">
                 @csrf
                 <input type="hidden" name="job_id" id="modalJobId" value="{{ $selectedJob->id ?? '' }}">
+                @php $currentUser = Auth::user() ?? Auth::guard('student')->user(); @endphp
                 <div class="modal-body">
                     <div class="mb-3">
                         <label for="fullName" class="form-label">Full name</label>
-                        <input type="text" class="form-control" id="fullName" name="full_name" value="{{ auth()->user()->name ?? '' }}" required>
+                        <input type="text" class="form-control" id="fullName" name="full_name" value="{{ $currentUser->name ?? '' }}" required>
                     </div>
                     <div class="mb-3">
                         <label for="email" class="form-label">Email address</label>
-                        <input type="email" class="form-control" id="email" name="email" value="{{ auth()->user()->email ?? '' }}" required>
+                        <input type="email" class="form-control" id="email" name="email" value="{{ $currentUser->email ?? '' }}" required>
                     </div>
                     <div class="mb-3">
                         <label for="message" class="form-label">Message</label>

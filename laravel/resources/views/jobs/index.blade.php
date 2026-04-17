@@ -90,7 +90,7 @@
                                         </div>
                                     </div>
                                     <div class="col-md-4 text-right">
-                                        @auth
+                                        @if(Auth::check() || Auth::guard('student')->check())
                                             <a href="{{ route('jobs.show', $job) }}" class="btn btn-success">
                                                 <i class="fa fa-paper-plane"></i> Apply
                                             </a>
@@ -98,7 +98,7 @@
                                             <button class="btn btn-success btn-apply-trigger" data-job-id="{{ $job->id }}">
                                                 <i class="fa fa-paper-plane"></i> Apply
                                             </button>
-                                        @endauth
+                                        @endif
                                     </div>
                                 </div>
                             </div>

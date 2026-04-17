@@ -52,10 +52,7 @@
                 'driver' => 'session',
                 'provider' => 'users',
             ],
-			'employee' => [
-				'driver' => 'session',
-				'provider' => 'employees',
-			],
+
 
 			'api' => [
 				'driver' => 'token',
@@ -86,10 +83,7 @@
 				'model' => App\User::class,
 			],
 
-			'employees' => [
-				'driver' => 'eloquent',
-				'model' => App\Employee::class,
-			],
+
             'students' => [
                 'driver' => 'eloquent',
                 'model' => App\Models\Student::class,

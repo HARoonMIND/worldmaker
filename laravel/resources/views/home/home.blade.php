@@ -174,7 +174,7 @@
                             </div>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="badge bg-success">{{ ucwords(str_replace('-', ' ', $job->job_type)) ?? 'Full Time' }}</span>
-                                @auth
+                                @if(Auth::check() || Auth::guard('student')->check())
                                     <a href="{{ route('home.jobs.show', $job) }}" class="btn btn-sm btn-success apply-btn">
                                         <i class="fas fa-paper-plane me-1"></i>Apply
                                     </a>
@@ -182,7 +182,7 @@
                                     <button class="btn btn-sm btn-success apply-btn-trigger" data-job-id="{{ $job->id }}">
                                         <i class="fas fa-paper-plane me-1"></i>Apply
                                     </button>
-                                @endauth
+                                @endif
                             </div>
                         </div>
                     </div>

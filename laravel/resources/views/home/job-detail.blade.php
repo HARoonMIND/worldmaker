@@ -65,7 +65,10 @@
 
                         <!-- Application Section -->
                         <div class="application-section">
-                            @auth
+                            @php
+                                $currentUser = Auth::user() ?? Auth::guard('student')->user();
+                            @endphp
+                            @if(Auth::check() || Auth::guard('student')->check())
                                 @if($hasApplied ?? false)
                                     <div class="alert alert-success">
                                         <i class="fas fa-check-circle me-2"></i>
@@ -73,7 +76,7 @@
                                     </div>
                                 @else
                                     @if($job->is_active ?? true)
-                                        @if(auth()->user()->user_type === 'student' || auth()->user()->role === 'student')
+                                        @if(Auth::guard('student')->check() || ($currentUser && ($currentUser->user_type === 'student' || $currentUser->role === 'student')))
                                             <div class="alert alert-info mb-3">
                                                 <i class="fas fa-info-circle me-2"></i>
                                                 You have {{ $applicationLimit ?? 10 }} job application limits, and you already applied {{ $userApplicationCount ?? 0 }} job(s).
@@ -96,7 +99,7 @@
                                 <button type="button" class="btn btn-apply-main" onclick="window.location.href='{{ url('/login') }}?redirect={{ urlencode(request()->url()) }}'">
                                     <i class="fas fa-paper-plane me-2"></i>Apply for this Job
                                 </button>
-                            @endauth
+                            @endif
                         </div>
 
                         <!-- Back Button -->
@@ -126,11 +129,11 @@
                     <div class="modal-body">
                         <div class="mb-3">
                             <label for="fullName" class="form-label">Full name</label>
-                            <input type="text" class="form-control" id="fullName" name="full_name" value="{{ auth()->user()->name ?? '' }}" required>
+                            <input type="text" class="form-control" id="fullName" name="full_name" value="{{ $currentUser->name ?? '' }}" required>
                         </div>
                         <div class="mb-3">
                             <label for="email" class="form-label">Email address</label>
-                            <input type="email" class="form-control" id="email" name="email" value="{{ auth()->user()->email ?? '' }}" required>
+                            <input type="email" class="form-control" id="email" name="email" value="{{ $currentUser->email ?? '' }}" required>
                         </div>
                         <div class="mb-3">
                             <label for="message" class="form-label">Message</label>
