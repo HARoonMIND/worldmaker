@@ -39,7 +39,7 @@
                         Home
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item" style="display: none;">
                     <a class="nav-link" href="{{ route('jobs.browse') }}">
                         Find Jobs
                     </a>
@@ -56,7 +56,7 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ url('/contact') }}">
-                        Contact
+                        Contact Us
                     </a>
                 </li>
                 <li class="nav-item">

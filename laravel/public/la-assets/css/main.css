@@ -179,3 +179,35 @@ ol.features li {
 .contact-link i {
     margin-right: 7px;
 }
+
+/* Apply Button Styling */
+.btn-apply {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white !important;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    transition: all 0.3s ease;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.btn-apply:hover {
+    background: linear-gradient(135deg, #218838, #1ea085);
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+    text-decoration: none;
+}
+
+.btn-apply:focus {
+    background: linear-gradient(135deg, #218838, #1ea085);
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.5);
+    outline: none;
+}

@@ -65,48 +65,18 @@ Route::get('/contact-us-support-team-help', [ContactController::class, 'index'])
 // Student/Employee authenticated routes
 Route::middleware('auth:student')->group(function () {
     Route::get('/dashboard', [StudentController::class, 'viewDashboard']);
-
-    Route::get('hr/employee/viewSurvey', [StudentController::class, 'viewSurvey']);
-    Route::get('hr/employee/survey', [StudentController::class, 'survey']);
-    Route::post('hr/employee/surveySubmit', [StudentController::class, 'surveySubmit']);
-    Route::get('hr/employee/objective', [StudentController::class, 'viewObjective']);
-    Route::get('hr/employee/corporate-objectives', [StudentController::class, 'corporateObjective']);
-    Route::get('hr/employee/corporate_obj_data_ajax', [StudentController::class, 'dataAjax']);
-    Route::post('hr/employee/objectiveSubmit', [StudentController::class, 'objectiveSubmit']);
-    Route::get('hr/employee/snapshot', [StudentController::class, 'viewSnapshot']);
-    Route::post('hr/employee/snapshotSubmit', [StudentController::class, 'snapshotSubmit']);
-    Route::get('hr/employee/viewSnapshot/{empCode}', [StudentController::class, 'viewEmployeeSnapshot']);
-    Route::get('hr/employee/viewSnapshotByMail/{empCode}', [StudentController::class, 'viewEmployeeSnapshotByMail']);
-    Route::get('hr/employee/viewOldSnapshot', [StudentController::class, 'viewOldSnapshotReport']);
-    Route::get('hr/employee/old_snapshot_report_data_ajax', [StudentController::class, 'oldSnapshotDataAjax']);
-    Route::get('hr/employee/oldSnapshotReportView/{id}', [StudentController::class, 'viewOldSnapshotReportByClosingDate']);
-    Route::get('hr/employee/performance', [StudentController::class, 'viewPerformance']);
-    Route::post('hr/employee/performanceSubmit', [StudentController::class, 'performanceSubmit']);
-    Route::get('hr/employee/viewPerformance/{empCode}', [StudentController::class, 'viewEmployeePerformance']);
-    Route::post('hr/employee/employeePerformanceSubmit', [StudentController::class, 'employeePerformanceSubmit']);
-    Route::get('hr/employee/viewOldPerformance', [StudentController::class, 'viewOldPerformanceReport']);
-    Route::get('hr/employee/old_performance_report_data_ajax', [StudentController::class, 'oldPerformanceDataAjax']);
-    Route::get('hr/employee/oldPerformanceReportView/{id}', [StudentController::class, 'viewOldPerformanceReportByClosingDate']);
-    Route::get('hr/employee/assignedEmployees', [StudentController::class, 'assignedEmployees']);
-    Route::get('hr/employee/employee_data_ajax', [StudentController::class, 'employeeDataAjax']);
-    Route::get('hr/employee/viewObjective/{empCode}', [StudentController::class, 'viewEmployeeObjective']);
-    Route::get('/hr/employee/evaluation', [StudentController::class, 'viewEvaluation']);
-    Route::get('/hr/employee/acknowledgeSubmit', [StudentController::class, 'acknowledgeSubmit']);
-    Route::post('/hr/employee/appealSubmit', [StudentController::class, 'appealSubmit']);
     Route::get('hr/employee/changePassword', [StudentController::class, 'changePassword']);
     Route::post('hr/employee/changePasswordSubmit', [StudentController::class, 'changePasswordSubmit']);
     Route::get('hr/employee/forgotPassword', [StudentController::class, 'forgotPassword']);
     Route::post('hr/employee/forgotPasswordSubmit', [StudentController::class, 'forgotPasswordSubmit']);
     Route::get('hr/employee/resetPassword/{token}', [StudentController::class, 'resetPassword']);
     Route::post('hr/employee/resetPasswordSubmit', [StudentController::class, 'resetPasswordSubmit']);
-    Route::get('hr/employee/observation', [StudentController::class, 'viewObservation']);
-    Route::post('hr/employee/observationSubmit', [StudentController::class, 'observationSubmit']);
-    Route::get('hr/employee/viewObservation/{empCode}', [StudentController::class, 'viewEmployeeObservation']);
-    Route::post('hr/employee/observationAppealSubmit', [StudentController::class, 'observationAppealSubmit']);
+
+
 });
 
 // Company Routes
-Route::get('/companies', [CompanyController::class, 'index']);
+Route::get('/dashboard/companies', [CompanyController::class, 'index']);
 Route::get('/companies/category/{categoryId}', [CompanyController::class, 'index']);
 Route::get('/api/companies/{companyId}', [CompanyController::class, 'getCompanyDetails']);
 Route::get('/api/company-categories', [CompanyController::class, 'getCategories']);

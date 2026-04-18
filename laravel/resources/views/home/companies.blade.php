@@ -2,68 +2,252 @@
 
 @section('title', 'Companies')
 
-@section('content')
-    <!-- Page Header -->
-    <section style="background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%); color: white; padding: 60px 0; text-align: center;">
-        <div class="container">
-            <h1 style="font-size: 42px; font-weight: 700; margin-bottom: 10px;">Companies</h1>
-            <p style="font-size: 18px; opacity: 0.9;">Browse top construction and engineering companies</p>
-        </div>
-    </section>
+@push('styles')
+<style>
+    /* Companies Page Styles */
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 0 60px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+        background-size: cover;
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .companies-section {
+        padding: 80px 0;
+        background: #f8f9fa;
+    }
 
-    <!-- Companies Section -->
-    <section style="padding: 60px 0; background: #f8f9fa;">
+    .profile-item {
+        padding: 15px;
+        margin-bottom: 15px;
+        background: #f9f9f9;
+        border-radius: 5px;
+    }
+
+    .profile-item strong {
+        display: block;
+        color: #666;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .profile-item p {
+        margin: 0;
+        color: #333;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .section-title {
+        color: #3c8dbc;
+        font-weight: 600;
+        margin: 20px 0;
+    }
+
+    .dashboard-card {
+            display: block;
+            padding: 30px 15px;
+            margin-bottom: 20px;
+            background: white;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            border-color: #74b0c1;
+            box-shadow: 0 4px 16px rgba(116, 176, 193, 0.2);
+            text-decoration: none;
+        }
+
+        .dashboard-card:hover .icon-box {
+            background: linear-gradient(135deg, #74b0c1 0%, #5a8fa3 100%);
+        }
+
+        .dashboard-card:hover .icon-box i {
+            color: white;
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            background: #f5f5f5;
+            transition: all 0.3s ease;
+        }
+
+        .icon-box i {
+            color: #5a8fa3;
+            transition: color 0.3s ease;
+            font-size: 2rem;
+        }
+
+        .dashboard-card p {
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.5;
+            color: #333;
+            text-align: center;
+        }
+
+    /* Box Styles */
+    .box {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
+        overflow: hidden;
+    }
+
+    .box-header {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 20px 25px;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .box-body {
+        padding: 25px;
+    }
+    
+    @media (max-width: 768px) {
+        .hero-section {
+            padding: 60px 0 40px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+        }
+        
+        .company-card {
+            margin-bottom: 30px;
+        }
+    }
+</style>
+@endpush
+
+@section('content')
+    <!-- Hero Section -->
+    <section class="hero-section">
         <div class="container">
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div style="background: white; border-radius: 12px; padding: 30px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
-                        <img src="https://via.placeholder.com/80/368ba2/ffffff?text=A1" alt="Company" style="border-radius: 50%; margin-bottom: 15px;">
-                        <h4 style="color: #2c3e50; font-weight: 600;">Aryan Infraheight</h4>
-                        <p style="color: #666; font-size: 14px;">Construction & Infrastructure</p>
-                        <span style="background: #00b19e; color: white; padding: 5px 15px; border-radius: 20px; font-size: 12px;">15 Jobs</span>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div style="background: white; border-radius: 12px; padding: 30px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
-                        <img src="https://via.placeholder.com/80/00b19e/ffffff?text=SL" alt="Company" style="border-radius: 50%; margin-bottom: 15px;">
-                        <h4 style="color: #2c3e50; font-weight: 600;">Supertech Limited</h4>
-                        <p style="color: #666; font-size: 14px;">Real Estate & Construction</p>
-                        <span style="background: #00b19e; color: white; padding: 5px 15px; border-radius: 20px; font-size: 12px;">8 Jobs</span>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div style="background: white; border-radius: 12px; padding: 30px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
-                        <img src="https://via.placeholder.com/80/368ba2/ffffff?text=AW" alt="Company" style="border-radius: 50%; margin-bottom: 15px;">
-                        <h4 style="color: #2c3e50; font-weight: 600;">AssetMax Warehouse</h4>
-                        <p style="color: #666; font-size: 14px;">Warehousing & Logistics</p>
-                        <span style="background: #00b19e; color: white; padding: 5px 15px; border-radius: 20px; font-size: 12px;">5 Jobs</span>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div style="background: white; border-radius: 12px; padding: 30px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
-                        <img src="https://via.placeholder.com/80/00b19e/ffffff?text=SS" alt="Company" style="border-radius: 50%; margin-bottom: 15px;">
-                        <h4 style="color: #2c3e50; font-weight: 600;">Saurabh Steels</h4>
-                        <p style="color: #666; font-size: 14px;">Steel Manufacturing</p>
-                        <span style="background: #00b19e; color: white; padding: 5px 15px; border-radius: 20px; font-size: 12px;">3 Jobs</span>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div style="background: white; border-radius: 12px; padding: 30px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
-                        <img src="https://via.placeholder.com/80/368ba2/ffffff?text=DLF" alt="Company" style="border-radius: 50%; margin-bottom: 15px;">
-                        <h4 style="color: #2c3e50; font-weight: 600;">DLF Limited</h4>
-                        <p style="color: #666; font-size: 14px;">Real Estate Development</p>
-                        <span style="background: #00b19e; color: white; padding: 5px 15px; border-radius: 20px; font-size: 12px;">12 Jobs</span>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div style="background: white; border-radius: 12px; padding: 30px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
-                        <img src="https://via.placeholder.com/80/00b19e/ffffff?text=LT" alt="Company" style="border-radius: 50%; margin-bottom: 15px;">
-                        <h4 style="color: #2c3e50; font-weight: 600;">L&T Construction</h4>
-                        <p style="color: #666; font-size: 14px;">Infrastructure & Construction</p>
-                        <span style="background: #00b19e; color: white; padding: 5px 15px; border-radius: 20px; font-size: 12px;">20 Jobs</span>
+            <div class="hero-content">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <h1 class="display-4 fw-bold mb-4">Top Construction & Engineering Companies</h1>
+                        <p class="lead mb-4">Discover leading companies in construction, infrastructure, and engineering sectors. Find your dream job with industry leaders.</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <button class="btn btn-outline-light btn-lg px-4">
+                                <i class="fas fa-plus-circle me-2"></i> Post Company Profile
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+
+
+    <!-- Companies Section -->
+    <section class="companies-section">
+        <div class="container">
+            <div class="box">
+                <div class="box-header text-center">
+                    <h2 class="section-title">COMPANIES</h2>
+                </div>
+                <div class="box-body">
+                    @php
+                        $categories = \App\Http\Controllers\Maker\CompanyController::getCategoriesForDashboard();
+                    @endphp
+
+                    <div class="row text-center">
+                        @foreach($categories as $index => $category)
+                            <div class="col-md-2 col-sm-4 col-xs-6">
+                                <a href="{{ url('/companies/category/' . $category->id) }}" class="dashboard-card">
+                                    <div class="icon-box">
+                                        <i class="bi {{ $category->icon }}" style="font-size: 3rem;"></i>
+                                    </div>
+                                    <p>{{ $category->name }}</p>
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+@endsection
+
+@section('scripts')
+<script>
+    // Animated Counter
+    function animateCounter() {
+        const counters = document.querySelectorAll('.stat-number');
+        const speed = 200;
+        
+        counters.forEach(counter => {
+            const animate = () => {
+                const value = +counter.getAttribute('data-target');
+                const data = +counter.innerText;
+                const time = value / speed;
+                
+                if (data < value) {
+                    counter.innerText = Math.ceil(data + time);
+                    setTimeout(animate, 1);
+                } else {
+                    counter.innerText = value;
+                }
+            }
+            
+            animate();
+        });
+    }
+    
+    // Trigger animation when stats section is in view
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter();
+                observer.unobserve(entry.target);
+            }
+        });
+    });
+    
+    const statsSection = document.querySelector('.stats-section');
+    if (statsSection) {
+        observer.observe(statsSection);
+    }
+    
+    </script>
 @endsection
