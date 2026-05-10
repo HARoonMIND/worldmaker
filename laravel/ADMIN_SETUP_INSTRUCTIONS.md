@@ -46,14 +46,51 @@ echo 'Admin user created with ID: ' . $user->id;
 exit
 ```
 
+### Method 4: Update Existing Admin User (Recommended)
+
+Since there's already an admin user with ID 1, use this method:
+
+```bash
+# Navigate to your Laravel project directory on server
+cd /path/to/your/laravel/project
+
+# Run the update script for existing admin user
+php update_existing_admin.php
+```
+
+This script will:
+- Find the existing user with ID 1
+- Update it with admin credentials
+- Reset password to `Admin@12345!`
+- Set user type to `admin`
+- Activate the user account
+- Verify password works correctly
+
+### Method 5: Password Reset Script (Alternative)
+
+```bash
+# Navigate to your Laravel project directory on server
+cd /path/to/your/laravel/project
+
+# Run the password reset script
+php reset_admin_password.php
+```
+
+This script will:
+- Check if admin user exists
+- Create admin user if it doesn't exist
+- Reset password to ensure it's correct
+- Verify password hashing works properly
+
 ## Admin Login Credentials
 
 After running any of the above methods, you can login with:
 
-- **Username**: admin
+- **Employee Code/Username**: admin
 - **Password**: Admin@12345!
-- **Email**: admin@worldmakers.in
 - **User Type**: admin
+
+**Important**: Use "admin" as the Employee Code/Username in the login form, NOT the email address.
 
 ## Access Admin Dashboard
 
