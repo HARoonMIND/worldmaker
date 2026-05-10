@@ -42,7 +42,7 @@ class BlogTag extends Model
      */
     public function blogs(): BelongsToMany
     {
-        return $this->belongsToMany(Blog::class, 'blog_tag');
+        return $this->belongsToMany(Blog::class, 'blog_tag', 'tag_id', 'blog_id');
     }
 
     /**

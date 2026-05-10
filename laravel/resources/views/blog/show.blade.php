@@ -123,7 +123,7 @@
                                             <div class="card-body">
                                                 <h6 class="card-title">
                                                     <a href="{{ route('blog.show', $post->slug) }}" class="text-decoration-none text-dark">
-                                                        {{ Str::limit($post->title, 50) }}
+                                                        {{ \Illuminate\Support\Str::limit($post->title, 50) }}
                                                     </a>
                                                 </h6>
                                                 <small class="text-muted">
@@ -163,7 +163,7 @@
                                         <div class="flex-grow-1">
                                             <h6 class="mb-1">
                                                 <a href="{{ route('blog.show', $post->slug) }}" class="text-decoration-none text-dark">
-                                                    {{ Str::limit($post->title, 40) }}
+                                                    {{ \Illuminate\Support\Str::limit($post->title, 40) }}
                                                 </a>
                                             </h6>
                                             <small class="text-muted">{{ $post->formatted_published_at }}</small>
@@ -223,7 +223,7 @@
                                     <div class="mb-3">
                                         <h6 class="mb-1">
                                             <a href="{{ route('blog.show', $post->slug) }}" class="text-decoration-none text-dark">
-                                                {{ Str::limit($post->title, 45) }}
+                                                {{ \Illuminate\Support\Str::limit($post->title, 45) }}
                                             </a>
                                         </h6>
                                         <small class="text-muted">{{ $post->formatted_published_at }}</small>

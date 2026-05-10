@@ -52,10 +52,10 @@
                                         </div>
                                         <h5 class="card-title">
                                             <a href="{{ route('blog.show', $blog->slug) }}" class="text-decoration-none text-dark">
-                                                {{ Str::limit($blog->title, 60) }}
+                                                {{ \Illuminate\Support\Str::limit($blog->title, 60) }}
                                             </a>
                                         </h5>
-                                        <p class="card-text text-muted">{{ Str::limit($blog->excerpt_or_generated, 100) }}</p>
+                                        <p class="card-text text-muted">{{ \Illuminate\Support\Str::limit($blog->excerpt_or_generated, 100) }}</p>
                                         <div class="mt-auto">
                                             <small class="text-muted">
                                                 <i class="fas fa-user"></i> {{ $blog->author_name }} • 
@@ -108,7 +108,7 @@
                                         <div class="flex-grow-1">
                                             <h6 class="mb-1">
                                                 <a href="{{ route('blog.show', $post->slug) }}" class="text-decoration-none text-dark">
-                                                    {{ Str::limit($post->title, 40) }}
+                                                    {{ \Illuminate\Support\Str::limit($post->title, 40) }}
                                                 </a>
                                             </h6>
                                             <small class="text-muted">{{ $post->formatted_published_at }}</small>
@@ -169,7 +169,7 @@
                                     <div class="mb-3">
                                         <h6 class="mb-1">
                                             <a href="{{ route('blog.show', $post->slug) }}" class="text-decoration-none text-dark">
-                                                {{ Str::limit($post->title, 45) }}
+                                                {{ \Illuminate\Support\Str::limit($post->title, 45) }}
                                             </a>
                                         </h6>
                                         <small class="text-muted">{{ $post->formatted_published_at }}</small>
