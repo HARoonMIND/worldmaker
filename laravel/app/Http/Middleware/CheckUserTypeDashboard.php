@@ -45,6 +45,12 @@ class CheckUserTypeDashboard
         
         // Redirect to correct dashboard if on generic /dashboard
         if ($currentPath === 'dashboard') {
+            if ($userType === 'admin') {
+                $logMessage = "Redirecting admin to admin-dashboard at " . date('Y-m-d H:i:s') . "\n";
+                file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
+                return redirect('/admin-dashboard');
+            }
+            
             if ($userType === 'supplier') {
                 $logMessage = "Redirecting supplier to supplier-dashboard at " . date('Y-m-d H:i:s') . "\n";
                 file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);

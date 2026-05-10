@@ -398,35 +398,23 @@
         <div class="container">
             <div class="row">
                 @forelse($stats ?? [] as $stat)
-                    <div class="col-md-3 col-6">
+                    <div class="col-md-6 col-6">
                         <div class="stat-item">
                             <h2>{{ $stat->number }}</h2>
                             <p>{{ $stat->title }}</p>
                         </div>
                     </div>
                 @empty
-                    <div class="col-md-3 col-6">
+                    <div class="col-md-6 col-6">
                         <div class="stat-item">
                             <h2>5000+</h2>
                             <p>Students Placed</p>
                         </div>
                     </div>
-                    <div class="col-md-3 col-6">
+                    <div class="col-md-6 col-6">
                         <div class="stat-item">
                             <h2>1000+</h2>
                             <p>Companies</p>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-6">
-                        <div class="stat-item">
-                            <h2>500+</h2>
-                            <p>Suppliers</p>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-6">
-                        <div class="stat-item">
-                            <h2>28+</h2>
-                            <p>Categories</p>
                         </div>
                     </div>
                 @endforelse

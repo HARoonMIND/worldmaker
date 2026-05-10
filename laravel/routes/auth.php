@@ -58,6 +58,10 @@ Route::middleware('auth:student,web')->group(function () {
         return view('company-dashboard');
     })->name('company.dashboard')->middleware('check.user.type');
     
+    Route::get('/admin-dashboard', function () {
+        return view('maker.admin.dashboard');
+    })->name('admin.dashboard')->middleware('check.user.type');
+    
     // Profile route
     Route::get('/profile', function () {
         return view('profile');

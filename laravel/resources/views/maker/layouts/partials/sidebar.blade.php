@@ -69,8 +69,49 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                 </a>
             </li>
 
+            {{-- Admin Navigation --}}
+            @if($user && $user->type == 'admin')
+                <li class="header">ADMIN PANEL</li>
+                <li <?php if (strpos(Request::url(), '/admin-dashboard') !== false): ?> class="active" <?php endif; ?>>
+                    <a href="{{ url('/admin-dashboard') }}">
+                        <i class="fa fa-tachometer-alt"></i>
+                        <span>Admin Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url('/admin/students') }}">
+                        <i class="fa fa-user-graduate"></i>
+                        <span>Manage Students</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url('/admin/companies') }}">
+                        <i class="fa fa-building"></i>
+                        <span>Manage Companies</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url('/admin/suppliers') }}">
+                        <i class="fa fa-truck"></i>
+                        <span>Manage Suppliers</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url('/admin/jobs') }}">
+                        <i class="fa fa-briefcase"></i>
+                        <span>Manage Jobs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url('/admin/users') }}">
+                        <i class="fa fa-users-cog"></i>
+                        <span>User Management</span>
+                    </a>
+                </li>
+            @endif
+
             {{-- Subscription Navigation for All User Types --}}
-            @if($user)
+            @if($user && $user->type != 'admin')
                 <li class="header">SUBSCRIPTION</li>
                 <li>
                     <a href="{{ url('/subscription') }}">
