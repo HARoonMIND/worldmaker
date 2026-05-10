@@ -62,4 +62,9 @@ Route::middleware('auth:student,web')->group(function () {
     Route::get('/profile', function () {
         return view('profile');
     })->name('profile');
+    
+    // Profile update routes
+    Route::put('/profile/update/student', [App\Http\Controllers\ProfileController::class, 'updateStudent'])->name('profile.update.student');
+    Route::put('/profile/update/supplier', [App\Http\Controllers\ProfileController::class, 'updateSupplier'])->name('profile.update.supplier');
+    Route::put('/profile/update/company', [App\Http\Controllers\ProfileController::class, 'updateCompany'])->name('profile.update.company');
 });

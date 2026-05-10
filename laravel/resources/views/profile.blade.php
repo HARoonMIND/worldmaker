@@ -421,50 +421,373 @@
         </div>
     </div>
 
-    <!-- Type-Specific Profile Info -->
-    @if($profile)
-    <div class="box box-success">
+    <!-- Editable Profile Form -->
+    <div class="box box-primary">
         <div class="box-header with-border">
-            <h3 class="box-title"><i class="bi bi-file-earmark-text me-2"></i>{{ ucfirst($userType) }} Profile Details</h3>
+            <h3 class="box-title"><i class="bi bi-pencil-square me-2"></i>Edit {{ ucfirst($userType) }} Profile</h3>
         </div>
         <div class="box-body">
-            <div class="row">
-                @if($userType === 'student' && isset($profile->education))
-                <div class="col-md-6">
-                    <strong><i class="bi bi-book me-1"></i> Education:</strong>
-                    <p>{{ $profile->education ?? 'N/A' }}</p>
+            @if(session('profile_success'))
+                <div class="alert alert-success">
+                    <i class="bi bi-check-circle me-2"></i>{{ session('profile_success') }}
                 </div>
-                <div class="col-md-6">
-                    <strong><i class="bi bi-briefcase me-1"></i> Experience:</strong>
-                    <p>{{ $profile->experience ?? 'N/A' }}</p>
+            @endif
+
+            @if(session('profile_error'))
+                <div class="alert alert-danger">
+                    <i class="bi bi-exclamation-triangle me-2"></i>{{ session('profile_error') }}
                 </div>
-                @elseif($userType === 'supplier' && isset($profile->company_name))
-                <div class="col-md-6">
-                    <strong><i class="bi bi-building me-1"></i> Company Name:</strong>
-                    <p>{{ $profile->company_name ?? 'N/A' }}</p>
+            @endif
+
+            @if($errors->any())
+                <div class="alert alert-danger">
+                    <ul class="mb-0">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
                 </div>
-                <div class="col-md-6">
-                    <strong><i class="bi bi-geo-alt me-1"></i> Location:</strong>
-                    <p>{{ $profile->city ?? 'N/A' }}</p>
+            @endif
+
+            <!-- Student Profile Form -->
+            @if($userType === 'student')
+            <form method="POST" action="{{ route('profile.update.student') }}" enctype="multipart/form-data">
+                @csrf
+                @method('PUT')
+                
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="name" class="form-control" id="student_name"
+                                   placeholder="Student Name" value="{{ $profile->student_name ?? $user->name ?? old('name') }}" required>
+                            <label for="student_name">Student Name <span class="text-danger">*</span></label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="mobile" class="form-control" id="student_mobile"
+                                   placeholder="Mobile Number" value="{{ $profile->mobile ?? $user->phone ?? old('mobile') }}" required>
+                            <label for="student_mobile">Mobile Number <span class="text-danger">*</span></label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="phone" class="form-control" id="student_phone"
+                                   placeholder="Phone Number" value="{{ $profile->phone ?? old('phone') }}">
+                            <label for="student_phone">Phone Number</label>
+                        </div>
+                    </div>
                 </div>
-                @elseif($userType === 'company' && isset($profile->company_name))
-                <div class="col-md-6">
-                    <strong><i class="bi bi-building me-1"></i> Company Name:</strong>
-                    <p>{{ $profile->company_name ?? 'N/A' }}</p>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Gender <span class="text-danger">*</span></label>
+                        <div class="mt-2">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="gender" id="male"
+                                       value="male" {{ ($profile->gender ?? old('gender')) == 'male' ? 'checked' : '' }} required>
+                                <label class="form-check-label" for="male">Male</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="gender" id="female"
+                                       value="female" {{ ($profile->gender ?? old('gender')) == 'female' ? 'checked' : '' }} required>
+                                <label class="form-check-label" for="female">Female</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="date" name="dob" class="form-control" id="student_dob"
+                                   value="{{ $profile->dob ?? old('dob') }}" min="1960-01-01" max="{{ date('Y-m-d') }}"
+                                   required>
+                            <label for="student_dob">Date Of Birth <span class="text-danger">*</span></label>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-md-6">
-                    <strong><i class="bi bi-geo-alt me-1"></i> Address:</strong>
-                    <p>{{ $profile->address ?? 'N/A' }}</p>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <textarea name="experience" class="form-control" id="student_experience"
+                                      style="height: 100px" placeholder="Experience">{{ $profile->experience ?? old('experience') }}</textarea>
+                            <label for="student_experience">Experience</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <select name="course" class="form-control" id="student_course">
+                                <option value="">Select Your Qualified Course</option>
+                                <option value="10+2" {{ ($profile->course ?? old('course')) == '10+2' ? 'selected' : '' }}>10+2</option>
+                                <option value="B.Tech" {{ ($profile->course ?? old('course')) == 'B.Tech' ? 'selected' : '' }}>B.Tech</option>
+                                <option value="B.Arch" {{ ($profile->course ?? old('course')) == 'B.Arch' ? 'selected' : '' }}>B.Arch</option>
+                                <option value="D.Arch" {{ ($profile->course ?? old('course')) == 'D.Arch' ? 'selected' : '' }}>D.Arch</option>
+                                <option value="Polytechnic" {{ ($profile->course ?? old('course')) == 'Polytechnic' ? 'selected' : '' }}>Polytechnic</option>
+                                <option value="ITI" {{ ($profile->course ?? old('course')) == 'ITI' ? 'selected' : '' }}>ITI</option>
+                                <option value="Others Graduates" {{ ($profile->course ?? old('course')) == 'Others Graduates' ? 'selected' : '' }}>Others Graduates</option>
+                            </select>
+                            <label for="student_course">Course</label>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-md-6">
-                    <strong><i class="bi bi-briefcase me-1"></i> Industry:</strong>
-                    <p>{{ $profile->company_type ?? 'N/A' }}</p>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="qualification" class="form-control" id="student_qualification"
+                                   placeholder="Qualification" value="{{ $profile->qualification ?? old('qualification') }}">
+                            <label for="student_qualification">Other Qualifications</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <select name="language" class="form-control" id="student_language">
+                                <option value="">Select Your spoken language</option>
+                                <option value="Hindi" {{ ($profile->language ?? old('language')) == 'Hindi' ? 'selected' : '' }}>Hindi</option>
+                                <option value="English" {{ ($profile->language ?? old('language')) == 'English' ? 'selected' : '' }}>English</option>
+                                <option value="Hindi & English" {{ ($profile->language ?? old('language')) == 'Hindi & English' ? 'selected' : '' }}>Both</option>
+                            </select>
+                            <label for="student_language">Language</label>
+                        </div>
+                    </div>
                 </div>
-                @endif
-            </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="city" class="form-control" id="student_city"
+                                   placeholder="City" value="{{ $profile->city ?? old('city') }}">
+                            <label for="student_city">City</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="pincode" class="form-control" id="student_pincode"
+                                   placeholder="Pincode" value="{{ $profile->pincode ?? old('pincode') }}">
+                            <label for="student_pincode">Pincode</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Your Photo</label>
+                        <input type="file" name="photo" class="form-control" accept="image/*">
+                        <small class="text-muted">Max size: 2MB</small>
+                        @if($profile && $profile->photo)
+                            <br><small>Current: <a href="{{ asset('storage/'.$profile->photo) }}" target="_blank">View Photo</a></small>
+                        @endif
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Your Resume (optional)</label>
+                        <input type="file" name="resume" class="form-control" accept=".pdf,.doc,.docx">
+                        <small class="text-muted">Max size: 5MB</small>
+                        @if($profile && $profile->resume)
+                            <br><small>Current: <a href="{{ asset('storage/'.$profile->resume) }}" target="_blank">View Resume</a></small>
+                        @endif
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save me-2"></i>Update Profile
+                    </button>
+                </div>
+            </form>
+
+            <!-- Supplier Profile Form -->
+            @elseif($userType === 'supplier')
+            <form method="POST" action="{{ route('profile.update.supplier') }}" enctype="multipart/form-data">
+                @csrf
+                @method('PUT')
+                
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="name" class="form-control" id="supplier_name"
+                                   placeholder="Company Name, Firm Name, Shop Name etc...." value="{{ $profile->name ?? $user->name ?? old('name') }}" required>
+                            <label for="supplier_name">Material Suppliers Name <span class="text-danger">*</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="company_name" class="form-control" id="supplier_company_name"
+                                   placeholder="Company Name" value="{{ $profile->company_name ?? old('company_name') }}">
+                            <label for="supplier_company_name">Company Name</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <select name="supplier_category_id" class="form-control" id="supplier_category_id" required>
+                                <option value="">Select Supplier Type</option>
+                                @php
+                                    $categories = \App\Models\SupplierCategory::where('is_active', true)->orderBy('sort_order')->get();
+                                @endphp
+                                @foreach($categories as $category)
+                                    <option value="{{ $category->id }}" {{ ($profile->supplier_category_id ?? old('supplier_category_id')) == $category->id ? 'selected' : '' }}>
+                                        {{ $category->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <label for="supplier_category_id">Supplier Category <span class="text-danger">*</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <textarea name="address" class="form-control" id="supplier_address" placeholder="Enter Address"
+                              style="height: 80px" required>{{ $profile->address ?? old('address') }}</textarea>
+                    <label for="supplier_address">Company Address <span class="text-danger">*</span></label>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="pincode" class="form-control" id="supplier_pincode"
+                                   placeholder="Enter Pincode" value="{{ $profile->pincode ?? old('pincode') }}" required>
+                            <label for="supplier_pincode">Pincode <span class="text-danger">*</span></label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="phone" class="form-control" id="supplier_phone"
+                                   placeholder="Phone Number" value="{{ $profile->phone ?? $user->phone ?? old('phone') }}" required>
+                            <label for="supplier_phone">Phone Number <span class="text-danger">*</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="city" class="form-control" id="supplier_city"
+                                   placeholder="City" value="{{ $profile->city ?? old('city') }}" required>
+                            <label for="supplier_city">City <span class="text-danger">*</span></label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="time" name="opening_time" class="form-control" id="opening_time"
+                                   value="{{ $profile->opening_time ?? old('opening_time') }}">
+                            <label for="opening_time">Opening Time</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="time" name="closing_time" class="form-control" id="closing_time"
+                                   value="{{ $profile->closing_time ?? old('closing_time') }}">
+                            <label for="closing_time">Closing Time</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Company Logo</label>
+                        <input type="file" name="logo" class="form-control" accept="image/*">
+                        <small class="text-muted">Max size: 2MB</small>
+                        @if($profile && $profile->logo)
+                            <br><small>Current: <a href="{{ asset('storage/'.$profile->logo) }}" target="_blank">View Logo</a></small>
+                        @endif
+                    </div>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <textarea name="description" class="form-control" id="supplier_description" placeholder="Description"
+                              style="height: 100px">{{ $profile->description ?? old('description') }}</textarea>
+                    <label for="supplier_description">Description</label>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save me-2"></i>Update Profile
+                    </button>
+                </div>
+            </form>
+
+            <!-- Company Profile Form -->
+            @elseif($userType === 'company')
+            <form method="POST" action="{{ route('profile.update.company') }}" enctype="multipart/form-data">
+                @csrf
+                @method('PUT')
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <select name="company_type" class="form-select" id="company_type" required>
+                                <option value="">Select Company Type</option>
+                                <option value="other_companies" {{ ($profile->company_type ?? old('company_type')) == 'other_companies' ? 'selected' : '' }}>Other Companies</option>
+                                <option value="contractors" {{ ($profile->company_type ?? old('company_type')) == 'contractors' ? 'selected' : '' }}>Contractors</option>
+                                <option value="builders" {{ ($profile->company_type ?? old('company_type')) == 'builders' ? 'selected' : '' }}>Builders</option>
+                                <option value="valuers" {{ ($profile->company_type ?? old('company_type')) == 'valuers' ? 'selected' : '' }}>Valuers</option>
+                                <option value="designers_planners" {{ ($profile->company_type ?? old('company_type')) == 'designers_planners' ? 'selected' : '' }}>Designers & Planners</option>
+                                <option value="tender" {{ ($profile->company_type ?? old('company_type')) == 'tender' ? 'selected' : '' }}>Tender</option>
+                                <option value="property_dealers" {{ ($profile->company_type ?? old('company_type')) == 'property_dealers' ? 'selected' : '' }}>Property Dealers</option>
+                                <option value="other" {{ ($profile->company_type ?? old('company_type')) == 'other' ? 'selected' : '' }}>Other</option>
+                            </select>
+                            <label for="company_type">Company Type <span class="text-danger">*</span></label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="company_name" class="form-control" id="company_name"
+                                   placeholder="Company Name" value="{{ $profile->company_name ?? $user->name ?? old('company_name') }}" required>
+                            <label for="company_name">Company Name <span class="text-danger">*</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="age_of_company" class="form-control" id="age_of_company"
+                                   placeholder="Age of Company" value="{{ $profile->age_of_company ?? old('age_of_company') }}">
+                            <label for="age_of_company">Age of the Company</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="number" name="number_of_members" class="form-control" id="number_of_members"
+                                   placeholder="Number of Members" value="{{ $profile->number_of_members ?? old('number_of_members') }}">
+                            <label for="number_of_members">Number of Members</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="city" class="form-control" id="company_city"
+                                   placeholder="City" value="{{ $profile->city ?? old('city') }}">
+                            <label for="company_city">City</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="phone" class="form-control" id="company_phone"
+                                   placeholder="Phone Number" value="{{ $profile->mobile ?? $user->phone ?? old('phone') }}" required>
+                            <label for="company_phone">Phone Number <span class="text-danger">*</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <textarea name="address" class="form-control" id="company_address" placeholder="Enter Address"
+                              style="height: 80px" required>{{ $profile->address ?? old('address') }}</textarea>
+                    <label for="company_address">Company Address <span class="text-danger">*</span></label>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save me-2"></i>Update Profile
+                    </button>
+                </div>
+            </form>
+            @endif
         </div>
     </div>
-    @endif
 
     @else
     <div class="alert alert-warning">

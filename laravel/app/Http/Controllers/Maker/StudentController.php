@@ -120,7 +120,7 @@ class StudentController extends Controller
         $logMessage = "Showing student dashboard at " . date('Y-m-d H:i:s') . "\n";
         file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
 
-        return view('maker.employee.dashboard', [
+        return view('dashboard', [
             'student' => $student
         ]);
     }

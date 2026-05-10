@@ -1,6 +1,6 @@
-@extends('hr.layouts.app')
+@extends('layouts.app')
 
-@section('contentheader_title', 'Students Management')
+@section('title', 'Students Management - WorldMakers.in')
 
 @section('main-content')
 
