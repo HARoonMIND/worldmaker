@@ -62,6 +62,18 @@ Route::middleware('auth:student,web')->group(function () {
         return view('maker.admin.dashboard');
     })->name('admin.dashboard')->middleware('check.user.type');
     
+    // Admin Blog Routes
+    Route::prefix('admin/blogs')->name('admin.blogs.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Admin\BlogController::class, 'index'])->name('index');
+        Route::get('/create', [App\Http\Controllers\Admin\BlogController::class, 'create'])->name('create');
+        Route::post('/', [App\Http\Controllers\Admin\BlogController::class, 'store'])->name('store');
+        Route::get('/{blog}/edit', [App\Http\Controllers\Admin\BlogController::class, 'edit'])->name('edit');
+        Route::put('/{blog}', [App\Http\Controllers\Admin\BlogController::class, 'update'])->name('update');
+        Route::delete('/{blog}', [App\Http\Controllers\Admin\BlogController::class, 'destroy'])->name('destroy');
+        Route::post('/{blog}/toggle-featured', [App\Http\Controllers\Admin\BlogController::class, 'toggleFeatured'])->name('toggle-featured');
+        Route::post('/{blog}/toggle-status', [App\Http\Controllers\Admin\BlogController::class, 'toggleStatus'])->name('toggle-status');
+    });
+    
     // Profile route
     Route::get('/profile', function () {
         return view('profile');

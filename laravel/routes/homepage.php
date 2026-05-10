@@ -45,3 +45,9 @@ Route::get('/subscription', function () {
 Route::get('/browse-jobs', [HomepageController::class, 'browseJobs'])->name('jobs.browse');
 
 Route::get('/position/{job}', [HomepageController::class, 'showJobDetail'])->name('home.jobs.show');
+
+// Blog routes
+Route::get('/blog', [App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
+Route::get('/blog/tag/{slug}', [App\Http\Controllers\BlogController::class, 'tag'])->name('blog.tag');
+Route::get('/blog/author/{authorName}', [App\Http\Controllers\BlogController::class, 'author'])->name('blog.author');

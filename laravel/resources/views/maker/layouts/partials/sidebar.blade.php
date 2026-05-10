@@ -108,6 +108,12 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                         <span>User Management</span>
                     </a>
                 </li>
+                <li>
+                    <a href="{{ url('/admin/blogs') }}">
+                        <i class="fa fa-blog"></i>
+                        <span>Blog Management</span>
+                    </a>
+                </li>
             @endif
 
             {{-- Subscription Navigation for All User Types --}}
