@@ -1,8 +1,261 @@
-@extends('maker.layouts.app')
+@extends('layouts.app')
 
-@section('title', 'Suppliers by Category')
+@section('title', 'Suppliers by Category - WorldMakers.in')
 
-@section('main-content')
+@push('styles')
+<style>
+    /* Sidebar styles for frontend layout */
+    .main-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        background: #222d32;
+        min-height: 100vh;
+    }
+    
+    .sidebar {
+        padding-top: 20px;
+    }
+    
+    .sidebar-menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .sidebar-menu > li {
+        position: relative;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .sidebar-menu > li > a {
+        padding: 12px 15px 12px 15px;
+        display: block;
+        color: #b8c7ce;
+        text-decoration: none;
+        border-left: 3px solid transparent;
+    }
+    
+    .sidebar-menu > li > a:hover,
+    .sidebar-menu > li.active > a {
+        color: #fff;
+        background: #1e282c;
+        border-left-color: #3c8dbc;
+    }
+    
+    .sidebar-menu > li > a > i {
+        width: 20px;
+        margin-right: 10px;
+    }
+    
+    .sidebar-menu > li.header {
+        padding: 10px 15px 10px 15px;
+        background: #1a2226;
+        color: #4b646f;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+    
+    /* Supplier card styles */
+    .profile-header {
+        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .profile-header h3 {
+        margin: 0 0 10px 0;
+        font-size: 28px;
+        font-weight: 600;
+    }
+    
+    .profile-header p {
+        margin: 0;
+        opacity: 0.9;
+    }
+    
+    .suppliers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+    
+    .supplier-card {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid #e9ecef;
+    }
+    
+    .supplier-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .supplier-icon-box {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+    }
+    
+    .supplier-icon-box i {
+        color: white;
+        font-size: 24px;
+    }
+    
+    .supplier-name {
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+        margin: 0 0 15px 0;
+    }
+    
+    .supplier-info {
+        margin-bottom: 20px;
+    }
+    
+    .supplier-email {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+    
+    .supplier-hours {
+        display: flex;
+        justify-content: space-around;
+        background: #f8f9fa;
+        padding: 10px;
+        border-radius: 8px;
+    }
+    
+    .time-info {
+        text-align: center;
+        font-size: 13px;
+        color: #666;
+    }
+    
+    .time-info small {
+        display: block;
+        color: #999;
+        margin-top: 2px;
+    }
+    
+    .btn-view-profile {
+        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        display: inline-block;
+        transition: opacity 0.3s ease;
+        font-size: 14px;
+    }
+    
+    .btn-view-profile:hover {
+        color: white;
+        opacity: 0.9;
+        text-decoration: none;
+    }
+    
+    .pagination-wrapper {
+        text-align: center;
+        margin-top: 30px;
+    }
+    
+    /* Mobile sidebar toggle */
+    .mobile-sidebar-toggle {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 10px;
+        z-index: 1000;
+        background: #3c8dbc;
+        color: white;
+        border: none;
+        padding: 10px;
+        border-radius: 5px;
+    }
+    
+    @media (max-width: 767px) {
+        .mobile-sidebar-toggle {
+            display: block;
+        }
+        
+        .main-sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100vh;
+            z-index: 999;
+            transition: left 0.3s ease;
+        }
+        
+        .main-sidebar.show {
+            left: 0;
+        }
+        
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+            display: none;
+        }
+        
+        .sidebar-overlay.show {
+            display: block;
+        }
+        
+        .suppliers-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+@endpush
+
+@section('content')
+    <!-- Mobile Sidebar Toggle -->
+    <button class="mobile-sidebar-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 d-none d-md-block">
+                @include('maker.layouts.partials.sidebar')
+            </div>
+            
+            <!-- Mobile Sidebar -->
+            <div class="main-sidebar d-md-none" id="mobileSidebar">
+                @include('maker.layouts.partials.sidebar')
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
 <div class="container-fluid">
     <!-- Profile Section -->
     <div class="row">
@@ -435,3 +688,31 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 @endsection
+
+@push('scripts')
+<script>
+function toggleSidebar() {
+    const sidebar = document.getElementById('mobileSidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+    
+    sidebar.classList.toggle('show');
+    overlay.classList.toggle('show');
+}
+
+// Close sidebar when clicking outside
+document.addEventListener('click', function(event) {
+    const sidebar = document.getElementById('mobileSidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+    const toggle = document.querySelector('.mobile-sidebar-toggle');
+    
+    if (!sidebar.contains(event.target) && !toggle.contains(event.target) && sidebar.classList.contains('show')) {
+        sidebar.classList.remove('show');
+        overlay.classList.remove('show');
+    }
+});
+</script>
+@endpush
+    
+            </div>
+        </div>
+    </div>

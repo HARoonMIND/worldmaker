@@ -1,6 +1,221 @@
-@extends('maker.layouts.app')
+@extends('layouts.app')
+
+@section('title', 'Job Applications - WorldMakers.in')
+
+@push('styles')
+<style>
+    /* Sidebar styles for frontend layout */
+    .main-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        background: #222d32;
+        min-height: 100vh;
+    }
+    
+    .sidebar {
+        padding-top: 20px;
+    }
+    
+    .sidebar-menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .sidebar-menu > li {
+        position: relative;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .sidebar-menu > li > a {
+        padding: 12px 15px 12px 15px;
+        display: block;
+        color: #b8c7ce;
+        text-decoration: none;
+        border-left: 3px solid transparent;
+    }
+    
+    .sidebar-menu > li > a:hover,
+    .sidebar-menu > li.active > a {
+        color: #fff;
+        background: #1e282c;
+        border-left-color: #3c8dbc;
+    }
+    
+    .sidebar-menu > li > a > i {
+        width: 20px;
+        margin-right: 10px;
+    }
+    
+    .sidebar-menu > li.header {
+        padding: 10px 15px 10px 15px;
+        background: #1a2226;
+        color: #4b646f;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+    
+    /* Card styles for better frontend integration */
+    .card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
+        color: white;
+        border-radius: 10px 10px 0 0 !important;
+        border: none;
+        padding: 20px;
+    }
+    
+    .card-header h4 {
+        margin: 0;
+        font-weight: 600;
+    }
+    
+    .card-header .btn-secondary {
+        background: rgba(255,255,255,0.2);
+        border: 1px solid rgba(255,255,255,0.3);
+        color: white;
+    }
+    
+    .card-header .btn-secondary:hover {
+        background: rgba(255,255,255,0.3);
+        color: white;
+    }
+    
+    .card.bg-light {
+        background: #f8f9fa !important;
+        border: 1px solid #e9ecef;
+    }
+    
+    .card.bg-light h3 {
+        color: #3c8dbc;
+        font-weight: 700;
+    }
+    
+    /* Table styles */
+    .table {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .table thead th {
+        background: #f8f9fa;
+        border-bottom: 2px solid #e9ecef;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .table tbody tr:hover {
+        background: #f8f9fa;
+    }
+    
+    .badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+    
+    .badge.bg-warning {
+        background: #ffc107 !important;
+        color: #212529;
+    }
+    
+    .badge.bg-info {
+        background: #17a2b8 !important;
+    }
+    
+    .badge.bg-success {
+        background: #28a745 !important;
+    }
+    
+    .badge.bg-danger {
+        background: #dc3545 !important;
+    }
+    
+    /* Mobile sidebar toggle */
+    .mobile-sidebar-toggle {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 10px;
+        z-index: 1000;
+        background: #3c8dbc;
+        color: white;
+        border: none;
+        padding: 10px;
+        border-radius: 5px;
+    }
+    
+    @media (max-width: 767px) {
+        .mobile-sidebar-toggle {
+            display: block;
+        }
+        
+        .main-sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100vh;
+            z-index: 999;
+            transition: left 0.3s ease;
+        }
+        
+        .main-sidebar.show {
+            left: 0;
+        }
+        
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+            display: none;
+        }
+        
+        .sidebar-overlay.show {
+            display: block;
+        }
+    }
+</style>
+@endpush
 
 @section('content')
+    <!-- Mobile Sidebar Toggle -->
+    <button class="mobile-sidebar-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 d-none d-md-block">
+                @include('maker.layouts.partials.sidebar')
+            </div>
+            
+            <!-- Mobile Sidebar -->
+            <div class="main-sidebar d-md-none" id="mobileSidebar">
+                @include('maker.layouts.partials.sidebar')
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-12">
@@ -169,6 +384,35 @@
                         @endif
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@push('scripts')
+<script>
+function toggleSidebar() {
+    const sidebar = document.getElementById('mobileSidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+    
+    sidebar.classList.toggle('show');
+    overlay.classList.toggle('show');
+}
+
+// Close sidebar when clicking outside
+document.addEventListener('click', function(event) {
+    const sidebar = document.getElementById('mobileSidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+    const toggle = document.querySelector('.mobile-sidebar-toggle');
+    
+    if (!sidebar.contains(event.target) && !toggle.contains(event.target) && sidebar.classList.contains('show')) {
+        sidebar.classList.remove('show');
+        overlay.classList.remove('show');
+    }
+});
+</script>
+@endpush
+    
             </div>
         </div>
     </div>

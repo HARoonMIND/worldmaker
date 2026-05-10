@@ -64,25 +64,37 @@
     <!-- Why We Are The Best Section -->
     <section class="why-best-section">
         <div class="container">
-            <div class="row align-items-center">
+            <div class="why-best-header text-center">
+                <h4 class="subtitle">One Step Ahead</h4>
+                <h2 class="section-heading">Why We Are The Best</h2>
+                <p>Let's take the first step together and help you win your case.<br>We are here every step of the way.</p>
+            </div>
+            <div class="row">
                 <div class="col-lg-6">
                     <div class="why-best-content">
-                        <h4 class="subtitle">One Step Ahead</h4>
-                        <h2 class="section-heading">Why We Are The Best</h2>
-                        <p>Let's take the first step together and help you win your case.<br>We are here every step of the way.</p>
+                    <div class="col-lg-6">
                         <p class="highlight-text">
-                            <strong>We solved so many problems from this platform. We are providing placement Services for students, and Company listing (like – contractors, valuers, builders, property dealers even, interior designer etc.) And also Semi gov. tenders and materials supplier listing(like – tiles, bricks, cement, sanitary, kitchen acces., fancy lights, Gardening..and so on 28 categories add) and machinery(JCB, Crane etc ) etc in single platform which contains whole things is related to civil engg. sector and all types construction, products, materials, equipments and machinery etc.</strong>
+                            <strong>We solved so many problems from this platform. We are providing placement Services for students, and Company listing (like – contractors, valuers, builders, property dealers even, interior designer etc.) And also Semi gov. tenders and materials supplier listing(like – tiles, bricks, cement, sanitary, kitchen acces., fancy lights, Gardening..and so on 28 categories add) and machinery(JCB, Crane etc ) etc in single platform which contains whole</strong>
                         </p>
+                        <p class="highlight-text">
+                            <strong>things is related to civil engg. sector and all types construction, products, materials, equipments and machinery etc.</strong>
+                        </p>
+                    </div>
+                    <div class="col-lg-6">
                         <p class="highlight-text">
                             <strong>No one is providing all the service all over India which we are giving on Single platform.</strong>
                         </p>
                         <p>We are constantly engaged in hard research work with a dedicated spirit and are working on new possibilities by exploring new requirements, so we are a fast growing company contributing to every field. This is our uniqueness that gives us a different and stronger identity.</p>
                     </div>
+
+
+
+                    </div>
                 </div>
                 <div class="col-lg-6">
-                    <div class="video-container">
-                        <div class="video-wrapper">
-                            <iframe class="youtube-video" src="https://www.youtube.com/embed/1LQjRE_VXwM?controls=1&rel=0&playsinline=0&modestbranding=0&autoplay=0" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title="WorldMakers.in"></iframe>
+                    <div class="video-container h-100">
+                        <div class="video-wrapper h-100">
+                            <iframe class="youtube-video h-100" src="https://www.youtube.com/embed/1LQjRE_VXwM?controls=1&rel=0&playsinline=0&modestbranding=0&autoplay=0" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title="WorldMakers.in"></iframe>
                         </div>
                     </div>
                 </div>
@@ -423,7 +435,7 @@
     </section>
 @endsection
 
-@section('styles')
+@push('styles')
     <style>
         .banner-slider-section {
             margin-bottom: 0;
@@ -510,26 +522,32 @@
         .stat-item h2 { font-size: 48px; font-weight: 700; margin-bottom: 10px; }
         .stat-item p { font-size: 18px; opacity: 0.9; }
         .why-best-section { padding: 80px 0; background: #f8f9fa; }
-        .why-best-content { padding-right: 30px; }
-        .why-best-content .subtitle { color: #00b19e; font-size: 18px; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
-        .why-best-content .section-heading { color: #2c3e50; font-size: 36px; font-weight: 700; margin-bottom: 20px; }
-        .why-best-content p { color: #555; font-size: 16px; line-height: 1.8; margin-bottom: 15px; }
-        .why-best-content .highlight-text { background: #e8f4f8; padding: 15px; border-left: 4px solid #00b19e; border-radius: 5px; margin-bottom: 15px; }
-        .why-best-content .highlight-text strong { color: #2c3e50; }
-        .video-container { position: relative; }
-        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        .video-wrapper .youtube-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .why-best-header { margin-bottom: 40px; }
+        .why-best-header .subtitle { color: #00b19e; font-size: 18px; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .why-best-header .section-heading { color: #2c3e50; font-size: 36px; font-weight: 700; margin-bottom: 20px; }
+        .why-best-header p { color: #555; font-size: 16px; line-height: 1.8; }
+        .why-best-content { padding: 0 15px; }
+        .why-best-content p { color: #555; font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
+        .why-best-content .highlight-text { background: #e8f4f8; padding: 12px; border-left: 4px solid #00b19e; border-radius: 5px; margin-bottom: 12px; }
+        .why-best-content .highlight-text strong { color: #2c3e50; font-size: 14px; }
+        .video-container { position: relative; min-height: 400px; }
+        .video-wrapper { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .video-wrapper .youtube-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; object-fit: cover; }
+        iframe {
+            width: 100%;
+            height:100%;
+        }
         @media (max-width: 768px) {
             .hero-section h1 { font-size: 32px; }
             .hero-section p { font-size: 16px; }
             .section-title h2 { font-size: 28px; }
             .stat-item h2 { font-size: 36px; }
-            .why-best-content { padding-right: 0; margin-bottom: 30px; }
-            .why-best-content .section-heading { font-size: 28px; }
-            .why-best-content .subtitle { font-size: 16px; }
+            .why-best-header .section-heading { font-size: 28px; }
+            .why-best-header .subtitle { font-size: 16px; }
+            .why-best-content { padding: 0; margin-bottom: 20px; }
         }
     </style>
-@endsection
+@endpush
 
 @push('scripts')
     <script>
