@@ -18,6 +18,7 @@
                 <h5>Quick Links</h5>
                 <ul>
                     <li><a href="{{ url('/about') }}"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>About Us</a></li>
+                    <li><a href="{{ route('blog.index') }}"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Blog</a></li>
                     <li><a href="{{ url('/contact') }}"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Contact Us</a></li>
                     <li><a href="{{ route('privacy') }}"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Privacy Policy</a></li>
                     <li><a href="{{ route('terms') }}"><i class="fas fa-chevron-right me-2" style="font-size: 12px;"></i>Terms of Use</a></li>
