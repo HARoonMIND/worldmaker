@@ -69,24 +69,55 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                 </a>
             </li>
 
-            {{-- Subscription Info for Supplier and Company Users --}}
-            @if($user && ($user->type == 'supplier' || $user->type == 'company'))
+            {{-- Subscription Navigation for All User Types --}}
+            @if($user)
                 <li class="header">SUBSCRIPTION</li>
+                <li>
+                    <a href="{{ url('/subscription') }}">
+                        <i class="fa fa-star"></i>
+                        <span>Subscription Plans</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url('/subscription/my-plan') }}">
+                        <i class="fa fa-credit-card"></i>
+                        <span>My Subscription</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url('/subscription/billing') }}">
+                        <i class="fa fa-file-invoice"></i>
+                        <span>Billing History</span>
+                    </a>
+                </li>
+                
+                {{-- Subscription Info for Supplier and Company Users --}}
+                @if($user->type == 'supplier' || $user->type == 'company')
                 <li style="pointer-events: none;">
                     <a href="#">
                         <span>
-                            <small><strong>Plan:</strong> {{ $latestOrder ? $latestOrder->plan_name : 'FREE' }}</small><br>
+                            <small><strong>Current Plan:</strong> {{ $latestOrder ? $latestOrder->plan_name : 'FREE' }}</small><br>
                             <small><strong>Jobs Left:</strong> {{ $jobsRemaining }}/{{ $jobLimit }}</small>
                         </span>
                     </a>
                 </li>
-                <li>
-                    <a href="{{ url('/subscription') }}">
-                        <i class="fa fa-star"></i>
-                        <span>Upgrade Plan</span>
+                @endif
+                
+                {{-- Student Subscription Info --}}
+                @if($user->type == 'student')
+                <li style="pointer-events: none;">
+                    <a href="#">
+                        <span>
+                            <small><strong>Current Plan:</strong> {{ $latestOrder ? $latestOrder->plan_name : 'FREE' }}</small><br>
+                            <small><strong>Applications:</strong> Unlimited</small>
+                        </span>
                     </a>
                 </li>
-                
+                @endif
+            @endif
+
+            {{-- Jobs Section for Supplier and Company Users --}}
+            @if($user && ($user->type == 'supplier' || $user->type == 'company'))
                 <li class="header">JOBS</li>
                 <li <?php if (strpos(Request::url(), '/jobs') !== false && strpos(Request::url(), '/my-jobs') === false): ?> class="active" <?php endif; ?>>
                     <a href="{{ url('/jobs') }}">

@@ -67,4 +67,8 @@ Route::middleware('auth:student,web')->group(function () {
     Route::put('/profile/update/student', [App\Http\Controllers\ProfileController::class, 'updateStudent'])->name('profile.update.student');
     Route::put('/profile/update/supplier', [App\Http\Controllers\ProfileController::class, 'updateSupplier'])->name('profile.update.supplier');
     Route::put('/profile/update/company', [App\Http\Controllers\ProfileController::class, 'updateCompany'])->name('profile.update.company');
+    
+    // Subscription routes
+    Route::get('/subscription/my-plan', [App\Http\Controllers\SubscriptionController::class, 'myPlan'])->name('subscription.my-plan');
+    Route::get('/subscription/billing', [App\Http\Controllers\SubscriptionController::class, 'billing'])->name('subscription.billing');
 });
