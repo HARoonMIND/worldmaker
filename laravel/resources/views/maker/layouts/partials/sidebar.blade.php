@@ -5,10 +5,18 @@ $employeeController = new \App\Http\Controllers\Maker\StudentController();
 $user = null;
 if (Auth::guard('student')->check()) {
     $user = Auth::guard('student')->user();
-
+} elseif (Auth::guard('web')->check()) {
+    $user = Auth::guard('web')->user();
+} elseif (Auth::guard('main')->check()) {
+    $user = Auth::guard('main')->user();
+} elseif (Auth::guard('supplier')->check()) {
+    $user = Auth::guard('supplier')->user();
 } elseif (Auth::check()) {
     $user = Auth::user();
 }
+
+// Simple debug output
+{{-- Debug: User Type = {{ $userType ?? 'null' }} --}}
 
 // Get subscription info for sidebar
 $userType = $user ? $user->type : 'student';
@@ -43,7 +51,7 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
         <ul class="sidebar-menu">
             <li <?php if (strpos(Request::url(), '/dashboard') !== false || strpos(Request::url(), '/supplier-dashboard') !== false || strpos(Request::url(), '/company-dashboard') !== false): ?> class="active" <?php endif; ?>>
                 <a href="{{ $user && $user->type == 'supplier' ? url('/supplier-dashboard') : ($user && $user->type == 'company' ? url('/company-dashboard') : url('/dashboard')) }}">
-                    <i class="fa fa-dashboard"></i>
+                    <i class="fa fa-tachometer"></i>
                     <span>Dashboard</span>
                 </a>
             </li>
@@ -70,11 +78,12 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
             </li>
 
             {{-- Admin Navigation --}}
+            {{-- Debug: User Type = {{ $userType ?? 'null' }}, Is Admin = {{ ($user && $user->type == 'admin') ? 'YES' : 'NO' }} --}}
             @if($user && $user->type == 'admin')
                 <li class="header">ADMIN PANEL</li>
                 <li <?php if (strpos(Request::url(), '/admin-dashboard') !== false): ?> class="active" <?php endif; ?>>
                     <a href="{{ url('/admin-dashboard') }}">
-                        <i class="fa fa-tachometer-alt"></i>
+                        <i class="fa fa-user-graduate"></i>
                         <span>Admin Dashboard</span>
                     </a>
                 </li>
@@ -104,13 +113,13 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                 </li>
                 <li>
                     <a href="{{ url('/admin/users') }}">
-                        <i class="fa fa-users-cog"></i>
+                        <i class="fa fa-users"></i>
                         <span>User Management</span>
                     </a>
                 </li>
                 <li>
                     <a href="{{ url('/admin/blogs') }}">
-                        <i class="fa fa-blog"></i>
+                        <i class="fa fa-newspaper-o"></i>
                         <span>Blog Management</span>
                     </a>
                 </li>
@@ -133,7 +142,7 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                 </li>
                 <li>
                     <a href="{{ url('/subscription/billing') }}">
-                        <i class="fa fa-file-invoice"></i>
+                        <i class="fa fa-credit-card"></i>
                         <span>Billing History</span>
                     </a>
                 </li>

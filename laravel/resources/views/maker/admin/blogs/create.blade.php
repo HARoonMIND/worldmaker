@@ -48,7 +48,7 @@
                     <h3 class="card-title">Create New Blog Post</h3>
                     <div class="card-tools">
                         <a href="{{ route('admin.blogs.index') }}" class="btn btn-default btn-sm">
-                            <i class="fas fa-arrow-left"></i> Back to List
+                            <i class="fa fa-arrow-left"></i> Back to List
                         </a>
                     </div>
                 </div>
@@ -165,10 +165,10 @@
                     </div>
                     <div class="card-footer">
                         <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-save"></i> Create Post
+                            <i class="fa fa-save"></i> Create Post
                         </button>
                         <a href="{{ route('admin.blogs.index') }}" class="btn btn-default">
-                            <i class="fas fa-times"></i> Cancel
+                            <i class="fa fa-times"></i> Cancel
                         </a>
                     </div>
                 </form>

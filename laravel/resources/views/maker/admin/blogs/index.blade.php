@@ -41,7 +41,7 @@
                     <h3 class="card-title">Blog Posts Management</h3>
                     <div class="card-tools">
                         <a href="{{ route('admin.blogs.create') }}" class="btn btn-primary btn-sm">
-                            <i class="fas fa-plus"></i> Add New Post
+                            <i class="fa fa-plus"></i> Add New Post
                         </a>
                     </div>
                 </div>
@@ -73,7 +73,7 @@
                             </div>
                             <div class="col-md-2">
                                 <button type="submit" class="btn btn-default btn-sm btn-block">
-                                    <i class="fas fa-search"></i> Filter
+                                    <i class="fa fa-search"></i> Filter
                                 </button>
                             </div>
                         </div>
@@ -105,12 +105,12 @@
                                                  alt="{{ $blog->title }}" style="width: 50px; height: 50px; object-fit: cover;">
                                         @else
                                             <div style="width: 50px; height: 50px; background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
-                                                <i class="fas fa-image text-muted"></i>
+                                                <i class="fa fa-image text-muted"></i>
                                             </div>
                                         @endif
                                     </td>
                                     <td>
-                                        <strong>{{ Str::limit($blog->title, 50) }}</strong>
+                                        <strong>{{ \Illuminate\Support\Str::limit($blog->title, 50) }}</strong>
                                         @if($blog->tags->count() > 0)
                                             <br>
                                             <small>
@@ -141,18 +141,18 @@
                                         <div class="btn-group">
                                             <a href="{{ route('admin.blogs.edit', $blog) }}" 
                                                class="btn btn-sm btn-info" title="Edit">
-                                                <i class="fas fa-edit"></i>
+                                                <i class="fa fa-edit"></i>
                                             </a>
                                             <form action="{{ route('admin.blogs.toggle-status', $blog) }}" method="POST" style="display: inline;">
                                                 @csrf
                                                 <button type="submit" class="btn btn-sm btn-warning" title="Toggle Status">
-                                                    <i class="fas fa-exchange-alt"></i>
+                                                    <i class="fa fa-exchange"></i>
                                                 </button>
                                             </form>
                                             <form action="{{ route('admin.blogs.toggle-featured', $blog) }}" method="POST" style="display: inline;">
                                                 @csrf
                                                 <button type="submit" class="btn btn-sm btn-{{ $blog->is_featured ? 'secondary' : 'primary' }}" title="Toggle Featured">
-                                                    <i class="fas fa-star"></i>
+                                                    <i class="fa fa-star"></i>
                                                 </button>
                                             </form>
                                             <form action="{{ route('admin.blogs.destroy', $blog) }}" method="POST" style="display: inline;">
@@ -160,7 +160,7 @@
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-danger" 
                                                         onclick="return confirm('Are you sure you want to delete this post?')" title="Delete">
-                                                    <i class="fas fa-trash"></i>
+                                                    <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
                                         </div>
