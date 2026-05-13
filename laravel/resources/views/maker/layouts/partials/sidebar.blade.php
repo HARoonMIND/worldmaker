@@ -76,6 +76,11 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                     <i class="fa fa-industry"></i> <span>Companies</span>
                 </a>
             </li>
+            <li>
+                <a href="{{ url('/blog') }}">
+                    <i class="fa fa-newspaper-o"></i> <span>Blog</span>
+                </a>
+            </li>
 
             {{-- Admin Navigation --}}
             {{-- Debug: User Type = {{ $userType ?? 'null' }}, Is Admin = {{ ($user && $user->type == 'admin') ? 'YES' : 'NO' }} --}}

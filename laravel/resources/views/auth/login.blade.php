@@ -168,6 +168,47 @@
         .password-toggle-icon:hover {
             color: #368ba2;
         }
+        @media (max-width: 768px) {
+            .login-card {
+                flex-direction: column;
+                min-height: auto;
+            }
+            .welcome-section {
+                display: none;
+            }
+            .login-section {
+                padding: 40px 30px;
+            }
+            .login-header h2 {
+                font-size: 24px;
+            }
+            .login-header p {
+                font-size: 14px;
+            }
+            .form-footer {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+        @media (max-width: 480px) {
+            .welcome-section {
+                padding: 30px 20px;
+            }
+            .login-section {
+                padding: 30px 20px;
+            }
+            .welcome-content h1 {
+                font-size: 20px;
+            }
+            .login-header h2 {
+                font-size: 20px;
+            }
+            .btn-login {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
     </style>
 </head>
 <body>
