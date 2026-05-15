@@ -578,6 +578,10 @@
 
     /* Responsive */
     @media (max-width: 768px) {
+        .top-header {
+            display: none !important;
+        }
+
         .hero-section h1 {
             font-size: 32px;
         }

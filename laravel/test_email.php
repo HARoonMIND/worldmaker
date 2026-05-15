@@ -17,6 +17,10 @@
 
 require __DIR__ . '/vendor/autoload.php';
 
+// Load environment variables
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+$dotenv->load();
+
 $app = require_once __DIR__ . '/bootstrap/app.php';
 $kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
 $kernel->bootstrap();
@@ -101,11 +105,52 @@ try {
     echo "MAIL_FROM_ADDRESS: " . env('MAIL_FROM_ADDRESS') . "\n";
     echo "MAIL_FROM_NAME: " . env('MAIL_FROM_NAME') . "\n";
     echo "========================================\n";
-    exit(0);
+  //  exit(0);
 
 } catch (Exception $e) {
     echo "\n✗ FAILED: " . $e->getMessage() . "\n";
     echo "\nStack trace:\n";
     echo $e->getTraceAsString() . "\n";
-    exit(1);
+    echo "\n========================================\n";
+    echo "Email Configuration:\n";
+    echo "========================================\n";
+    echo "MAIL_MAILER: " . env('MAIL_MAILER') . "\n";
+    echo "MAIL_HOST: " . env('MAIL_HOST') . "\n";
+    echo "MAIL_PORT: " . env('MAIL_PORT') . "\n";
+    echo "MAIL_USERNAME: " . env('MAIL_USERNAME') . "\n";
+    echo "MAIL_PASSWORD: " . (env('MAIL_PASSWORD') ? '***SET***' : 'NOT SET') . "\n";
+    echo "MAIL_ENCRYPTION: " . env('MAIL_ENCRYPTION') . "\n";
+    echo "MAIL_FROM_ADDRESS: " . env('MAIL_FROM_ADDRESS') . "\n";
+    echo "MAIL_FROM_NAME: " . env('MAIL_FROM_NAME') . "\n";
+    echo "========================================\n";
+  //  exit(1);
+}
+
+
+// Simple PHP Mail Test Script
+
+$to = "haroonmind@gmail.com"; // Change to your test email
+$subject = "Test Email from PHP Mail Function";
+$message = "
+<html>
+<head>
+    <title>PHP Mail Test</title>
+</head>
+<body>
+    <h2>Email Test Successful</h2>
+    <p>This email was sent using PHP mail() function.</p>
+</body>
+</html>
+";
+
+// Email headers
+$headers = "MIME-Version: 1.0" . "\r\n";
+$headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
+$headers .= "From: no-reply@next.cationd.com" . "\r\n";
+
+// Send mail
+if (mail($to, $subject, $message, $headers)) {
+    echo "Email sent successfully.";
+} else {
+    echo "Email sending failed.";
 }

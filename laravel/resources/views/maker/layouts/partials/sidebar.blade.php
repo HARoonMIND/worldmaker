@@ -16,7 +16,7 @@ if (Auth::guard('student')->check()) {
 }
 
 // Simple debug output
-{{-- Debug: User Type = {{ $userType ?? 'null' }} --}}
+
 
 // Get subscription info for sidebar
 $userType = $user ? $user->type : 'student';
@@ -46,8 +46,32 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
 }
 
 ?>
+<style>
+    @media only screen and (max-width: 767px) {
+
+        aside.main-sidebar {
+            transition: unset;
+            transform: unset;
+            position: relative !important;
+            left: 0;
+            width: unset;
+        }
+
+        aside.main-sidebar section.sidebar{
+            padding-top: 0;
+        }
+
+
+
+
+
+
+    }
+</style>
+
 <aside class="main-sidebar">
     <section class="sidebar">
+        <span class="close-btn"><i class="fa fa-times"></i></span>
         <ul class="sidebar-menu">
             <li <?php if (strpos(Request::url(), '/dashboard') !== false || strpos(Request::url(), '/supplier-dashboard') !== false || strpos(Request::url(), '/company-dashboard') !== false): ?> class="active" <?php endif; ?>>
                 <a href="{{ $user && $user->type == 'supplier' ? url('/supplier-dashboard') : ($user && $user->type == 'company' ? url('/company-dashboard') : url('/dashboard')) }}">

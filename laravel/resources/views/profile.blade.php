@@ -3,6 +3,7 @@
 @section('title', 'My Profile - WorldMakers.in')
 
 @push('styles')
+<link href="{{ asset('la-assets/css/responsive.css?v=22') }}" rel="stylesheet" type="text/css"/>
 <style>
     /* Sidebar styles for frontend layout */
     .main-sidebar {
@@ -121,18 +122,19 @@
     .bg-green { background: #00a65a !important; color: #fff !important; }
     .bg-yellow { background: #f39c12 !important; color: #fff !important; }
     .bg-red { background: #dd4b39 !important; color: #fff !important; }
-    
+    /* z-index: 99999999;*/
     /* Mobile sidebar toggle */
-    .mobile-sidebar-toggle {
+    .mobile-sidebar-toggle
+    {
         display: none;
         position: fixed;
-        top: 70px;
-        left: 10px;
-        z-index: 1000;
+        top: 85px;
+        right: 10px;
+        z-index: 99999999;
         background: #3c8dbc;
         color: white;
         border: none;
-        padding: 10px;
+        padding: 5px 16px;
         border-radius: 5px;
     }
     
@@ -147,7 +149,7 @@
             left: -250px;
             width: 250px;
             height: 100vh;
-            z-index: 999;
+            z-index: 9999999;
             transition: left 0.3s ease;
         }
         
@@ -162,7 +164,7 @@
             width: 100%;
             height: 100%;
             background: rgba(0,0,0,0.5);
-            z-index: 998;
+            z-index: 9999;
             display: none;
         }
         

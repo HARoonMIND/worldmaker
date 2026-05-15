@@ -6,8 +6,6 @@
     <link href="{{ asset('la-assets/css/bootstrap.css') }}" rel="stylesheet" type="text/css"/>
     <link href="{{ asset('la-assets/css/hrcss.css') }}" rel="stylesheet" type="text/css"/>
 
-    <link href="{{ asset('la-assets/css/responsive.css?v=20') }}" rel="stylesheet" type="text/css"/>
-
     <link href="{{ asset('la-assets/css/font-awesome.min.css') }}" rel="stylesheet" type="text/css"/>
     <!--<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" type="text/css" />-->
     <link href="{{ asset('la-assets/css/ionicons.min.css') }}" rel="stylesheet" type="text/css"/>
@@ -21,6 +19,7 @@
     -->
     <link href="{{ asset('la-assets/css/skins/skin-blue.css') }}" rel="stylesheet"
           type="text/css"/>
+    <link href="{{ asset('la-assets/css/responsive.css?v=21') }}" rel="stylesheet" type="text/css"/>
     <!-- iCheck -->
     <link href="{{ asset('la-assets/plugins/iCheck/square/blue.css') }}" rel="stylesheet" type="text/css"/>
 

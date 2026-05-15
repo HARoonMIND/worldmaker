@@ -25,3 +25,26 @@
       fixed layout. -->
 
 @stack('scripts')
+
+<script>
+$(document).ready(function() {
+    // Mobile sidebar toggle
+    $('.toggle').on('click', function(e) {
+        e.preventDefault();
+        $('.main-sidebar').toggleClass('active');
+    });
+
+    // Close sidebar when clicking close button
+    $('.close-btn').on('click', function(e) {
+        e.preventDefault();
+        $('.main-sidebar').removeClass('active');
+    });
+
+    // Close sidebar when clicking outside on mobile
+    $('.content-wrapper').on('click', function() {
+        if ($(window).width() <= 767) {
+            $('.main-sidebar').removeClass('active');
+        }
+    });
+});
+</script>

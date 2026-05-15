@@ -1,11 +1,9 @@
-@extends("maker.layouts.app")
+@extends("layouts.app")
 
-@section("contentheader_title")
-    {{ $category->name ?? 'Companies' }}
-@endsection
+@section('title', ($category->name ?? 'Companies') . ' - WorldMakers.in')
 
-@section("main-content")
-<div class="container-fluid">
+@section("content")
+<div class="company-category-page">
     <!-- Profile Section -->
     <div class="row">
         <div class="col-md-12">
@@ -51,17 +49,17 @@
         </div>
     @endif
 
-    <a href="{{ url('/dashboard') }}" class="btn btn-default back-btn">
-        <i class="fa fa-arrow-left"></i> Back to Dashboard
+    <a href="{{ url('/companies') }}" class="btn btn-default back-btn">
+        <i class="fa fa-arrow-left"></i> Back to Companies
     </a>
 </div>
 
 <style>
     .profile-header {
-        background: linear-gradient(135deg, #74b0c1 0%, #5a8fa3 100%);
+        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
         color: white;
-        padding: 30px;
-        border-radius: 10px;
+        padding: 70px 30px;
+        border-radius: 0;
         margin-bottom: 0;
         text-align: center;
     }
@@ -78,11 +76,27 @@
         font-weight: 400;
     }
 
+    .company-category-page {
+        background: #f8f9fa;
+        padding-bottom: 60px;
+        margin-top: -1.5rem;
+    }
+
+    .company-category-page > .companies-grid,
+    .company-category-page > .alert,
+    .company-category-page > .pagination-wrapper {
+        max-width: 1140px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
     .companies-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
         gap: 20px;
-        margin: 20px 0 30px 0;
+        margin-top: 40px;
+        margin-bottom: 30px;
+        padding: 0 15px;
     }
 
     .company-card {
@@ -105,12 +119,12 @@
 
     .company-card:hover {
         transform: translateY(-5px);
-        border-color: #74b0c1;
-        box-shadow: 0 4px 16px rgba(116, 176, 193, 0.2);
+        border-color: #00b19e;
+        box-shadow: 0 4px 16px rgba(0, 177, 158, 0.2);
     }
 
     .company-card:hover .company-icon-box {
-        background: linear-gradient(135deg, #74b0c1 0%, #5a8fa3 100%);
+        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
     }
 
     .company-icon-box {
@@ -121,7 +135,7 @@
         align-items: center;
         justify-content: center;
         margin-bottom: 15px;
-        background: #f5f5f5;
+        background: rgba(54, 139, 162, 0.1);
         transition: all 0.3s ease;
     }
 
@@ -144,7 +158,7 @@
     }
 
     .company-email {
-        color: #5a8fa3;
+        color: #368ba2;
         font-size: 11px;
         margin: 0;
         word-break: break-word;
@@ -153,7 +167,7 @@
     .btn-view-profile {
         display: inline-block;
         padding: 8px 16px;
-        background: #74b0c1;
+        background: #368ba2;
         color: white;
         border-radius: 4px;
         text-decoration: none;
@@ -165,7 +179,7 @@
     }
 
     .btn-view-profile:hover {
-        background: #5a8fa3;
+        background: #00b19e;
         color: white;
         text-decoration: none;
     }
@@ -179,11 +193,13 @@
         border-radius: 4px;
         text-decoration: none;
         transition: all 0.3s ease;
+        display: inline-block;
+        margin-left: calc((100% - 1140px) / 2 + 15px);
     }
 
     .back-btn:hover {
-        border-color: #74b0c1;
-        color: #74b0c1;
+        border-color: #00b19e;
+        color: #00b19e;
     }
 
     .pagination-wrapper {
@@ -211,6 +227,10 @@
 
         .company-card {
             min-height: 250px;
+        }
+
+        .back-btn {
+            margin-left: 15px;
         }
     }
 
@@ -250,8 +270,8 @@
         display: block;
     }
 
-    .modal-header {
-        background: linear-gradient(135deg, #74b0c1 0%, #5a8fa3 100%);
+    .company-modal .modal-header {
+        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
         color: white;
         padding: 20px;
         display: flex;
@@ -260,7 +280,7 @@
         border-radius: 8px 8px 0 0;
     }
 
-    .modal-header h2 {
+    .company-modal .modal-header h2 {
         margin: 0;
         font-size: 20px;
     }

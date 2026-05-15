@@ -6,7 +6,7 @@
 <style>
     /* Companies Page Styles */
     .hero-section {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
         color: white;
         padding: 80px 0 60px;
         position: relative;
@@ -81,13 +81,13 @@
 
         .dashboard-card:hover {
             transform: translateY(-5px);
-            border-color: #74b0c1;
-            box-shadow: 0 4px 16px rgba(116, 176, 193, 0.2);
+            border-color: #00b19e;
+            box-shadow: 0 4px 16px rgba(0, 177, 158, 0.2);
             text-decoration: none;
         }
 
         .dashboard-card:hover .icon-box {
-            background: linear-gradient(135deg, #74b0c1 0%, #5a8fa3 100%);
+            background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
         }
 
         .dashboard-card:hover .icon-box i {
@@ -102,12 +102,12 @@
             align-items: center;
             justify-content: center;
             margin-bottom: 15px;
-            background: #f5f5f5;
+            background: rgba(54, 139, 162, 0.1);
             transition: all 0.3s ease;
         }
 
         .icon-box i {
-            color: #5a8fa3;
+            color: #368ba2;
             transition: color 0.3s ease;
             font-size: 2rem;
         }
@@ -192,10 +192,22 @@
 
                     <div class="row text-center">
                         @foreach($categories as $index => $category)
+                            @php
+                                $icons = [
+                                    'Contractors' => 'fa-hard-hat',
+                                    'Builders' => 'fa-building',
+                                    'Valuers' => 'fa-calculator',
+                                    'Designers & Planners' => 'fa-drafting-compass',
+                                    'Tender' => 'fa-file-contract',
+                                    'Property Dealers' => 'fa-house-user',
+                                    'Other' => 'fa-briefcase',
+                                ];
+                                $iconClass = $icons[$category->name] ?? 'fa-building';
+                            @endphp
                             <div class="col-md-2 col-sm-4 col-xs-6">
                                 <a href="{{ url('/companies/category/' . $category->id) }}" class="dashboard-card">
                                     <div class="icon-box">
-                                        <i class="bi {{ $category->icon }}" style="font-size: 3rem;"></i>
+                                        <i class="fas {{ $iconClass }}"></i>
                                     </div>
                                     <p>{{ $category->name }}</p>
                                 </a>
