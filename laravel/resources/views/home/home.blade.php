@@ -64,37 +64,36 @@
     <!-- Why We Are The Best Section -->
     <section class="why-best-section">
         <div class="container">
-            <div class="why-best-header text-center">
-                <h4 class="subtitle">One Step Ahead</h4>
-                <h2 class="section-heading">Why We Are The Best</h2>
-                <p>Let's take the first step together and help you win your case.<br>We are here every step of the way.</p>
-            </div>
-            <div class="row">
+            <div class="row align-items-start">
                 <div class="col-lg-6">
+                    <div class="why-best-header">
+                        <h4 class="subtitle">One Step Ahead</h4>
+                        <h2 class="section-heading">Why We Are The Best</h2>
+                        <p>Let's take the first step together and help you win your case.<br>We are here every step of the way.</p>
+                    </div>
                     <div class="why-best-content">
-                    <div class="col-lg-6">
-                        <p class="highlight-text">
-                            <strong>We solved so many problems from this platform. We are providing placement Services for students, and Company listing (like – contractors, valuers, builders, property dealers even, interior designer etc.) And also Semi gov. tenders and materials supplier listing(like – tiles, bricks, cement, sanitary, kitchen acces., fancy lights, Gardening..and so on 28 categories add) and machinery(JCB, Crane etc ) etc in single platform which contains whole</strong>
-                        </p>
-                        <p class="highlight-text">
-                            <strong>things is related to civil engg. sector and all types construction, products, materials, equipments and machinery etc.</strong>
-                        </p>
-                    </div>
-                    <div class="col-lg-6">
-                        <p class="highlight-text">
-                            <strong>No one is providing all the service all over India which we are giving on Single platform.</strong>
-                        </p>
-                        <p>We are constantly engaged in hard research work with a dedicated spirit and are working on new possibilities by exploring new requirements, so we are a fast growing company contributing to every field. This is our uniqueness that gives us a different and stronger identity.</p>
-                    </div>
-
-
-
+                        <div class="why-best-text-grid">
+                            <div class="why-best-text-col">
+                                <p class="highlight-text">
+                                    <strong>We solved so many problems from this platform. We are providing placement Services for students, and Company listing (like – contractors, valuers, builders, property dealers even, interior designer etc.) And also Semi gov. tenders and materials supplier listing(like – tiles, bricks, cement, sanitary, kitchen acces., fancy lights, Gardening..and so on 28 categories add) and machinery(JCB, Crane etc ) etc in single platform which contains whole</strong>
+                                </p>
+                            </div>
+                            <div class="why-best-text-col">
+                                <p class="highlight-text">
+                                    <strong>things is related to civil engg. sector and all types construction, products, materials, equipments and machinery etc.</strong>
+                                </p>
+                                <p class="highlight-text">
+                                    <strong>No one is providing all the service all over India which we are giving on Single platform.</strong>
+                                </p>
+                                <p>We are constantly engaged in hard research work with a dedicated spirit and are working on new possibilities by exploring new requirements, so we are a fast growing company contributing to every field. This is our uniqueness that gives us a different and stronger identity.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="col-lg-6">
-                    <div class="video-container h-100">
-                        <div class="video-wrapper h-100">
-                            <iframe class="youtube-video h-100" src="https://www.youtube.com/embed/1LQjRE_VXwM?controls=1&rel=0&playsinline=0&modestbranding=0&autoplay=0" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title="WorldMakers.in"></iframe>
+                    <div class="video-container">
+                        <div class="video-wrapper">
+                            <iframe class="youtube-video" src="https://www.youtube.com/embed/1LQjRE_VXwM?controls=1&rel=0&playsinline=0&modestbranding=0&autoplay=0" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title="WorldMakers.in"></iframe>
                         </div>
                     </div>
                 </div>
@@ -151,7 +150,7 @@
                             </div>
                             <h3>{{ $category->title }}</h3>
                             <p>{{ $category->description }}</p>
-                            <a href="{{ isset($category->link_url) ? $category->link_url : '#' }}" class="btn">View Jobs</a>
+                            <a href="{{ route('jobs.browse', ['search' => '', 'location' => '', 'category' => [$category->id]]) }}" class="btn">View Jobs</a>
                         </div>
                     </div>
                 @empty
@@ -196,7 +195,7 @@
     <section class="featured-jobs">
         <div class="container">
             <div class="section-title">
-                <h2>{{ isset($featuredJobsContent['title']) ? $featuredJobsContent['title'] : 'Featured Job Openings' }}</h2>
+                <h2>Job Openings</h2>
                 <p>{{ isset($featuredJobsContent['subtitle']) ? $featuredJobsContent['subtitle'] : 'Latest opportunities from top employers' }}</p>
             </div>
             <div class="row">
@@ -234,7 +233,14 @@
                                 </div>
                                 
                                 <div class="job-description">
-                                    <p>{{ \Illuminate\Support\Str::limit(strip_tags($job->description ?? ''), 100) }}</p>
+                                    @php
+                                        $shortDescription = html_entity_decode(strip_tags($job->description ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                                        $shortDescription = preg_replace('/https?:\/\/\S+|www\.\S+/i', '', $shortDescription);
+                                        $shortDescription = preg_replace('/\?{2,}/', '', $shortDescription);
+                                        $shortDescription = preg_replace('/[^\p{L}\p{N}\p{P}\p{Z}\x{1F300}-\x{1FAFF}]/u', '', $shortDescription);
+                                        $shortDescription = preg_replace('/\s+/', ' ', trim($shortDescription));
+                                    @endphp
+                                    <p>{{ \Illuminate\Support\Str::limit($shortDescription, 100) }}</p>
                                 </div>
                                 
                                 <div class="job-footer">
@@ -323,6 +329,41 @@
         </div>
     </section>
 
+    <!-- Explore Section -->
+    <section class="explore-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5">
+                    <div class="explore-content">
+                        <p>360 Legal Solutions</p>
+                        <h2>Explore What We<br>Are Doing Better</h2>
+                        <a href="{{ url('/register/student') }}" class="explore-btn">Register With Us <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="explore-card-grid">
+                        <div class="explore-card">
+                            <h3>Students</h3>
+                            <p>Apply - 10+2, B.tech, B.Arch, D.Arch, Polytechnic , ITI , Other Graduates</p>
+                        </div>
+                        <div class="explore-card">
+                            <h3>Companies</h3>
+                            <p>Apply - Contractors, Builders, Valuer, Designer&planner, tender, property dealer , other companies</p>
+                        </div>
+                        <div class="explore-card">
+                            <h3>Suppliers</h3>
+                            <p>Apply- Tiles/Marble, Machinery, Cement, Electric Fitting, Sanitary, Shuttering, Kitchen Accs., Furnitures, Carpets/Foam, Glass Accs, Iron/Steel, Door/Windows, Security Accessories & other Building Materials etc.</p>
+                        </div>
+                        <div class="explore-card">
+                            <h3>Our Verification</h3>
+                            <p>We are verifying every company, students and suppliers with our best processes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Subscription Modal -->
     <div class="modal fade" id="subscriptionModal" tabindex="-1" aria-labelledby="subscriptionModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -396,28 +437,32 @@
     <!-- Stats Section -->
     <section class="stats-section">
         <div class="container">
-            <div class="row">
-                @forelse($stats ?? [] as $stat)
-                    <div class="col-md-6 col-6">
+            <div class="stats-card">
+                <div class="row g-0">
+                    <div class="col-md-4">
                         <div class="stat-item">
-                            <h2>{{ $stat->number }}</h2>
-                            <p>{{ $stat->title }}</p>
+                            <h2>196+</h2>
+                            <p>Students Placement</p>
                         </div>
                     </div>
-                @empty
-                    <div class="col-md-6 col-6">
+                    <div class="col-md-4">
                         <div class="stat-item">
-                            <h2>5000+</h2>
-                            <p>Students Placed</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-6">
-                        <div class="stat-item">
-                            <h2>1000+</h2>
+                            <h2>396+</h2>
                             <p>Companies</p>
                         </div>
                     </div>
-                @endforelse
+                    <div class="col-md-4">
+                        <div class="stat-item">
+                            <h2>1,146+</h2>
+                            <p>Suppliers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-cta">
+                <h2>We Will Assist You In Any Issue And<br>Conflict</h2>
+                <p>If you have any questions or quarries feel free to contact us by telephone or email.</p>
+                <a href="{{ url('/contact') }}" class="contact-cta-btn">Contact Us <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -497,42 +542,101 @@
         .category-card .btn { background: transparent; border: 2px solid #368ba2; color: #368ba2; padding: 8px 25px; border-radius: 25px; font-weight: 500; transition: all 0.3s; }
         .category-card .btn:hover { background: #368ba2; color: white; }
         .featured-jobs { padding: 80px 0; }
-        .job-card { background: white; border-radius: 10px; padding: 25px; margin-bottom: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: all 0.3s; }
-        .job-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        .job-card .company-logo { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; }
-        .job-card h4 { font-size: 18px; font-weight: 600; margin-bottom: 5px; color: #2c3e50; }
-        .job-card .company-name { color: #368ba2; font-weight: 500; margin-bottom: 15px; }
-        .job-card .job-details { margin-bottom: 15px; }
-        .job-card .job-details span { display: inline-block; margin-right: 15px; color: #7f8c8d; font-size: 14px; }
-        .job-card .job-details span i { color: #00b19e; margin-right: 5px; }
-        .stats-section { background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%); padding: 80px 0; color: white; }
-        .stat-item { text-align: center; }
-        .stat-item h2 { font-size: 48px; font-weight: 700; margin-bottom: 10px; }
-        .stat-item p { font-size: 18px; opacity: 0.9; }
-        .why-best-section { padding: 80px 0; background: #f8f9fa; }
-        .why-best-header { margin-bottom: 40px; }
-        .why-best-header .subtitle { color: #00b19e; font-size: 18px; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
-        .why-best-header .section-heading { color: #2c3e50; font-size: 36px; font-weight: 700; margin-bottom: 20px; }
-        .why-best-header p { color: #555; font-size: 16px; line-height: 1.8; }
-        .why-best-content { padding: 0 15px; }
-        .why-best-content p { color: #555; font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
-        .why-best-content .highlight-text { background: #e8f4f8; padding: 12px; border-left: 4px solid #00b19e; border-radius: 5px; margin-bottom: 12px; }
-        .why-best-content .highlight-text strong { color: #2c3e50; font-size: 14px; }
-        .video-container { position: relative; min-height: 400px; }
-        .video-wrapper { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .job-card { background: white; border-radius: 6px; padding: 38px 36px 0; margin-bottom: 30px; box-shadow: 0 8px 24px rgba(0,0,0,0.10); transition: all 0.3s; overflow: hidden; border: 0; }
+        .job-card:hover { transform: translateY(-5px); box-shadow: 0 14px 32px rgba(0,0,0,0.13); }
+        .job-header { display: flex; align-items: center; gap: 24px; margin-bottom: 36px; }
+        .job-card .company-logo { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; margin-bottom: 0; border: 2px solid #55b0bd; }
+        .job-card h4 { font-size: 26px; font-weight: 500; margin-bottom: 10px; color: #00345c; }
+        .job-location { color: #9b7b78; font-size: 15px; margin: 0; }
+        .job-location i { display: none; }
+        .job-content { margin: 0 -36px; }
+        .job-content > .job-title,
+        .job-content > .job-category,
+        .job-content > .job-meta,
+        .job-content > .job-description { margin-left: 36px; margin-right: 36px; }
+        .job-title { color: #2b8ea7; font-size: 24px; font-weight: 500; margin-bottom: 14px; }
+        .job-category { display: none; }
+        .job-meta { display: block; margin-bottom: 26px; }
+        .job-amount { color: #5c6b76; font-size: 15px; margin-bottom: 28px; }
+        .job-amount i { font-size: 12px; }
+        .job-type-badge { display: inline-block; background: #eef2f6; color: #2b8ea7; font-size: 16px; padding: 10px 18px; border-radius: 5px; }
+        .job-description { display: block; color: #1f2933; font-size: 15px; line-height: 1.5; margin-bottom: 30px; }
+        .job-description p { margin-bottom: 0; }
+        .job-footer { background: #fafafa; border-top: 1px solid #f0f0f0; padding: 26px 28px; display: flex; align-items: center; justify-content: space-between; }
+        .posted-date { color: #9aa5ad; font-size: 16px; }
+        .posted-date i { display: none; }
+        .btn-apply { background: #368ba2; color: #fff; border: 0; border-radius: 0; padding: 10px 28px; font-size: 18px; }
+        .btn-apply:hover { background: #0f5365; color: #fff; }
+        .explore-section { background: #368fa3; padding: 70px 0; color: #fff; }
+        .explore-content { padding-left: 45px; }
+        .explore-content p { font-size: 15px; margin-bottom: 18px; }
+        .explore-content h2 { font-family: Georgia, 'Times New Roman', serif; font-size: 42px; font-weight: 400; line-height: 1.25; margin-bottom: 55px; }
+        .explore-btn { display: inline-block; background: #0f5365; color: #fff; padding: 12px 28px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .explore-btn:hover { background: #083d4c; color: #fff; text-decoration: none; }
+        .explore-btn i { margin-left: 8px; font-size: 12px; }
+        .explore-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 440px; margin-left: auto; margin-right: 50px; }
+        .explore-card { background: #fff; color: #6f7b83; min-height: 170px; padding: 35px 28px; text-align: center; box-shadow: 0 5px 18px rgba(0,0,0,0.12); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .explore-card h3 { color: #06475a; font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+        .explore-card p { font-size: 13px; line-height: 1.3; margin: 0; }
+        .stats-section { background: linear-gradient(135deg, #368ba2 0%, #3498a8 100%); padding: 0 0 65px; color: white; }
+        .stats-card { background: #fff; color: #2c3e50; max-width: 1000px; margin: 0 auto; transform: translateY(-85px); box-shadow: 0 18px 45px rgba(0,0,0,0.12); border-bottom: 4px solid #d0a33a; }
+        .stat-item { text-align: center; padding: 42px 20px 34px; border-right: 1px solid #e5e5e5; }
+        .stats-card .col-md-4:last-child .stat-item { border-right: 0; }
+        .stat-item h2 { color: #368ba2; font-size: 42px; font-weight: 700; margin-bottom: 6px; line-height: 1; }
+        .stat-item p { color: #6f6f6f; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; margin-bottom: 0; opacity: 1; }
+        .contact-cta { text-align: center; margin-top: -45px; }
+        .contact-cta h2 { color: #fff; font-family: Georgia, 'Times New Roman', serif; font-size: 48px; font-weight: 400; line-height: 1.25; margin-bottom: 24px; }
+        .contact-cta p { color: #fff; font-size: 12px; margin-bottom: 48px; }
+        .contact-cta-btn { display: inline-block; background: #0f5365; color: #fff; padding: 13px 28px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .contact-cta-btn:hover { background: #083d4c; color: #fff; text-decoration: none; }
+        .contact-cta-btn i { margin-left: 8px; font-size: 12px; }
+        .why-best-section { padding: 55px 0; background: #fff; }
+        .why-best-header { margin-bottom: 18px; }
+        .why-best-header .subtitle { color: #2c3e50; font-size: 14px; font-weight: 400; margin-bottom: 12px; text-transform: none; letter-spacing: 0; }
+        .why-best-header .section-heading { color: #368ba2; font-family: Georgia, 'Times New Roman', serif; font-size: 44px; font-weight: 400; line-height: 1.1; margin-bottom: 18px; padding-left: 18px; border-left: 4px solid #368ba2; }
+        .why-best-header p { color: #9aa5ad; font-size: 14px; line-height: 1.6; margin-bottom: 0; }
+        .why-best-content { padding: 0; }
+        .why-best-text-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+        .why-best-content p { color: #8a96a0; font-size: 13px; line-height: 1.35; margin-bottom: 12px; }
+        .why-best-content .highlight-text { background: transparent; padding: 0; border-left: 0; border-radius: 0; margin-bottom: 12px; }
+        .why-best-content .highlight-text strong { color: #59656f; font-size: 13px; line-height: 1.35; }
+        .video-container { position: relative; min-height: 345px; }
+        .video-wrapper { position: relative; width: 100%; height: 345px; overflow: hidden; border-radius: 0; box-shadow: none; }
         .video-wrapper .youtube-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; object-fit: cover; }
-        iframe {
-            width: 100%;
-            height:100%;
-        }
         @media (max-width: 768px) {
             .hero-section h1 { font-size: 32px; }
             .hero-section p { font-size: 16px; }
             .section-title h2 { font-size: 28px; }
+            .job-card { padding: 26px 24px 0; }
+            .job-header { gap: 16px; margin-bottom: 28px; }
+            .job-card h4 { font-size: 22px; }
+            .job-title { font-size: 21px; }
+            .job-content { margin: 0 -24px; }
+            .job-content > .job-title,
+            .job-content > .job-category,
+            .job-content > .job-meta,
+            .job-content > .job-description { margin-left: 24px; margin-right: 24px; }
+            .job-footer { padding: 22px 24px; }
+            .posted-date { font-size: 14px; }
+            .btn-apply { font-size: 16px; padding: 8px 22px; }
+            .explore-section { padding: 45px 0; }
+            .explore-content { padding-left: 0; margin-bottom: 30px; text-align: center; }
+            .explore-content h2 { font-size: 32px; margin-bottom: 28px; }
+            .explore-card-grid { grid-template-columns: 1fr; max-width: 100%; margin: 0; }
+            .stats-section { padding-bottom: 45px; }
+            .stats-card { transform: translateY(-40px); }
+            .stat-item { padding: 28px 15px; border-right: 0; border-bottom: 1px solid #e5e5e5; }
+            .stats-card .col-md-4:last-child .stat-item { border-bottom: 0; }
             .stat-item h2 { font-size: 36px; }
+            .contact-cta { margin-top: -10px; }
+            .contact-cta h2 { font-size: 32px; }
+            .contact-cta p { margin-bottom: 28px; }
             .why-best-header .section-heading { font-size: 28px; }
             .why-best-header .subtitle { font-size: 16px; }
             .why-best-content { padding: 0; margin-bottom: 20px; }
+            .why-best-text-grid { grid-template-columns: 1fr; gap: 0; }
+            .video-container { min-height: 260px; }
+            .video-wrapper { height: 260px; }
         }
     </style>
 @endpush

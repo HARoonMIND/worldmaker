@@ -62,7 +62,9 @@ class LoginController extends Controller
             $userType = $user->type ?? null;
 
             // Redirect based on user type
-            if ($userType === 'company') {
+            if ($userType === 'admin') {
+                return redirect()->route('admin.dashboard');
+            } elseif ($userType === 'company') {
                 return redirect()->route('company.dashboard');
             } elseif ($userType === 'supplier') {
                 return redirect('/supplier-dashboard');

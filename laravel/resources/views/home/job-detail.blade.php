@@ -59,7 +59,15 @@
                         <div class="job-description-section">
                             <h4><i class="fas fa-align-left me-2" style="color: #368ba2;"></i>Job Description</h4>
                             <div class="description-content">
-                                {!! $job->description !!}
+                                @php
+                                    $cleanDescription = html_entity_decode(strip_tags($job->description ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                                    $cleanDescription = str_replace("\xc2\xa0", ' ', $cleanDescription);
+                                    $cleanDescription = preg_replace('/https?:\/\/\S+|www\.\S+/i', '', $cleanDescription);
+                                    $cleanDescription = preg_replace('/\?{2,}/', '', $cleanDescription);
+                                    $cleanDescription = preg_replace('/[^\p{L}\p{N}\p{P}\p{Z}\x{1F300}-\x{1FAFF}]/u', '', $cleanDescription);
+                                    $cleanDescription = preg_replace('/\s+/', ' ', trim($cleanDescription));
+                                @endphp
+                                {{ $cleanDescription }}
                             </div>
                         </div>
 

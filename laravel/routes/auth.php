@@ -59,7 +59,7 @@ Route::middleware('auth:student,web')->group(function () {
     })->name('company.dashboard')->middleware('check.user.type');
     
     Route::get('/admin-dashboard', function () {
-        return view('maker.admin.dashboard');
+        return view('admin-dashboard');
     })->name('admin.dashboard')->middleware('check.user.type');
     
     // Admin Blog Routes
