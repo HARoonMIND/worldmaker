@@ -21,61 +21,65 @@
                         <h3><i class="fas fa-filter me-2"></i>Filters</h3>
                         
                         <form method="GET" action="{{ route('jobs.browse') }}">
-                            <!-- Search -->
-                            <div class="filter-group">
-                                <label>Search</label>
-                                <input type="text" name="search" class="form-control" placeholder="Job title or keyword" value="{{ request('search') }}">
-                            </div>
-                            
-                            <!-- Location -->
-                            <div class="filter-group">
-                                <label>Location</label>
-                                <input type="text" name="location" class="form-control" placeholder="City or state" value="{{ request('location') }}">
-                            </div>
-
-                            <!-- Job Type -->
-                            <div class="filter-group">
-                                <label>Job Type</label>
-                                <div class="checkbox-list">
-                                    <label class="checkbox-item">
-                                        <input type="checkbox" name="type[]" value="full-time" {{ in_array('full-time', (array)request('type')) ? 'checked' : '' }}>
-                                        <span>Full-time</span>
-                                    </label>
-                                    <label class="checkbox-item">
-                                        <input type="checkbox" name="type[]" value="part-time" {{ in_array('part-time', (array)request('type')) ? 'checked' : '' }}>
-                                        <span>Part-time</span>
-                                    </label>
-                                    <label class="checkbox-item">
-                                        <input type="checkbox" name="type[]" value="contract" {{ in_array('contract', (array)request('type')) ? 'checked' : '' }}>
-                                        <span>Contract</span>
-                                    </label>
-                                    <label class="checkbox-item">
-                                        <input type="checkbox" name="type[]" value="internship" {{ in_array('internship', (array)request('type')) ? 'checked' : '' }}>
-                                        <span>Internship</span>
-                                    </label>
+                            <div class="filter-scroll-area">
+                                <!-- Search -->
+                                <div class="filter-group">
+                                    <label>Search</label>
+                                    <input type="text" name="search" class="form-control" placeholder="Job title or keyword" value="{{ request('search') }}">
                                 </div>
-                            </div>
+                                
+                                <!-- Location -->
+                                <div class="filter-group">
+                                    <label>Location</label>
+                                    <input type="text" name="location" class="form-control" placeholder="City or state" value="{{ request('location') }}">
+                                </div>
 
-                            @if($categories->count() > 0)
-                            <div class="filter-group">
-                                <label>Category</label>
-                                <div class="checkbox-list">
-                                    @foreach($categories as $category)
+                                <!-- Job Type -->
+                                <div class="filter-group">
+                                    <label>Job Type</label>
+                                    <div class="checkbox-list checkbox-chip-list">
                                         <label class="checkbox-item">
-                                            <input type="checkbox" name="category[]" value="{{ $category->id }}" {{ in_array($category->id, (array)request('category')) ? 'checked' : '' }}>
-                                            <span>{{ $category->title ?? $category->name ?? 'Unnamed' }}</span>
+                                            <input type="checkbox" name="type[]" value="full-time" {{ in_array('full-time', (array)request('type')) ? 'checked' : '' }}>
+                                            <span><i class="fas fa-briefcase"></i>Full-time</span>
                                         </label>
-                                    @endforeach
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="type[]" value="part-time" {{ in_array('part-time', (array)request('type')) ? 'checked' : '' }}>
+                                            <span><i class="fas fa-clock"></i>Part-time</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="type[]" value="contract" {{ in_array('contract', (array)request('type')) ? 'checked' : '' }}>
+                                            <span><i class="fas fa-file-contract"></i>Contract</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="type[]" value="internship" {{ in_array('internship', (array)request('type')) ? 'checked' : '' }}>
+                                            <span><i class="fas fa-user-graduate"></i>Internship</span>
+                                        </label>
+                                    </div>
                                 </div>
-                            </div>
-                            @endif
 
-                            <button type="submit" class="btn btn-primary w-100">
-                                <i class="fas fa-search me-2"></i>Apply Filters
-                            </button>
-                            <a href="{{ route('jobs.browse') }}" class="btn btn-outline-secondary w-100 mt-2">
-                                <i class="fas fa-times me-2"></i>Clear
-                            </a>
+                                @if($categories->count() > 0)
+                                <div class="filter-group">
+                                    <label>Category</label>
+                                    <div class="checkbox-list checkbox-chip-list category-chip-list">
+                                        @foreach($categories as $category)
+                                            <label class="checkbox-item">
+                                                <input type="checkbox" name="category[]" value="{{ $category->id }}" {{ in_array($category->id, (array)request('category')) ? 'checked' : '' }}>
+                                                <span><i class="fas fa-layer-group"></i>{{ $category->title ?? $category->name ?? 'Unnamed' }}</span>
+                                            </label>
+                                        @endforeach
+                                    </div>
+                                </div>
+                                @endif
+                            </div>
+
+                            <div class="filter-actions">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-search me-2"></i>Apply Filters
+                                </button>
+                                <a href="{{ route('jobs.browse') }}" class="btn btn-outline-secondary w-100 mt-2">
+                                    <i class="fas fa-times me-2"></i>Clear
+                                </a>
+                            </div>
                         </form>
                     </div>
                 </div>
@@ -149,6 +153,9 @@
 
                         <!-- Right: Job Details Panel -->
                         <div class="job-detail-panel" id="jobDetailPanel">
+                            <button class="btn-close-detail d-lg-none" onclick="closeJobDetail()">
+                                <i class="fas fa-arrow-left"></i> Back to Jobs
+                            </button>
                             @if($selectedJob)
                                 <div class="detail-content" id="detailContent">
                                     <div class="detail-header">
@@ -175,11 +182,11 @@
                                                 <i class="fas fa-paper-plane me-2"></i>Apply Now
                                             </button>
                                         @else
-                                            <a href="{{ url('/login') }}" class="btn btn-primary btn-apply">
+                                            <a href="{{ url('/login') }}?redirect={{ urlencode(request()->url()) }}" class="btn btn-primary btn-apply" id="detailLoginBtn">
                                                 <i class="fas fa-sign-in-alt me-2"></i>Login to Apply
                                             </a>
                                         @endif
-                                        <button class="btn btn-outline-secondary" onclick="alert('Job saved!')">
+                                        <button class="btn btn-outline-secondary">
                                             <i class="far fa-bookmark me-2"></i>Save
                                         </button>
                                     </div>
@@ -262,49 +269,180 @@
     /* Filter Box */
     .filter-box {
         background: white;
-        border-radius: 8px;
+        border-radius: 16px;
         padding: 24px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        box-shadow: 0 12px 32px rgba(15, 83, 101, 0.10);
         position: sticky;
         top: 20px;
+        border: 1px solid rgba(54, 139, 162, 0.12);     
+        height: calc(100vh - 40px);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    .filter-box form {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        flex: 1;
     }
     .filter-box h3 {
-        font-size: 18px;
-        font-weight: 600;
-        margin-bottom: 20px;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 22px;
         color: #2c3e50;
-        padding-bottom: 12px;
-        border-bottom: 1px solid #eee;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #eaf1f4;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+    .filter-box h3 i { color: #368ba2; }
+    .filter-scroll-area {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding-right: 8px;
+        margin-right: -8px;
+    }
+    .filter-scroll-area::-webkit-scrollbar {
+        width: 6px;
+    }
+    .filter-scroll-area::-webkit-scrollbar-track {
+        background: #f1f5f7;
+        border-radius: 20px;
+    }
+    .filter-scroll-area::-webkit-scrollbar-thumb {
+        background: #c7dce2;
+        border-radius: 20px;
+    }
+    .filter-scroll-area::-webkit-scrollbar-thumb:hover {
+        background: #8bbfcb;
     }
     .filter-group {
-        margin-bottom: 20px;
+        margin-bottom: 24px;
     }
     .filter-group label {
-        font-size: 14px;
-        font-weight: 500;
-        color: #555;
-        margin-bottom: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 10px;
         display: block;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
     }
     .filter-group .form-control {
         font-size: 14px;
+        border-radius: 10px;
+        border-color: #dce8ec;
+        padding: 11px 13px;
+    }
+    .filter-group .form-control:focus {
+        border-color: #00b19e;
+        box-shadow: 0 0 0 0.2rem rgba(0, 177, 158, 0.12);
     }
     .checkbox-list {
         display: flex;
         flex-direction: column;
         gap: 8px;
     }
+    .checkbox-chip-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 9px;
+    }
     .checkbox-item {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 8px;
-        font-size: 14px;
-        color: #666;
         cursor: pointer;
         margin: 0;
+        user-select: none;
     }
     .checkbox-item input {
+        appearance: none;
+        -webkit-appearance: none;
+        opacity: 0;
+        width: 0;
+        height: 0;
         margin: 0;
+        pointer-events: none;
+    }
+    .checkbox-item span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        justify-content: center;
+        padding: 10px 14px;
+        border-radius: 22px;
+        background: #f4f8fa;
+        border: 1px solid #dce8ec;
+        color: #566873;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1;
+        transition: all 0.2s ease;
+        min-height: 38px;
+        cursor: pointer;
+    }
+    .checkbox-item span::after {
+        content: '+';
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        color: #368ba2;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1;
+        margin-left: 2px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .checkbox-item span i {
+        color: #7aaebc;
+        font-size: 12px;
+    }
+    .checkbox-item:hover span {
+        border-color: #00b19e;
+        color: #368ba2;
+        background: rgba(0, 177, 158, 0.06);
+    }
+    .checkbox-item input:checked + span {
+        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
+        color: #fff;
+        border-color: transparent;
+        box-shadow: 0 6px 14px rgba(0, 177, 158, 0.22);
+    }
+    .checkbox-item input:checked + span::after {
+        content: '✓';
+        background: #fff;
+        color: #00b19e;
+    }
+    .checkbox-item input:checked + span i {
+        color: #fff;
+    }
+    .filter-box .btn-primary {
+        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 15px;
+        font-weight: 700;
+        box-shadow: 0 8px 18px rgba(0, 177, 158, 0.18);
+    }
+    .filter-box .btn-outline-secondary {
+        border-radius: 10px;
+        padding: 11px 15px;
+        font-weight: 600;
+    }
+    .filter-actions {
+        flex-shrink: 0;
+        background: #fff;
+        padding-top: 16px;
+        margin-top: 16px;
+        border-top: 1px solid #eaf1f4;
+        box-shadow: 0 -10px 18px rgba(255,255,255,0.95);
     }
     
     /* Jobs Header Bar */
@@ -425,6 +563,19 @@
         gap: 20px;
         height: calc(100vh - 280px);
         min-height: 500px;
+    }
+    .btn-close-detail {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        width: 100%;
+        text-align: left;
+        padding: 15px 24px;
+        background: #f8f9fa;
+        border: none;
+        border-bottom: 1px solid #eee;
+        color: #368ba2;
+        font-weight: 600;
     }
     .jobs-list-panel {
         flex: 0 0 45%;
@@ -582,6 +733,7 @@
             position: relative;
             top: 0;
             margin-bottom: 20px;
+            height: 520px;
         }
         .page-header h1 {
             font-size: 32px;
@@ -654,10 +806,10 @@
         
         // Update detail panel content
         const detailPanel = document.getElementById('jobDetailPanel');
-        const detailContent = document.getElementById('detailContent');
         
         // Show detail panel on mobile
         detailPanel.classList.add('active');
+        document.body.style.overflow = window.innerWidth <= 991 ? 'hidden' : '';
         
         // Update content
         document.getElementById('detailTitle').textContent = jobData.title;
@@ -671,12 +823,32 @@
         document.getElementById('detailJobType').textContent = jobData.type;
         document.getElementById('detailPosted').textContent = jobData.posted;
         document.getElementById('detailDescription').innerHTML = jobData.description;
-        document.getElementById('detailApplyBtn').href = jobData.url;
+        
+        // Update Login/Apply buttons
+        const loginBtn = document.getElementById('detailLoginBtn');
+        if (loginBtn) {
+            loginBtn.href = `{{ url('/login') }}?redirect=${encodeURIComponent(jobData.url)}`;
+        }
+
+        // Update Modal Context
+        const modalJobId = document.getElementById('modalJobId');
+        if (modalJobId) {
+            modalJobId.value = jobData.id;
+            const form = document.getElementById('applyForm');
+            if (form) {
+                form.action = form.action.replace(/\/\d+$/, '/' + jobData.id);
+            }
+        }
         
         // On mobile, scroll to top
         if (window.innerWidth <= 991) {
             detailPanel.scrollTop = 0;
         }
+    }
+
+    function closeJobDetail() {
+        document.getElementById('jobDetailPanel').classList.remove('active');
+        document.body.style.overflow = '';
     }
     
     document.addEventListener('DOMContentLoaded', function() {

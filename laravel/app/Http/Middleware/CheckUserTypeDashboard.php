@@ -21,13 +21,13 @@ class CheckUserTypeDashboard
         $logMessage = "Middleware executed at " . date('Y-m-d H:i:s') . "\n";
         file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
         
-        // Try student guard first, then web guard for company/supplier users
-        $user = Auth::guard('student')->user();
-        $foundGuard = 'student';
-        
+        // Prefer web guard first so admin/company/supplier sessions are not shadowed by a stale student session
+        $user = Auth::guard('web')->user();
+        $foundGuard = 'web';
+
         if (!$user) {
-            $user = Auth::guard('web')->user();
-            $foundGuard = 'web';
+            $user = Auth::guard('student')->user();
+            $foundGuard = 'student';
         }
         
         if (!$user) {

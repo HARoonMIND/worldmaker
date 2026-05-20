@@ -168,6 +168,33 @@
         .password-toggle-icon:hover {
             color: #368ba2;
         }
+        .signup-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .signup-option:hover {
+            border-color: #368ba2;
+            color: #368ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(54, 139, 162, 0.16);
+        }
+        .signup-option i {
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #00b19e;
+        }
         @media (max-width: 768px) {
             .login-card {
                 flex-direction: column;
@@ -302,13 +329,40 @@
 
                 <div class="form-footer">
                     <div>
-                        New User? <a href="{{ url('/student-registration') }}">Signup</a>
+                        New User? <a href="#" data-bs-toggle="modal" data-bs-target="#signupModal">Signup</a>
                     </div>
                     <div>
                         <a href="{{ url('maker/student/forgotPassword') }}">Forgot your password?</a>
                     </div>
                 </div>
             </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="signupModalLabel">Choose Signup Type</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-grid gap-3">
+                    <a class="signup-option" href="{{ url('/register/student') }}">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Student</span>
+                    </a>
+                    <a class="signup-option" href="{{ url('/register/company') }}">
+                        <i class="fas fa-industry"></i>
+                        <span>Company</span>
+                    </a>
+                    <a class="signup-option" href="{{ url('/register/supplier') }}">
+                        <i class="fas fa-truck"></i>
+                        <span>Supplier</span>
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 </div>

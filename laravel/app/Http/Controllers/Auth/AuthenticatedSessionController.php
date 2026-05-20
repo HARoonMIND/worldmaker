@@ -30,6 +30,20 @@ class AuthenticatedSessionController extends Controller
         // Try default web guard (users table)
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+            $user = Auth::guard('web')->user();
+
+            if ($user && $user->type === 'admin') {
+                return redirect()->route('admin.dashboard');
+            }
+
+            if ($user && $user->type === 'company') {
+                return redirect()->route('company.dashboard');
+            }
+
+            if ($user && $user->type === 'supplier') {
+                return redirect()->route('supplier.dashboard');
+            }
+
             return redirect()->intended(RouteServiceProvider::HOME);
         }
 
