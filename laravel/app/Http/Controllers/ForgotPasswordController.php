@@ -3,10 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
-use App\Mail\PasswordResetMail;
+use Illuminate\Support\Facades\Hash;
 use App\User;
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
 
 class ForgotPasswordController extends Controller
 {
@@ -35,16 +36,46 @@ class ForgotPasswordController extends Controller
             return back()->withErrors(['email' => 'We can\'t find a user with that email address.']);
         }
 
-        $newPassword = Str::password(10);
-        $user->password = $newPassword;
-        $user->save();
+        $token = Str::random(64);
+
+        \DB::table('password_resets')->updateOrInsert(
+            ['email' => $request->email],
+            [
+                'email' => $request->email,
+                'token' => $token,
+                'created_at' => now()
+            ]
+        );
 
         try {
-            Mail::to($request->email)->send(new PasswordResetMail($user, $newPassword));
+            $mail = new PHPMailer(true);
+            $mail->isSMTP();
+            $mail->Host = 'mail.worldmakers.in';
+            $mail->SMTPAuth = true;
+            $mail->Username = 'noreply@worldmakers.in';
+            $mail->Password = 'P2EzIm@MWWK2W#Xx';
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+            $mail->Port = 465;
+            $mail->setFrom('noreply@worldmakers.in', 'WorldMakers.in');
+            $mail->addAddress($request->email, $user->name ?? 'User');
+            $mail->isHTML(true);
+            $mail->Subject = 'Reset Your WorldMakers.in Password';
             
-            return back()->with('status', 'We have emailed your new password!');
+            $resetUrl = url(route('password.reset', ['token' => $token, 'email' => $request->email], false));
+            
+            $emailContent = view('emails.password-reset', [
+                'user' => $user,
+                'token' => $token,
+                'resetUrl' => $resetUrl
+            ])->render();
+            
+            $mail->Body = $emailContent;
+            $mail->send();
+            
+            return back()->with('status', 'We have emailed your password reset link!');
         } catch (\Exception $e) {
-            return back()->withErrors(['email' => 'Failed to send new password email. Please try again.']);
+            \Log::error('PHPMailer Error: ' . $e->getMessage());
+            return back()->withErrors(['email' => 'Failed to send password reset email: ' . $e->getMessage()]);
         }
     }
 
@@ -63,7 +94,7 @@ class ForgotPasswordController extends Controller
     {
         $request->validate([
             'token' => 'required',
-            'email' => 'required|email|exists:students,email',
+            'email' => 'required|email|exists:users,email',
             'password' => 'required|string|min:8|confirmed',
         ], [
             'password.min' => 'Password must be at least 8 characters.',
@@ -81,12 +112,12 @@ class ForgotPasswordController extends Controller
             return back()->withErrors(['email' => 'This password reset link is invalid or has expired.']);
         }
 
-        // Find the student and update password
-        $student = Student::where('email', $request->email)->first();
+        // Find the user and update password
+        $user = User::where('email', $request->email)->first();
         
-        if ($student) {
-            $student->password = Hash::make($request->password);
-            $student->save();
+        if ($user) {
+            $user->password = Hash::make($request->password);
+            $user->save();
 
             // Delete the reset record
             \DB::table('password_resets')

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Password - WorldMakers.in</title>
+    <title>Password Reset - WorldMakers.in</title>
     <style>
         body {
             font-family: 'Poppins', sans-serif;
@@ -68,17 +68,23 @@
             margin-bottom: 20px;
         }
 
-        .new-password-box {
+        .reset-button {
             display: inline-block;
             background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
             color: white;
-            padding: 15px 30px;
+            padding: 15px 40px;
             border-radius: 8px;
-            font-size: 22px;
+            font-size: 16px;
             font-weight: 600;
+            text-decoration: none;
             text-align: center;
             margin: 30px 0;
-            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .reset-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(54, 139, 162, 0.4);
         }
 
         .security-info {
@@ -178,28 +184,28 @@
     <div class="email-container">
         <div class="email-header">
             <div class="logo">World<span>Makers</span>.in</div>
-            <h1>Your New Password</h1>
-            <p>Use this password to continue accessing your account</p>
+            <h1>Reset Your Password</h1>
+            <p>Click the button below to reset your password</p>
         </div>
         
         <div class="email-body">
             <h2>Hello {{ $user->name ?? 'Valued User' }},</h2>
-            
-            <p>We received a request to reset your password for your WorldMakers.in account. Your new password is:</p>
-            
+
+            <p>We received a request to reset your password for your WorldMakers.in account. Click the button below to reset your password:</p>
+
             <div style="text-align: center;">
-                <div class="new-password-box">{{ $newPassword }}</div>
+                <a href="{{ $resetUrl }}" class="reset-button">Reset Password</a>
             </div>
-            
-            <p>Please login with this password and change it after signing in.</p>
-            
+
+            <p>This password reset link will expire in 60 minutes. If you don't use it within that time, you'll need to request a new one.</p>
+
             <div class="security-info">
                 <h3><i class="fas fa-shield-alt"></i> Security Information:</h3>
                 <ul>
-                    <li>This new password is active immediately</li>
                     <li>If you didn't request this password reset, please ignore this email</li>
-                    <li>Never share this password with anyone for your account security</li>
-                    <li>Change this password after logging in</li>
+                    <li>Never share your password reset link with anyone for your account security</li>
+                    <li>After resetting, choose a strong unique password</li>
+                    <li>This link can only be used once</li>
                 </ul>
             </div>
             

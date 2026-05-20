@@ -62,7 +62,7 @@
 
         .forgot-password-header p {
             font-size: 14px;
-            opacity: 0.9;
+            opacity: 1;
         }
 
         .forgot-password-body {
@@ -246,7 +246,7 @@
             </form>
 
             <div class="back-to-login">
-                <a href="{{ route('login') }}">
+                <a href="{{ url('/login') }}">
                     <i class="fas fa-arrow-left me-2"></i>Back to Login
                 </a>
             </div>
