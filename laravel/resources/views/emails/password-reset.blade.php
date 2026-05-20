@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Password Reset - WorldMakers.in</title>
+    <title>New Password - WorldMakers.in</title>
     <style>
         body {
             font-family: 'Poppins', sans-serif;
@@ -68,23 +68,17 @@
             margin-bottom: 20px;
         }
 
-        .reset-button {
+        .new-password-box {
             display: inline-block;
             background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
             color: white;
-            text-decoration: none;
             padding: 15px 30px;
             border-radius: 8px;
-            font-size: 16px;
+            font-size: 22px;
             font-weight: 600;
             text-align: center;
             margin: 30px 0;
-            transition: all 0.3s;
-        }
-
-        .reset-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(54, 139, 162, 0.4);
+            letter-spacing: 1px;
         }
 
         .security-info {
@@ -173,9 +167,9 @@
                 padding: 30px 20px;
             }
             
-            .reset-button {
+            .new-password-box {
                 padding: 12px 25px;
-                font-size: 14px;
+                font-size: 18px;
             }
         }
     </style>
@@ -184,33 +178,28 @@
     <div class="email-container">
         <div class="email-header">
             <div class="logo">World<span>Makers</span>.in</div>
-            <h1>Password Reset Request</h1>
-            <p>Reset your password to continue accessing your account</p>
+            <h1>Your New Password</h1>
+            <p>Use this password to continue accessing your account</p>
         </div>
         
         <div class="email-body">
-            <h2>Hello {{ $student->name ?? 'Valued User' }},</h2>
+            <h2>Hello {{ $user->name ?? 'Valued User' }},</h2>
             
-            <p>We received a request to reset your password for your WorldMakers.in account. If you made this request, please click the button below to reset your password:</p>
+            <p>We received a request to reset your password for your WorldMakers.in account. Your new password is:</p>
             
             <div style="text-align: center;">
-                <a href="{{ $resetUrl }}" class="reset-button">
-                    <i class="fas fa-key"></i> Reset My Password
-                </a>
+                <div class="new-password-box">{{ $newPassword }}</div>
             </div>
             
-            <p>Or you can copy and paste this link into your browser:</p>
-            <p style="word-break: break-all; background: #f8f9fa; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 14px;">
-                {{ $resetUrl }}
-            </p>
+            <p>Please login with this password and change it after signing in.</p>
             
             <div class="security-info">
                 <h3><i class="fas fa-shield-alt"></i> Security Information:</h3>
                 <ul>
-                    <li>This password reset link will expire in 60 minutes</li>
+                    <li>This new password is active immediately</li>
                     <li>If you didn't request this password reset, please ignore this email</li>
-                    <li>Never share this link with anyone for your account security</li>
-                    <li>Make sure to create a strong password with at least 8 characters</li>
+                    <li>Never share this password with anyone for your account security</li>
+                    <li>Change this password after logging in</li>
                 </ul>
             </div>
             

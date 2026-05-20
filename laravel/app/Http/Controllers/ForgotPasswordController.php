@@ -3,12 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Password;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use App\Mail\PasswordResetMail;
-use App\Models\Student;
+use App\User;
 
 class ForgotPasswordController extends Controller
 {
@@ -26,35 +24,27 @@ class ForgotPasswordController extends Controller
     public function sendResetLinkEmail(Request $request)
     {
         $request->validate([
-            'email' => 'required|email|exists:students,email',
+            'email' => 'required|email|exists:users,email',
         ], [
             'email.exists' => 'We can\'t find a user with that email address.',
         ]);
 
-        // Find the student by email
-        $student = Student::where('email', $request->email)->first();
+        $user = User::where('email', $request->email)->first();
 
-        if (!$student) {
+        if (!$user) {
             return back()->withErrors(['email' => 'We can\'t find a user with that email address.']);
         }
 
-        // Generate token
-        $token = Str::random(60);
-        
-        // Save token to database (you might need to create a password_resets table)
-        \DB::table('password_resets')->insert([
-            'email' => $request->email,
-            'token' => $token,
-            'created_at' => now()
-        ]);
+        $newPassword = Str::password(10);
+        $user->password = $newPassword;
+        $user->save();
 
-        // Send email
         try {
-            Mail::to($request->email)->send(new PasswordResetMail($token, $student));
+            Mail::to($request->email)->send(new PasswordResetMail($user, $newPassword));
             
-            return back()->with('status', 'We have emailed your password reset link!');
+            return back()->with('status', 'We have emailed your new password!');
         } catch (\Exception $e) {
-            return back()->withErrors(['email' => 'Failed to send password reset email. Please try again.']);
+            return back()->withErrors(['email' => 'Failed to send new password email. Please try again.']);
         }
     }
 

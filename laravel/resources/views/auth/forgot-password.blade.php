@@ -193,7 +193,7 @@
         <div class="forgot-password-header">
             <div class="logo">World<span>Makers</span>.in</div>
             <h2>Forgot Password?</h2>
-            <p>No worries, we'll send you reset instructions.</p>
+            <p>No worries, we'll send a new password to your email.</p>
         </div>
         
         <div class="forgot-password-body">
@@ -214,12 +214,12 @@
             @endif
 
             <div class="instructions">
-                <h4><i class="fas fa-info-circle me-2"></i>How to reset your password:</h4>
+                <h4><i class="fas fa-info-circle me-2"></i>How to get your new password:</h4>
                 <ul>
                     <li>Enter your registered email address</li>
-                    <li>Check your email for reset link</li>
-                    <li>Click the link to create a new password</li>
-                    <li>Link expires in 60 minutes</li>
+                    <li>Check your email for the new password</li>
+                    <li>Login with the new password</li>
+                    <li>Change the password after logging in</li>
                 </ul>
             </div>
 
@@ -241,7 +241,7 @@
                 </div>
 
                 <button type="submit" class="btn-reset">
-                    <i class="fas fa-paper-plane me-2"></i>Send Reset Link
+                    <i class="fas fa-paper-plane me-2"></i>Send New Password
                 </button>
             </form>
 

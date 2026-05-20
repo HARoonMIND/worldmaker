@@ -5,22 +5,22 @@ namespace App\Mail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
-use App\Models\Student;
+use App\User;
 
 class PasswordResetMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $token;
-    public $student;
+    public $user;
+    public $newPassword;
 
     /**
      * Create a new message instance.
      */
-    public function __construct($token, Student $student)
+    public function __construct(User $user, string $newPassword)
     {
-        $this->token = $token;
-        $this->student = $student;
+        $this->user = $user;
+        $this->newPassword = $newPassword;
     }
 
     /**
@@ -28,14 +28,11 @@ class PasswordResetMail extends Mailable
      */
     public function build()
     {
-        $resetUrl = url('/reset-password/' . $this->token . '?email=' . urlencode($this->student->email));
-        
-        return $this->subject('Reset Your WorldMakers.in Password')
+        return $this->subject('Your New WorldMakers.in Password')
                     ->view('emails.password-reset')
                     ->with([
-                        'resetUrl' => $resetUrl,
-                        'student' => $this->student,
-                        'token' => $this->token
+                        'user' => $this->user,
+                        'newPassword' => $this->newPassword
                     ]);
     }
 }

@@ -332,7 +332,7 @@
                         New User? <a href="#" data-bs-toggle="modal" data-bs-target="#signupModal">Signup</a>
                     </div>
                     <div>
-                        <a href="{{ url('maker/student/forgotPassword') }}">Forgot your password?</a>
+                        <a href="{{ route('password.request') }}">Forgot your password?</a>
                     </div>
                 </div>
             </form>
