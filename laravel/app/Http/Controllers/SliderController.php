@@ -14,8 +14,31 @@ class SliderController extends Controller
      */
     public function index()
     {
-        $sliders = SliderImage::orderBy('sort_order')->get();
-        return view('admin.sliders.index', compact('sliders'));
+        try {
+            $sliders = SliderImage::orderBy('sort_order')->get();
+            return view('admin.sliders.index', compact('sliders'));
+        } catch (\Exception $e) {
+            // Log the error and show a simple error page
+            \Log::error('Slider index error: ' . $e->getMessage());
+            
+            // Check if it's a database connection issue
+            if (strpos($e->getMessage(), 'No connection') !== false) {
+                return response()->view('errors.database', [], 500);
+            }
+            
+            // Check if table doesn't exist
+            if (strpos($e->getMessage(), "Base table or view not found") !== false) {
+                return response()->view('errors.migration', [
+                    'message' => 'Slider images table not found. Please run the migration.',
+                    'migration' => 'php artisan migrate --path=database/migrations/2026_05_22_093255_create_slider_images_table.php'
+                ], 500);
+            }
+            
+            // Generic error
+            return response()->view('errors.generic', [
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 
     /**

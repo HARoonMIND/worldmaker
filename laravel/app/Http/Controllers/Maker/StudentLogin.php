@@ -110,7 +110,7 @@ class StudentLogin extends Controller
                 // Check user type and redirect accordingly
                 $user = Auth::guard('web')->user();
                 if ($user && $user->type === 'admin') {
-                    return redirect('/admin');
+                    return redirect('/admin-dashboard');
                 }
                 if ($user && $user->type === 'company') {
                     return redirect('/company-dashboard');

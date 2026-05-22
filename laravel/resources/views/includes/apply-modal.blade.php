@@ -108,6 +108,22 @@
 
 @push('scripts')
 <script>
+// Toggle resume upload section
+function toggleResumeUpload() {
+    const checkbox = document.getElementById('replaceResume');
+    const newResumeSection = document.getElementById('newResumeSection');
+    const cvInput = document.getElementById('cv');
+    
+    if (checkbox.checked) {
+        newResumeSection.style.display = 'block';
+        cvInput.required = true;
+    } else {
+        newResumeSection.style.display = 'none';
+        cvInput.required = false;
+        cvInput.value = ''; // Clear file input
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     // Handle file input validation
     const cvInput = document.getElementById('cv');

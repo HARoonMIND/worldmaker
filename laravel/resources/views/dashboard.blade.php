@@ -247,14 +247,7 @@
                     $directProfile = \App\Models\StudentProfile::where('user_id', $studentUser->id)->first();
                     error_log('Direct Student Profile Query: ' . json_encode($directProfile ? $directProfile->toArray() : 'No profile found for user_id ' . $studentUser->id));
                     
-                    // If user type is not 'student', try to fix it
-                    if ($studentUser->type !== 'student') {
-                        error_log('Fixing user type from ' . $studentUser->type . ' to student for user ID: ' . $studentUser->id);
-                        $studentUser->type = 'student';
-                        $studentUser->save();
-                        error_log('User type updated to: ' . $studentUser->type);
-                    }
-                    
+                                        
                     // Try to get student profile relationship
                     try {
                         $studentProfile = $studentUser->studentProfile;
