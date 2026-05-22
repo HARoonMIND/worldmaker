@@ -53,9 +53,9 @@ class ForgotPasswordController extends Controller
             $mail->Host = 'mail.worldmakers.in';
             $mail->SMTPAuth = true;
             $mail->Username = 'noreply@worldmakers.in';
-            $mail->Password = 'P2EzIm@MWWK2W#Xx';
-            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-            $mail->Port = 465;
+            $mail->Password = '9BJoLjBcSw8GowxZ';
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+            $mail->Port = 587;
             $mail->setFrom('noreply@worldmakers.in', 'WorldMakers.in');
             $mail->addAddress($request->email, $user->name ?? 'User');
             $mail->isHTML(true);

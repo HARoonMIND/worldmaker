@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Maker;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Auth;
+use Illuminate\Support\Facades\Hash;
 
 class StudentLogin extends Controller
 {
@@ -90,6 +91,36 @@ class StudentLogin extends Controller
             }
 
             return redirect()->intended('/dashboard');
+        }
+
+        // If login fails, check if password is not bcrypt hashed and try with manual verification
+        $user = \App\User::where($loginField, $request->input('emp_code'))->first();
+        if ($user && !Hash::needsRehash($user->password) && $user->password === $request->input('password')) {
+            // Password is plain text, hash it and update
+            $user->password = Hash::make($request->input('password'));
+            $user->save();
+
+            // Try login again with hashed password
+            if (Auth::guard('web')->attempt([
+                $loginField => $request->input('emp_code'),
+                'password' => $request->input('password'),
+            ], $request->has('remember'))) {
+                $request->session()->regenerate();
+
+                // Check user type and redirect accordingly
+                $user = Auth::guard('web')->user();
+                if ($user && $user->type === 'admin') {
+                    return redirect()->route('admin.dashboard');
+                }
+                if ($user && $user->type === 'company') {
+                    return redirect()->route('company.dashboard');
+                }
+                if ($user && $user->type === 'supplier') {
+                    return redirect()->route('supplier.dashboard');
+                }
+
+                return redirect()->intended('/dashboard');
+            }
         }
 
         // If login fails, redirect back with error

@@ -322,7 +322,7 @@
             </form>
 
             <div class="back-to-login">
-                <a href="{{ route('login') }}">
+                <a href="{{ url('/login') }}">
                     <i class="fas fa-arrow-left me-2"></i>Back to Login
                 </a>
             </div>
