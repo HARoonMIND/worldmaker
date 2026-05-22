@@ -53,8 +53,10 @@ Route::middleware(['auth:web'])->group(function () {
     Route::get('/applications/{application}', [JobController::class, 'viewApplication'])->name('jobs.application.view');
     Route::patch('/applications/{application}/status', [JobController::class, 'updateApplicationStatus'])->name('jobs.application.update-status');
     Route::get('/applications/{application}/download', [JobController::class, 'downloadResume'])->name('jobs.application.download');
-    
-    // Job applications (for students)
+});
+
+// Job applications (for students) - accept both web and student guards
+Route::middleware(['auth:web,student'])->group(function () {
     Route::post('/jobs/{job}/apply', [JobController::class, 'apply'])->name('jobs.apply');
     Route::get('/my-applications', [JobController::class, 'myApplications'])->name('jobs.my-applications');
 });

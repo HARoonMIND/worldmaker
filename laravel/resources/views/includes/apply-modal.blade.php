@@ -1,0 +1,90 @@
+<!-- Shared Apply Job Modal -->
+<div class="modal fade" id="applyModal" tabindex="-1" aria-labelledby="applyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="applyModalLabel">
+                    <i class="fas fa-paper-plane me-2" style="color: #368ba2;"></i>Apply for {{ $job->title }}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{{ route('jobs.apply', $job) }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="fullName" class="form-label">Full name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="fullName" name="full_name" value="{{ $currentUser->name ?? auth()->user()->name ?? '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email address <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="email" name="email" value="{{ $currentUser->email ?? auth()->user()->email ?? '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Cover Letter <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="message" name="message" rows="4" placeholder="Tell the employer why you're interested in this position and why you'd be a good fit." required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cv" class="form-label">Upload CV/Resume <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                        <div class="form-text text-muted">
+                            Accepted formats: PDF, DOC, DOCX. Maximum file size: 5MB.
+                        </div>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="terms" name="terms" required>
+                        <label class="form-check-label" for="terms">
+                            I agree to the <a href="{{ route('terms.conditions') }}" target="_blank">Terms and Conditions</a> and understand that my information will be shared with the employer.
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="background: #368ba2; border-color: #368ba2;">
+                        <i class="fas fa-paper-plane me-2"></i>Submit Application
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle file input validation
+    const cvInput = document.getElementById('cv');
+    if (cvInput) {
+        cvInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Check file size (5MB)
+                const maxSize = 5 * 1024 * 1024;
+                if (file.size > maxSize) {
+                    alert('File size must be less than 5MB');
+                    e.target.value = '';
+                    return;
+                }
+                
+                // Check file type
+                const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+                if (!allowedTypes.includes(file.type)) {
+                    alert('Please upload a PDF, DOC, or DOCX file');
+                    e.target.value = '';
+                    return;
+                }
+            }
+        });
+    }
+    
+    // Handle form submission
+    const applyForm = document.querySelector('#applyModal form');
+    if (applyForm) {
+        applyForm.addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...';
+        });
+    }
+});
+</script>
+@endpush

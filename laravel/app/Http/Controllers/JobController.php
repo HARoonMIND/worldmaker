@@ -208,10 +208,11 @@ class JobController extends Controller
             // Check if user has already applied
             $hasApplied = false;
             $userApplication = null;
-            if (Auth::check()) {
+            $user = $this->getAuthenticatedUser();
+            if ($user) {
                 try {
                     $userApplication = JobApplication::where('job_id', $job->id)
-                        ->where('user_id', Auth::id())
+                        ->where('user_id', $user->id)
                         ->first();
                     $hasApplied = !is_null($userApplication);
                 } catch (\Exception $e) {
@@ -222,9 +223,9 @@ class JobController extends Controller
             // Get student's application limits
             $applicationLimit = 10;
             $userApplicationCount = 0;
-            if (Auth::check()) {
+            if ($user) {
                 try {
-                    $userApplicationCount = JobApplication::where('user_id', Auth::id())->count();
+                    $userApplicationCount = JobApplication::where('user_id', $user->id)->count();
                 } catch (\Exception $e) {
                     // JobApplication table might not exist
                 }
@@ -387,9 +388,15 @@ class JobController extends Controller
             return back()->with('error', 'This job is no longer accepting applications.');
         }
 
+        // Get authenticated user from any guard
+        $user = $this->getAuthenticatedUser();
+        if (!$user) {
+            return back()->with('error', 'You must be logged in to apply for this job.');
+        }
+
         // Check if user has already applied
         $existingApplication = JobApplication::where('job_id', $job->id)
-            ->where('user_id', Auth::id())
+            ->where('user_id', $user->id)
             ->first();
 
         if ($existingApplication) {
@@ -409,11 +416,11 @@ class JobController extends Controller
         try {
             $application = new JobApplication();
             $application->job_id = $job->id;
-            $application->user_id = Auth::id();
+            $application->user_id = $user->id;
             $application->job_post_user_id = $job->user_id;
 
             // Get student profile if exists
-            $studentProfile = StudentProfile::where('user_id', Auth::id())->first();
+            $studentProfile = StudentProfile::where('user_id', $user->id)->first();
             if ($studentProfile) {
                 $application->student_profile_id = $studentProfile->id;
             }
@@ -464,8 +471,13 @@ class JobController extends Controller
      */
     public function myApplications()
     {
+        $user = $this->getAuthenticatedUser();
+        if (!$user) {
+            return redirect('/login')->with('error', 'Please login to view your applications.');
+        }
+
         $applications = JobApplication::with(['job', 'job.supplierCategory'])
-            ->where('user_id', Auth::id())
+            ->where('user_id', $user->id)
             ->latest('applied_at')
             ->paginate(10);
 
@@ -549,12 +561,33 @@ class JobController extends Controller
     }
 
     /**
+     * Get authenticated user from any guard
+     */
+    private function getAuthenticatedUser()
+    {
+        // Try different guards to get the user
+        if (Auth::guard('student')->check()) {
+            return Auth::guard('student')->user();
+        } elseif (Auth::guard('web')->check()) {
+            return Auth::guard('web')->user();
+        } elseif (Auth::guard('main')->check()) {
+            return Auth::guard('main')->user();
+        } elseif (Auth::guard('supplier')->check()) {
+            return Auth::guard('supplier')->user();
+        } elseif (Auth::check()) {
+            return Auth::user();
+        }
+        
+        return null;
+    }
+
+    /**
      * Authorize job access (owner, admin, company, supplier can edit/delete)
      */
     private function authorizeJob(Job $job)
     {
-        $user = Auth::user();
-        if ($job->user_id !== Auth::id() && !in_array($user->type, ['admin', 'company', 'supplier'])) {
+        $user = $this->getAuthenticatedUser();
+        if (!$user || ($job->user_id !== $user->id && !in_array($user->type, ['admin', 'company', 'supplier']))) {
             abort(403, 'Unauthorized action.');
         }
     }

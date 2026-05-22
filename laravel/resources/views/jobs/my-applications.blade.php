@@ -341,4 +341,3 @@ document.addEventListener('click', function(event) {
             </div>
         </div>
     </div>
-@endsection

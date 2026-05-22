@@ -3,6 +3,8 @@
 @section('title', 'Job Details - WorldMakers.in')
 
 @push('styles')
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <style>
     /* Sidebar styles for frontend layout */
     .main-sidebar {
@@ -303,13 +305,9 @@
                             </div>
                         @else
                             @if($job->is_active ?? true)
-                                <form action="{{ route('jobs.apply', $job) }}" method="POST"
-                                      enctype="multipart/form-data">
-                                    @csrf
-                                    <button type="submit" class="btn-apply">
-                                        <i class="fas fa-paper-plane"></i> Apply for Job
-                                    </button>
-                                </form>
+                                <button type="button" class="btn-apply" data-bs-toggle="modal" data-bs-target="#applyModal">
+                                    <i class="fas fa-paper-plane"></i> Apply for Job
+                                </button>
                             @else
                                 <button class="btn-applied" disabled>
                                     <i class="fas fa-ban"></i> Applications Closed
@@ -333,6 +331,9 @@
             </div>
         </div>
     </div>
+
+<!-- Include Shared Apply Modal -->
+@include('includes.apply-modal')
 @endsection
 
 @push('scripts')
