@@ -2,26 +2,46 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\SubscriptionService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class SubscriptionController extends Controller
 {
+    protected $subscriptionService;
+
+    public function __construct(SubscriptionService $subscriptionService)
+    {
+        $this->subscriptionService = $subscriptionService;
+    }
+
+    /**
+     * Show available subscription plans
+     */
+    public function plans()
+    {
+        $user = $this->getAuthenticatedUser();
+        $userType = $user->type ?? 'student';
+        
+        // Get available plans for user type
+        $plans = $this->subscriptionService->getAvailablePlans($userType);
+        
+        // Get current subscription if user is logged in
+        $currentSubscription = null;
+        if ($user) {
+            $currentSubscription = $this->subscriptionService->getCurrentSubscription($user);
+        }
+
+        return view('subscription.plans', compact('user', 'userType', 'plans', 'currentSubscription'));
+    }
+
     /**
      * Show user's current subscription plan
      */
     public function myPlan()
     {
         // Get user from appropriate guard
-        $user = null;
-        $guardName = 'web';
-        
-        if (Auth::guard('student')->check()) {
-            $user = Auth::guard('student')->user();
-            $guardName = 'student';
-        } elseif (Auth::guard('web')->check()) {
-            $user = Auth::guard('web')->user();
-        }
+        $user = $this->getAuthenticatedUser();
         
         if (!$user) {
             return redirect()->route('login')->with('error', 'Please login to view your subscription.');
@@ -29,37 +49,20 @@ class SubscriptionController extends Controller
 
         $userType = $user->type ?? 'student';
         
-        // Get subscription info
-        $latestOrder = \App\Models\Order::where('email', $user->email)
-            ->where('status', 'completed')
-            ->orderBy('created_at', 'desc')
-            ->first();
-
-        // Job limits based on plan
-        $jobLimits = [
-            'FREE' => 2,
-            'SILVER' => 10,
-            'GOLD' => 25,
-            'DIAMOND' => 50
-        ];
+        // Get subscription stats using the service
+        $stats = $this->subscriptionService->getSubscriptionStats($user);
+        $subscription = $this->subscriptionService->getCurrentSubscription($user);
         
-        $currentPlan = $latestOrder ? $latestOrder->plan_name : 'FREE';
-        $jobLimit = $jobLimits[$currentPlan] ?? 2;
-        
-        // Count jobs posted by user (for supplier/company)
-        $jobsPosted = 0;
-        if (in_array($userType, ['supplier', 'company'])) {
-            $jobsPosted = \App\Models\Job::where('user_id', $user->id)->count();
-        }
-        
-        $jobsRemaining = max(0, $jobLimit - $jobsPosted);
+        // Get subscription logs
+        $logs = $subscription->subscriptionLogs()
+                           ->orderBy('created_at', 'desc')
+                           ->limit(50)
+                           ->get();
 
-        // Get all orders for this user
-        $orders = \App\Models\Order::where('email', $user->email)
-            ->orderBy('created_at', 'desc')
-            ->get();
+        // Get available plans for upgrade
+        $availablePlans = $this->subscriptionService->getAvailablePlans($userType);
 
-        return view('subscription.my-plan', compact('user', 'userType', 'latestOrder', 'currentPlan', 'jobLimit', 'jobsPosted', 'jobsRemaining', 'orders'));
+        return view('subscription.my-plan', compact('user', 'userType', 'stats', 'subscription', 'logs', 'availablePlans'));
     }
 
     /**
@@ -67,16 +70,7 @@ class SubscriptionController extends Controller
      */
     public function billing()
     {
-        // Get user from appropriate guard
-        $user = null;
-        $guardName = 'web';
-        
-        if (Auth::guard('student')->check()) {
-            $user = Auth::guard('student')->user();
-            $guardName = 'student';
-        } elseif (Auth::guard('web')->check()) {
-            $user = Auth::guard('web')->user();
-        }
+        $user = $this->getAuthenticatedUser();
         
         if (!$user) {
             return redirect()->route('login')->with('error', 'Please login to view your billing history.');
@@ -84,7 +78,14 @@ class SubscriptionController extends Controller
 
         $userType = $user->type ?? 'student';
         
-        // Get all orders for this user
+        // Get subscription logs for billing history
+        $subscription = $this->subscriptionService->getCurrentSubscription($user);
+        $logs = $subscription->subscriptionLogs()
+                           ->whereIn('action', ['subscribed', 'upgraded', 'renewed'])
+                           ->orderBy('created_at', 'desc')
+                           ->paginate(20);
+
+        // Get all orders for this user (legacy)
         $orders = \App\Models\Order::where('email', $user->email)
             ->orderBy('created_at', 'desc')
             ->paginate(10);
@@ -92,8 +93,58 @@ class SubscriptionController extends Controller
         // Calculate totals
         $totalSpent = $orders->sum('amount');
         $completedOrders = $orders->where('status', 'completed')->count();
-        $pendingOrders = $orders->where('status', 'pending')->count();
 
-        return view('subscription.billing', compact('user', 'userType', 'orders', 'totalSpent', 'completedOrders', 'pendingOrders'));
+        return view('subscription.billing', compact('user', 'userType', 'logs', 'orders', 'totalSpent', 'completedOrders'));
+    }
+
+    /**
+     * Process subscription upgrade
+     */
+    public function upgrade(Request $request)
+    {
+        $user = $this->getAuthenticatedUser();
+        
+        if (!$user) {
+            return response()->json(['success' => false, 'message' => 'Please login to upgrade your subscription.']);
+        }
+
+        $planName = $request->input('plan_name');
+        $price = $request->input('price');
+
+        if (!$planName) {
+            return response()->json(['success' => false, 'message' => 'Invalid plan selected.']);
+        }
+
+        $success = $this->subscriptionService->changeSubscription($user, $planName, $price);
+
+        if ($success) {
+            return response()->json([
+                'success' => true, 
+                'message' => 'Subscription upgraded successfully!',
+                'redirect' => route('subscription.my-plan')
+            ]);
+        } else {
+            return response()->json(['success' => false, 'message' => 'Failed to upgrade subscription. Please try again.']);
+        }
+    }
+
+    /**
+     * Get authenticated user from any guard
+     */
+    private function getAuthenticatedUser()
+    {
+        if (Auth::guard('student')->check()) {
+            return Auth::guard('student')->user();
+        } elseif (Auth::guard('web')->check()) {
+            return Auth::guard('web')->user();
+        } elseif (Auth::guard('main')->check()) {
+            return Auth::guard('main')->user();
+        } elseif (Auth::guard('supplier')->check()) {
+            return Auth::guard('supplier')->user();
+        } elseif (Auth::check()) {
+            return Auth::user();
+        }
+        
+        return null;
     }
 }

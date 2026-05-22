@@ -87,4 +87,5 @@ Route::middleware('auth:student,web')->group(function () {
     // Subscription routes
     Route::get('/subscription/my-plan', [App\Http\Controllers\SubscriptionController::class, 'myPlan'])->name('subscription.my-plan');
     Route::get('/subscription/billing', [App\Http\Controllers\SubscriptionController::class, 'billing'])->name('subscription.billing');
+    Route::post('/subscription/upgrade', [App\Http\Controllers\SubscriptionController::class, 'upgrade'])->name('subscription.upgrade');
 });

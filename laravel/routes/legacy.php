@@ -28,6 +28,7 @@ Route::post('/register/student/submit', [StudentRegistrationController::class, '
 // Student CRUD Routes (for admin or authenticated users)
 Route::prefix('admin/students')->group(function () {
     Route::get('/', [StudentManagementController::class, 'index'])->name('students.index');
+    Route::get('/category/{category}', [StudentManagementController::class, 'studentsByCategory'])->name('students.by.category');
     Route::get('/create', [StudentManagementController::class, 'create'])->name('students.create');
     Route::post('/store', [StudentManagementController::class, 'store'])->name('students.store');
     Route::get('/{id}/edit', [StudentManagementController::class, 'edit'])->name('students.edit');
@@ -88,9 +89,7 @@ Route::get('/api/suppliers/{supplierId}', [SupplierController::class, 'getSuppli
 Route::get('/api/supplier-categories', [SupplierController::class, 'getCategories']);
 
 // Subscription Routes
-Route::get('/subscription/plans', function () {
-    return view('maker.subscription.plans');
-});
+Route::get('/subscription/plans', [App\Http\Controllers\SubscriptionController::class, 'plans'])->name('subscription.plans');
 
 // Checkout Routes
 Route::get('/checkout', [CheckoutController::class, 'index']);

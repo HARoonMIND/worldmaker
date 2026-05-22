@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Student;
+use App\Models\StudentProfile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -14,8 +15,37 @@ class StudentManagementController extends Controller
 {
     public function index()
     {
-        $students = Student::orderBy('created_at', 'desc')->paginate(15);
-        return view('admin.students.index', compact('students'));
+        // Get unique courses from student profiles
+        $categories = StudentProfile::whereNotNull('course')
+                                    ->where('course', '!=', '')
+                                    ->distinct('course')
+                                    ->pluck('course')
+                                    ->sort()
+                                    ->values();
+        
+        return view('maker.student.categories', compact('categories'));
+    }
+
+    public function studentsByCategory($category)
+    {
+        // Get students by course category
+        $students = StudentProfile::where('course', $category)
+                                  ->with('user')
+                                  ->orderBy('created_at', 'desc')
+                                  ->get()
+                                  ->map(function ($student) {
+                                      return [
+                                          'id' => $student->id,
+                                          'name' => $student->user->name ?? 'N/A',
+                                          'email' => $student->user->email ?? 'N/A',
+                                          'mobile' => $student->mobile ?? 'N/A',
+                                          'course' => $student->course ?? 'N/A',
+                                          'city' => $student->city ?? 'N/A',
+                                          'photo' => $student->photo ?? null,
+                                      ];
+                                  });
+        
+        return view('maker.student.students_by_category', compact('students', 'category'));
     }
 
     public function store(Request $request)

@@ -7,6 +7,7 @@ use App\Models\JobApplication;
 use App\Models\SupplierCategory;
 use App\Models\Supplier;
 use App\Models\StudentProfile;
+use App\Services\SubscriptionService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -15,6 +16,13 @@ use Illuminate\Support\Str;
 
 class JobController extends Controller
 {
+    protected $subscriptionService;
+
+    public function __construct(SubscriptionService $subscriptionService)
+    {
+        $this->subscriptionService = $subscriptionService;
+    }
+
     /**
      * Display a listing of jobs
      */
@@ -403,13 +411,32 @@ class JobController extends Controller
             return back()->with('error', 'You have already applied for this job.');
         }
 
-        $validated = $request->validate([
-            'full_name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'message' => 'required|string|max:5000',
-            'cv' => 'required|file|mimes:pdf,doc,docx|max:5120',
-            'terms' => 'required|accepted',
-        ]);
+        // Check subscription quota for job applications
+        if (!$this->subscriptionService->canApplyForJob($user)) {
+            return back()->with('error', 'You have reached your job application limit. Please upgrade your subscription to apply for more jobs.');
+        }
+
+        // Validate the request
+        try {
+            $validationRules = [
+                'full_name' => 'required|string|max:255',
+                'email' => 'required|email|max:255',
+                'message' => 'required|string|max:5000',
+                'terms' => 'required|accepted',
+            ];
+            
+            // CV is required only if user doesn't have an existing resume
+            $studentProfile = StudentProfile::where('user_id', $user->id)->first();
+            if (!$studentProfile || !$studentProfile->resume) {
+                $validationRules['cv'] = 'required|file|mimes:pdf,doc,docx|max:5120';
+            } else {
+                $validationRules['cv'] = 'nullable|file|mimes:pdf,doc,docx|max:5120';
+            }
+            
+            $validated = $request->validate($validationRules);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return back()->withErrors($e->errors())->withInput();
+        }
 
         DB::beginTransaction();
 
@@ -435,12 +462,18 @@ class JobController extends Controller
             // Handle CV/resume upload
             if ($request->hasFile('cv')) {
                 $cv = $request->file('cv');
-                $cvName = 'cv-' . Auth::id() . '-' . $job->id . '-' . time() . '.' . $cv->getClientOriginalExtension();
-                $cvPath = $cv->storeAs('resumes', $cvName, 'private');
+                $cvName = 'cv-' . $user->id . '-' . $job->id . '-' . time() . '.' . $cv->getClientOriginalExtension();
+                $cvPath = $cv->storeAs('resumes', $cvName, 'public');
                 $application->resume_path = $cvPath;
+            } elseif ($studentProfile && $studentProfile->resume) {
+                // Use existing resume from student profile
+                $application->resume_path = $studentProfile->resume;
             }
 
             $application->save();
+
+            // Use subscription quota
+            $this->subscriptionService->useJobApplication($user, $job->id);
 
             DB::commit();
 
@@ -449,7 +482,9 @@ class JobController extends Controller
 
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->with('error', 'Failed to submit application. Please try again.');
+            \Log::error('Job application failed: ' . $e->getMessage());
+            \Log::error('Request data: ' . json_encode($request->all()));
+            return back()->with('error', 'Failed to submit application. Error: ' . $e->getMessage())->withInput();
         }
     }
 
