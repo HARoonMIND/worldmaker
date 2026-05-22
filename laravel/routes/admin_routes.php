@@ -214,4 +214,9 @@ Route::middleware(['auth'])->group(function () {
     ]);
     Route::post(config('laraadmin.adminRoute') . '/banners/{banner}/toggle', 'BannerController@toggleStatus')->name('admin.banners.toggle');
 
+    /* ================== Sliders ================== */
+    Route::resource(config('laraadmin.adminRoute') . '/sliders', 'SliderController');
+    Route::post(config('laraadmin.adminRoute') . '/sliders/{slider}/toggle', 'SliderController@toggleStatus')->name('sliders.toggle');
+    Route::post(config('laraadmin.adminRoute') . '/sliders/update-order', 'SliderController@updateOrder')->name('sliders.updateOrder');
+
 });

@@ -141,6 +141,12 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                     </a>
                 </li>
                 <li>
+                    <a href="{{ url('/admin/sliders') }}">
+                        <i class="fa fa-image"></i>
+                        <span>Manage Sliders</span>
+                    </a>
+                </li>
+                <li>
                     <a href="{{ url('/admin/users') }}">
                         <i class="fa fa-users"></i>
                         <span>User Management</span>
@@ -220,6 +226,23 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                     <a href="{{ url('/my-jobs') }}">
                         <i class="fa fa-list"></i>
                         <span>My Jobs</span>
+                    </a>
+                </li>
+            @endif
+
+            {{-- Jobs Section for Students --}}
+            @if($user && $user->type == 'student')
+                <li class="header">JOBS</li>
+                <li <?php if (strpos(Request::url(), '/jobs') !== false && strpos(Request::url(), '/my-applications') === false): ?> class="active" <?php endif; ?>>
+                    <a href="{{ url('/jobs') }}">
+                        <i class="fa fa-briefcase"></i>
+                        <span>Browse Jobs</span>
+                    </a>
+                </li>
+                <li <?php if (strpos(Request::url(), '/my-applications') !== false): ?> class="active" <?php endif; ?>>
+                    <a href="{{ url('/my-applications') }}">
+                        <i class="fa fa-file-text"></i>
+                        <span>My Applications</span>
                     </a>
                 </li>
             @endif
