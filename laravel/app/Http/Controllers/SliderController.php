@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\SliderImage;
+use App\Models\Banner;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
@@ -15,7 +15,7 @@ class SliderController extends Controller
     public function index()
     {
         try {
-            $sliders = SliderImage::orderBy('sort_order')->get();
+            $sliders = Banner::orderBy('priority')->get();
             return view('admin.sliders.index', compact('sliders'));
         } catch (\Exception $e) {
             // Log the error and show a simple error page
@@ -29,8 +29,8 @@ class SliderController extends Controller
             // Check if table doesn't exist
             if (strpos($e->getMessage(), "Base table or view not found") !== false) {
                 return response()->view('errors.migration', [
-                    'message' => 'Slider images table not found. Please run the migration.',
-                    'migration' => 'php artisan migrate --path=database/migrations/2026_05_22_093255_create_slider_images_table.php'
+                    'message' => 'Banners table not found. Please check your database setup.',
+                    'migration' => 'php artisan migrate'
                 ], 500);
             }
             
@@ -66,17 +66,19 @@ class SliderController extends Controller
             return back()->withErrors($validator)->withInput();
         }
 
-        $imagePath = $request->file('image')->store('sliders', 'public');
+        $imagePath = $request->file('image')->store('banners', 'public');
 
-        $maxSortOrder = SliderImage::max('sort_order') ?? 0;
+        $maxPriority = Banner::max('priority') ?? 0;
 
-        SliderImage::create([
+        Banner::create([
             'title' => $request->title,
-            'description' => $request->description,
+            'caption' => $request->description,
             'image_path' => $imagePath,
             'link_url' => $request->link_url,
-            'is_active' => $request->has('is_active'),
-            'sort_order' => $maxSortOrder + 1,
+            'is_enabled' => $request->has('is_active'),
+            'priority' => $maxPriority + 1,
+            'from_date' => now(),
+            'to_date' => null,
         ]);
 
         return redirect()->route('sliders.index')->with('success', 'Slider image created successfully.');
@@ -95,7 +97,7 @@ class SliderController extends Controller
      */
     public function edit(string $id)
     {
-        $slider = SliderImage::findOrFail($id);
+        $slider = Banner::findOrFail($id);
         return view('admin.sliders.edit', compact('slider'));
     }
 
@@ -104,7 +106,7 @@ class SliderController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $slider = SliderImage::findOrFail($id);
+        $slider = Banner::findOrFail($id);
 
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
@@ -120,9 +122,9 @@ class SliderController extends Controller
 
         $data = [
             'title' => $request->title,
-            'description' => $request->description,
+            'caption' => $request->description,
             'link_url' => $request->link_url,
-            'is_active' => $request->has('is_active'),
+            'is_enabled' => $request->has('is_active'),
         ];
 
         if ($request->hasFile('image')) {
@@ -130,7 +132,7 @@ class SliderController extends Controller
             if ($slider->image_path) {
                 Storage::disk('public')->delete($slider->image_path);
             }
-            $data['image_path'] = $request->file('image')->store('sliders', 'public');
+            $data['image_path'] = $request->file('image')->store('banners', 'public');
         }
 
         $slider->update($data);
@@ -143,7 +145,7 @@ class SliderController extends Controller
      */
     public function destroy(string $id)
     {
-        $slider = SliderImage::findOrFail($id);
+        $slider = Banner::findOrFail($id);
         
         // Delete image
         if ($slider->image_path) {
@@ -160,11 +162,11 @@ class SliderController extends Controller
      */
     public function toggleStatus(string $id)
     {
-        $slider = SliderImage::findOrFail($id);
-        $slider->is_active = !$slider->is_active;
+        $slider = Banner::findOrFail($id);
+        $slider->is_enabled = !$slider->is_enabled;
         $slider->save();
 
-        return response()->json(['success' => true, 'status' => $slider->is_active]);
+        return response()->json(['success' => true, 'status' => $slider->is_enabled]);
     }
 
     /**
@@ -175,7 +177,7 @@ class SliderController extends Controller
         $order = $request->input('order');
         
         foreach ($order as $index => $id) {
-            SliderImage::where('id', $id)->update(['sort_order' => $index]);
+            Banner::where('id', $id)->update(['priority' => $index]);
         }
 
         return response()->json(['success' => true]);
