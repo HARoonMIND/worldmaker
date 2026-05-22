@@ -34,11 +34,6 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto align-items-center">
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ url('/') }}">
-                        Home
-                    </a>
-                </li>
                 <li class="nav-item" style="display: none;">
                     <a class="nav-link" href="{{ route('jobs.browse') }}">
                         Find Jobs
@@ -70,7 +65,8 @@
                     </a>
                 </li>
 
-                <!-- Registration Dropdown -->
+                <!-- Registration Dropdown - Only show for guests -->
+                @if(!auth()->check() && !auth()->guard('student')->check() && !auth()->guard('main')->check() && !auth()->guard('supplier')->check())
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
                        data-bs-toggle="dropdown" aria-expanded="false">
@@ -88,6 +84,7 @@
                             </a></li>
                     </ul>
                 </li>
+                @endif
 
                 <!-- Post a Job - Show for supplier/company, redirect to registration for guests, hide for students -->
                 @php

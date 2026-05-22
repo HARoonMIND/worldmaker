@@ -11,25 +11,83 @@
             <form action="{{ route('jobs.apply', $job) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-body">
+                    @php
+                        // Get student profile data
+                        $user = auth()->user();
+                        if (!$user) {
+                            $user = auth()->guard('student')->user();
+                        }
+                        if (!$user) {
+                            $user = auth()->guard('main')->user();
+                        }
+                        
+                        $studentProfile = null;
+                        if ($user) {
+                            $studentProfile = \App\Models\StudentProfile::where('user_id', $user->id)->first();
+                        }
+                        
+                        $hasResume = $studentProfile && $studentProfile->resume;
+                        $resumeUrl = $hasResume ? '/laravel/storage/app/public/' . $studentProfile->resume : null;
+                    @endphp
+                    
                     <div class="mb-3">
                         <label for="fullName" class="form-label">Full name <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="fullName" name="full_name" value="{{ $currentUser->name ?? auth()->user()->name ?? '' }}" required>
+                        <input type="text" class="form-control" id="fullName" name="full_name" value="{{ $currentUser->name ?? $user->name ?? '' }}" required>
                     </div>
                     <div class="mb-3">
                         <label for="email" class="form-label">Email address <span class="text-danger">*</span></label>
-                        <input type="email" class="form-control" id="email" name="email" value="{{ $currentUser->email ?? auth()->user()->email ?? '' }}" required>
+                        <input type="email" class="form-control" id="email" name="email" value="{{ $currentUser->email ?? $user->email ?? '' }}" required>
                     </div>
                     <div class="mb-3">
                         <label for="message" class="form-label">Cover Letter <span class="text-danger">*</span></label>
                         <textarea class="form-control" id="message" name="message" rows="4" placeholder="Tell the employer why you're interested in this position and why you'd be a good fit." required></textarea>
                     </div>
-                    <div class="mb-3">
-                        <label for="cv" class="form-label">Upload CV/Resume <span class="text-danger">*</span></label>
-                        <input type="file" class="form-control" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
-                        <div class="form-text text-muted">
-                            Accepted formats: PDF, DOC, DOCX. Maximum file size: 5MB.
+                    
+                    @if($hasResume)
+                        <div class="mb-3">
+                            <label class="form-label">Current Resume</label>
+                            <div class="alert alert-info d-flex align-items-center justify-content-between">
+                                <div>
+                                    <i class="fas fa-file-pdf me-2"></i>
+                                    <span>Resume already uploaded</span>
+                                    <br>
+                                    <small class="text-muted">This resume will be used for your application</small>
+                                </div>
+                                <div>
+                                    <a href="{{ $resumeUrl }}" target="_blank" class="btn btn-sm btn-outline-primary me-2">
+                                        <i class="fas fa-eye me-1"></i>View
+                                    </a>
+                                    <a href="{{ $resumeUrl }}" download class="btn btn-sm btn-outline-success">
+                                        <i class="fas fa-download me-1"></i>Download
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="replaceResume" onchange="toggleResumeUpload()">
+                                <label class="form-check-label" for="replaceResume">
+                                    Replace with a different resume
+                                </label>
+                            </div>
                         </div>
-                    </div>
+                        
+                        <div class="mb-3" id="newResumeSection" style="display: none;">
+                            <label for="cv" class="form-label">Upload New Resume</label>
+                            <input type="file" class="form-control" id="cv" name="cv" accept=".pdf,.doc,.docx">
+                            <div class="form-text text-muted">
+                                Accepted formats: PDF, DOC, DOCX. Maximum file size: 5MB.
+                            </div>
+                        </div>
+                    @else
+                        <div class="mb-3">
+                            <label for="cv" class="form-label">Upload CV/Resume <span class="text-danger">*</span></label>
+                            <input type="file" class="form-control" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                            <div class="form-text text-muted">
+                                Accepted formats: PDF, DOC, DOCX. Maximum file size: 5MB.
+                            </div>
+                        </div>
+                    @endif
+                    
                     <div class="mb-3 form-check">
                         <input type="checkbox" class="form-check-input" id="terms" name="terms" required>
                         <label class="form-check-label" for="terms">

@@ -436,7 +436,7 @@
                     @endif
                 </div>
                 <div class="col-md-3 col-sm-6 col-xs-6">
-                    <a href="#" class="dashboard-card">
+                    <a href="{{ url('/jobs') }}" class="dashboard-card">
                         <div class="icon-box">
                             <i class="bi bi-search" style="font-size: 3rem;"></i>
                         </div>
@@ -444,7 +444,7 @@
                     </a>
                 </div>
                 <div class="col-md-3 col-sm-6 col-xs-6">
-                    <a href="#" class="dashboard-card">
+                    <a href="{{ url('/profile') }}" class="dashboard-card">
                         <div class="icon-box">
                             <i class="bi bi-person" style="font-size: 3rem;"></i>
                         </div>
@@ -452,11 +452,11 @@
                     </a>
                 </div>
                 <div class="col-md-3 col-sm-6 col-xs-6">
-                    <a href="#" class="dashboard-card">
+                    <a href="{{ route('jobs.my-applications') }}" class="dashboard-card">
                         <div class="icon-box">
-                            <i class="bi bi-bookmark" style="font-size: 3rem;"></i>
+                            <i class="bi bi-file-earmark-check" style="font-size: 3rem;"></i>
                         </div>
-                        <p>Saved Jobs</p>
+                        <p>My Applications</p>
                     </a>
                 </div>
             </div>
