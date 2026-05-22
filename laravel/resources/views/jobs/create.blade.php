@@ -220,14 +220,14 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>Job Type <span class="text-danger">*</span></label>
-                                <select name="job_type" class="form-control" required>
-                                    <option value="">Select Type</option>
-                                    <option value="full-time" {{ old('job_type') == 'full-time' ? 'selected' : '' }}>Full Time</option>
-                                    <option value="part-time" {{ old('job_type') == 'part-time' ? 'selected' : '' }}>Part Time</option>
-                                    <option value="contract" {{ old('job_type') == 'contract' ? 'selected' : '' }}>Contract</option>
-                                    <option value="freelance" {{ old('job_type') == 'freelance' ? 'selected' : '' }}>Freelance</option>
-                                    <option value="internship" {{ old('job_type') == 'internship' ? 'selected' : '' }}>Internship</option>
+                                <select name="job_type[]" class="form-control" multiple required>
+                                    <option value="full-time" {{ in_array('full-time', old('job_type', [])) ? 'selected' : '' }}>Full Time</option>
+                                    <option value="part-time" {{ in_array('part-time', old('job_type', [])) ? 'selected' : '' }}>Part Time</option>
+                                    <option value="contract" {{ in_array('contract', old('job_type', [])) ? 'selected' : '' }}>Contract</option>
+                                    <option value="freelance" {{ in_array('freelance', old('job_type', [])) ? 'selected' : '' }}>Freelance</option>
+                                    <option value="internship" {{ in_array('internship', old('job_type', [])) ? 'selected' : '' }}>Internship</option>
                                 </select>
+                                <small class="text-muted">Hold Ctrl/Cmd to select multiple</small>
                             </div>
                         </div>
                     </div>
@@ -235,18 +235,9 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Job Poster Type <span class="text-danger">*</span></label>
-                                <select name="job_poster_type" id="job_poster_type" class="form-control" required>
-                                    <option value="">Select Type</option>
-                                    <option value="supplier" {{ old('job_poster_type') == 'supplier' ? 'selected' : '' }}>Supplier</option>
-                                    <option value="company" {{ old('job_poster_type') == 'company' ? 'selected' : '' }}>Company</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
+                                <input type="hidden" name="job_poster_type" id="job_poster_type" value="{{ auth()->check() && auth()->user()->type == 'company' ? 'company' : 'supplier' }}">
                                 <label>Location <span class="text-danger">*</span></label>
-                                <input type="text" name="location" class="form-control" required 
+                                <input type="text" name="location" class="form-control" required
                                        placeholder="e.g. New York, NY" value="{{ old('location') }}">
                             </div>
                         </div>
@@ -258,15 +249,23 @@
                                 <label>Category <span class="text-danger">*</span></label>
                                 <select name="category_id" id="category_id" class="form-control" required>
                                     <option value="">Select Category</option>
+                                    @foreach($categories as $category)
+                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Type Category <span class="text-danger">*</span></label>
-                                <select name="type_category_id" id="type_category_id" class="form-control" required>
-                                    <option value="">Select Type Category</option>
+                                <select name="type_category_id[]" id="type_category_id" class="form-control" multiple required>
+                                    <option value="non-technical" {{ in_array('non-technical', old('type_category_id', [])) ? 'selected' : '' }}>Non-Technical Job</option>
+                                    <option value="technical" {{ in_array('technical', old('type_category_id', [])) ? 'selected' : '' }}>Technical Job</option>
+                                    @foreach($typeCategories as $typeCategory)
+                                        <option value="{{ $typeCategory->id }}" {{ in_array($typeCategory->id, old('type_category_id', [])) ? 'selected' : '' }}>{{ $typeCategory->name }}</option>
+                                    @endforeach
                                 </select>
+                                <small class="text-muted">Hold Ctrl/Cmd to select multiple</small>
                             </div>
                         </div>
                     </div>
@@ -518,17 +517,34 @@ jQuery(document).ready(function($) {
         var posterType = $(this).val();
         var categorySelect = $('#category_id');
         var typeCategorySelect = $('#type_category_id');
-        
+
         // Clear current options
         categorySelect.html('<option value="">Select Category</option>');
         typeCategorySelect.html('<option value="">Select Type Category</option>');
-        
+
         if (posterType && categories[posterType]) {
             // Add new options based on poster type for Category
             categories[posterType].forEach(function(category) {
                 categorySelect.append('<option value="' + category.id + '">' + category.name + '</option>');
             });
-            
+
+            // Fetch supplier/company data for Type Category
+            fetchTypeCategories(posterType);
+        }
+    });
+
+    // Trigger category population on page load based on auto-set job poster type
+    $(document).ready(function() {
+        var posterType = $('#job_poster_type').val();
+        if (posterType && categories[posterType]) {
+            var categorySelect = $('#category_id');
+            var typeCategorySelect = $('#type_category_id');
+
+            // Add new options based on poster type for Category
+            categories[posterType].forEach(function(category) {
+                categorySelect.append('<option value="' + category.id + '">' + category.name + '</option>');
+            });
+
             // Fetch supplier/company data for Type Category
             fetchTypeCategories(posterType);
         }
@@ -663,8 +679,7 @@ document.addEventListener('click', function(event) {
 });
 </script>
 @endpush
-    
+
             </div>
         </div>
     </div>
-@endsection

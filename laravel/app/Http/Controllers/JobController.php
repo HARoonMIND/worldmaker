@@ -71,19 +71,33 @@ class JobController extends Controller
     public function create()
     {
         try {
-            // Get categories for dropdown
-            $categories = SupplierCategory::where('is_active', true)->orderBy('sort_order')->get();
+            // Determine user type and fetch appropriate categories
+            $userType = Auth::check() ? Auth::user()->type : 'supplier';
+            $jobPosterType = $userType === 'company' ? 'company' : 'supplier';
+
+            // Get categories based on user type
+            if ($jobPosterType === 'company') {
+                // For companies, use SupplierCategory as categories (same categories apply)
+                $categories = SupplierCategory::where('is_active', true)->orderBy('sort_order')->get();
+                // For company type categories, use empty collection since CompanyCategory model doesn't exist
+                $typeCategories = collect();
+            } else {
+                $categories = SupplierCategory::where('is_active', true)->orderBy('sort_order')->get();
+                $typeCategories = Supplier::where('is_active', true)->orderBy('name')->get();
+            }
 
             // Get user's job posting limit
             $jobPostLimit = 4; // Default limit
             $postedJobsCount = Job::where('user_id', Auth::id())->count();
             $remainingPosts = max(0, $jobPostLimit - $postedJobsCount);
 
-            return view('jobs.create', compact('categories', 'jobPostLimit', 'postedJobsCount', 'remainingPosts'));
+            return view('jobs.create', compact('categories', 'typeCategories', 'jobPosterType', 'jobPostLimit', 'postedJobsCount', 'remainingPosts'));
         } catch (\Exception $e) {
             // Fallback if database fails
             return view('jobs.create', [
                 'categories' => collect(),
+                'typeCategories' => collect(),
+                'jobPosterType' => 'supplier',
                 'jobPostLimit' => 4,
                 'postedJobsCount' => 0,
                 'remainingPosts' => 4
@@ -99,10 +113,12 @@ class JobController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'location' => 'required|string|max:255',
-            'job_type' => 'required|in:full-time,part-time,contract,internship,freelance',
+            'job_type' => 'required|array|min:1',
+            'job_type.*' => 'required|in:full-time,part-time,contract,internship,freelance',
             'job_poster_type' => 'required|in:supplier,company',
             'category_id' => 'required|integer|min:1',
-            'type_category_id' => 'required|integer|min:1',
+            'type_category_id' => 'required|array|min:1',
+            'type_category_id.*' => 'required',
             'description' => 'required|string',
             'application_email' => 'required_without:application_url|nullable|email|max:255',
             'application_url' => 'required_without:application_email|nullable|url|max:255',
@@ -121,10 +137,10 @@ class JobController extends Controller
             $job = new Job();
             $job->title = $validated['title'];
             $job->location = $validated['location'];
-            $job->job_type = $validated['job_type'];
+            $job->job_type = json_encode($validated['job_type']);
             $job->job_poster_type = $validated['job_poster_type'];
             $job->category_id = $validated['category_id'];
-            $job->type_category_id = $validated['type_category_id'];
+            $job->type_category_id = json_encode($validated['type_category_id']);
             $job->description = $validated['description'];
             $job->application_email = $validated['application_email'];
             $job->application_url = $validated['application_url'];
@@ -533,11 +549,12 @@ class JobController extends Controller
     }
 
     /**
-     * Authorize job access (only owner can edit/delete)
+     * Authorize job access (owner, admin, company, supplier can edit/delete)
      */
     private function authorizeJob(Job $job)
     {
-        if ($job->user_id !== Auth::id() && !Auth::user()->hasRole('admin')) {
+        $user = Auth::user();
+        if ($job->user_id !== Auth::id() && !in_array($user->type, ['admin', 'company', 'supplier'])) {
             abort(403, 'Unauthorized action.');
         }
     }
