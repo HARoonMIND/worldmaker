@@ -6,8 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Hash;
 use App\User;
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
+use App\Helpers\Mailer;
 
 class ForgotPasswordController extends Controller
 {
@@ -48,30 +47,21 @@ class ForgotPasswordController extends Controller
         );
 
         try {
-            $mail = new PHPMailer(true);
-            $mail->isSMTP();
-            $mail->Host = 'mail.worldmakers.in';
-            $mail->SMTPAuth = true;
-            $mail->Username = 'noreply@worldmakers.in';
-            $mail->Password = '9BJoLjBcSw8GowxZ';
-            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-            $mail->Port = 587;
-            $mail->setFrom('noreply@worldmakers.in', 'WorldMakers.in');
-            $mail->addAddress($request->email, $user->name ?? 'User');
-            $mail->isHTML(true);
-            $mail->Subject = 'Reset Your WorldMakers.in Password';
-            
             $resetUrl = url(route('password.reset', ['token' => $token, 'email' => $request->email], false));
-            
+
             $emailContent = view('emails.password-reset', [
-                'user' => $user,
-                'token' => $token,
-                'resetUrl' => $resetUrl
+                'user'     => $user,
+                'token'    => $token,
+                'resetUrl' => $resetUrl,
             ])->render();
-            
-            $mail->Body = $emailContent;
-            $mail->send();
-            
+
+            Mailer::send(
+                $request->email,
+                $user->name ?? 'User',
+                'Reset Your WorldMakers.in Password',
+                $emailContent
+            );
+
             return back()->with('status', 'We have emailed your password reset link!');
         } catch (\Exception $e) {
             \Log::error('PHPMailer Error: ' . $e->getMessage());

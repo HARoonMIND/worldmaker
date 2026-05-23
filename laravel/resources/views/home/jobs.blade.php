@@ -6,87 +6,78 @@
 
     <!-- ===== TOP FILTER BAR ===== -->
     <section class="top-filter-section">
-        <div class="container">
-            <form method="GET" action="{{ route('jobs.browse') }}" id="filterForm">
+        <form method="GET" action="{{ route('jobs.browse') }}" id="filterForm">
 
-                {{-- Hidden category inputs (populated by modal) --}}
-                <div id="hiddenCategoryInputs">
-                    @foreach((array)request('category') as $catId)
-                        @if($catId)
-                            <input type="hidden" name="category[]" value="{{ $catId }}">
-                        @endif
-                    @endforeach
-                </div>
-
-                {{-- Row 1: Keywords + Location --}}
-                <div class="tf-row-1">
-                    <div class="tf-field">
-                        <i class="fas fa-search tf-icon"></i>
-                        <input type="text" name="search" class="tf-input" placeholder="Keywords" value="{{ request('search') }}">
-                    </div>
-                    <div class="tf-field">
-                        <i class="fas fa-map-marker-alt tf-icon"></i>
-                        <input type="text" name="location" class="tf-input" placeholder="Location" value="{{ request('location') }}">
-                    </div>
-                </div>
-
-                {{-- Row 2: Category dropdown trigger --}}
-                <div class="tf-row-2">
-                    <div class="tf-category-trigger" id="categoryTrigger" onclick="openCategoryModal()">
-                        <span id="categoryLabel">
-                            @php
-                                $selectedCatIds = (array)request('category');
-                                $selectedCatIds = array_filter($selectedCatIds);
-                                $selectedCatNames = $categories->whereIn('id', $selectedCatIds)->pluck('title')->toArray();
-                            @endphp
-                            {{ count($selectedCatNames) ? implode(', ', $selectedCatNames) : 'Choose a category...' }}
-                        </span>
-                        <i class="fas fa-chevron-down tf-caret"></i>
-                    </div>
-                </div>
-
-                {{-- Row 3: Search Button --}}
-                <div class="tf-row-3">
-                    <button type="submit" class="tf-search-btn">Search Jobs</button>
-                </div>
-
-                {{-- Row 4: Job Type Chips --}}
-                @php
-                    $jobTypes = [
-                        'Contract Base'   => 'contract',
-                        'Fresher'         => 'fresher',
-                        'Full time'       => 'full-time',
-                        'Intern'          => 'internship',
-                        'other'           => 'other',
-                        'Part time'       => 'part-time',
-                        'Technical'       => 'technical',
-                        'Temporary Base'  => 'temporary',
-                        'Work From Home'  => 'remote',
-                    ];
-                    $activeTypes = (array)request('type');
-                @endphp
-                <div class="tf-type-chips">
-                    @foreach($jobTypes as $label => $value)
-                        <label class="tf-chip {{ in_array($value, $activeTypes) ? 'active' : '' }}">
-                            <input type="checkbox" name="type[]" value="{{ $value }}" {{ in_array($value, $activeTypes) ? 'checked' : '' }} onchange="this.form.submit()">
-                            <span class="tf-chip-dot"></span>
-                            {{ $label }}
-                        </label>
-                    @endforeach
-                    @if(count($activeTypes) || count($selectedCatIds) || request('search') || request('location'))
-                        <a href="{{ route('jobs.browse') }}" class="tf-clear-link">
-                            <i class="fas fa-times-circle"></i> Clear
-                        </a>
+            {{-- Hidden category inputs (populated by modal) --}}
+            <div id="hiddenCategoryInputs">
+                @foreach((array)request('category') as $catId)
+                    @if($catId)
+                        <input type="hidden" name="category[]" value="{{ $catId }}">
                     @endif
-                </div>
+                @endforeach
+            </div>
 
-            </form>
-        </div>
+            {{-- Row 1: Keywords + Location + Category + Search Button (all inline) --}}
+            @php
+                $selectedCatIds = (array)request('category');
+                $selectedCatIds = array_filter($selectedCatIds);
+                $selectedCatNames = $categories->whereIn('id', $selectedCatIds)->pluck('title')->toArray();
+            @endphp
+            <div class="tf-main-row">
+                <div class="tf-field">
+                    <i class="fas fa-search tf-icon"></i>
+                    <input type="text" name="search" class="tf-input" placeholder="Keywords" value="{{ request('search') }}">
+                </div>
+                <div class="tf-divider"></div>
+                <div class="tf-field">
+                    <i class="fas fa-map-marker-alt tf-icon"></i>
+                    <input type="text" name="location" class="tf-input" placeholder="Location" value="{{ request('location') }}">
+                </div>
+                <div class="tf-divider"></div>
+                <div class="tf-field tf-field-cat" id="categoryTrigger" onclick="openCategoryModal()">
+                    <i class="fas fa-layer-group tf-icon"></i>
+                    <span id="categoryLabel" class="tf-input tf-cat-label">{{ count($selectedCatNames) ? implode(', ', $selectedCatNames) : 'Choose a category...' }}</span>
+                    <i class="fas fa-chevron-down tf-caret"></i>
+                </div>
+                <button type="submit" class="tf-search-btn"><i class="fas fa-search me-2"></i>Search Jobs</button>
+            </div>
+
+            {{-- Row 2: Job Type Chips --}}
+            @php
+                $jobTypes = [
+                    'Contract Base'   => 'contract',
+                    'Fresher'         => 'fresher',
+                    'Full time'       => 'full-time',
+                    'Intern'          => 'internship',
+                    'other'           => 'other',
+                    'Part time'       => 'part-time',
+                    'Technical'       => 'technical',
+                    'Temporary Base'  => 'temporary',
+                    'Work From Home'  => 'remote',
+                ];
+                $activeTypes = (array)request('type');
+            @endphp
+            <div class="tf-type-chips">
+                @foreach($jobTypes as $label => $value)
+                    <label class="tf-chip {{ in_array($value, $activeTypes) ? 'active' : '' }}">
+                        <input type="checkbox" name="type[]" value="{{ $value }}" {{ in_array($value, $activeTypes) ? 'checked' : '' }} onchange="this.form.submit()">
+                        <span class="tf-chip-dot"></span>
+                        {{ $label }}
+                    </label>
+                @endforeach
+                @if(count($activeTypes) || count($selectedCatIds) || request('search') || request('location'))
+                    <a href="{{ route('jobs.browse') }}" class="tf-clear-link">
+                        <i class="fas fa-times-circle"></i> Clear
+                    </a>
+                @endif
+            </div>
+
+        </form>
     </section>
 
     <!-- ===== JOBS LIST ===== -->
     <section class="jobs-section">
-        <div class="container">
+        <div class="jobs-page-inner">
 
             <div class="jobs-header-bar">
                 <h4>{{ $jobs->total() ?? 0 }} Jobs Found</h4>
@@ -271,347 +262,265 @@
 
 @endsection
 
-@section('styles')
+@push('styles')
 <style>
-    /* Page Header - Same as About page */
-    .page-header {
-        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
-        color: white;
-        padding: 60px 0;
-        text-align: center;
+    main.py-4 { padding-top: 0 !important; padding-bottom: 0 !important; }
+    /* ===== TOP FILTER SECTION ===== */
+    .top-filter-section {
+        background: linear-gradient(135deg, #1d4d5e 0%, #1a6b6b 100%);
+        padding: 16px 20px 0;
     }
-    .page-header h1 {
-        font-size: 42px;
-        font-weight: 700;
-        margin-bottom: 10px;
-    }
-    .page-header p {
-        font-size: 16px;
-        opacity: 0.9;
-    }
-    
-    /* Content Section */
-    .content-section {
-        padding: 40px 0 60px;
-        background: #f8f9fa;
-        min-height: calc(100vh - 200px);
-    }
-    
-    /* Filter Box */
-    .filter-box {
-        background: white;
-        border-radius: 16px;
-        padding: 24px;
-        box-shadow: 0 12px 32px rgba(15, 83, 101, 0.10);
-        position: sticky;
-        top: 20px;
-        border: 1px solid rgba(54, 139, 162, 0.12);     
-        height: calc(100vh - 40px);
+    /* Row 1: all inputs + button in one line */
+    .tf-main-row {
         display: flex;
-        flex-direction: column;
+        align-items: stretch;
+        background: #fff;
+        border-radius: 6px;
         overflow: hidden;
+        height: 50px;
     }
-    .filter-box form {
-        display: flex;
-        flex-direction: column;
-        min-height: 0;
+    .tf-field {
         flex: 1;
-    }
-    .filter-box h3 {
-        font-size: 20px;
-        font-weight: 700;
-        margin-bottom: 22px;
-        color: #2c3e50;
-        padding-bottom: 14px;
-        border-bottom: 1px solid #eaf1f4;
         display: flex;
         align-items: center;
-        flex-shrink: 0;
+        background: #fff;
+        padding: 0 14px;
+        min-width: 0;
     }
-    .filter-box h3 i { color: #368ba2; }
-    .filter-scroll-area {
-        flex: 1;
-        min-height: 0;
-        overflow-y: auto;
-        padding-right: 8px;
-        margin-right: -8px;
-    }
-    .filter-scroll-area::-webkit-scrollbar {
-        width: 6px;
-    }
-    .filter-scroll-area::-webkit-scrollbar-track {
-        background: #f1f5f7;
-        border-radius: 20px;
-    }
-    .filter-scroll-area::-webkit-scrollbar-thumb {
-        background: #c7dce2;
-        border-radius: 20px;
-    }
-    .filter-scroll-area::-webkit-scrollbar-thumb:hover {
-        background: #8bbfcb;
-    }
-    .filter-group {
-        margin-bottom: 24px;
-    }
-    .filter-group label {
-        font-size: 13px;
-        font-weight: 700;
-        color: #2c3e50;
-        margin-bottom: 10px;
-        display: block;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
-    }
-    .filter-group .form-control {
-        font-size: 14px;
-        border-radius: 10px;
-        border-color: #dce8ec;
-        padding: 11px 13px;
-    }
-    .filter-group .form-control:focus {
-        border-color: #00b19e;
-        box-shadow: 0 0 0 0.2rem rgba(0, 177, 158, 0.12);
-    }
-    .checkbox-list {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-    }
-    .checkbox-chip-list {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 9px;
-    }
-    .checkbox-item {
-        display: inline-flex;
-        align-items: center;
+    .tf-field-cat {
+        flex: 1.2;
         cursor: pointer;
-        margin: 0;
         user-select: none;
     }
-    .checkbox-item input {
-        appearance: none;
-        -webkit-appearance: none;
-        opacity: 0;
-        width: 0;
-        height: 0;
-        margin: 0;
-        pointer-events: none;
+    .tf-divider {
+        width: 1px;
+        background: #e0e0e0;
+        flex-shrink: 0;
+        margin: 8px 0;
     }
-    .checkbox-item span {
+    .tf-icon {
+        color: #aaa;
+        font-size: 13px;
+        margin-right: 8px;
+        flex-shrink: 0;
+    }
+    .tf-input {
+        border: none;
+        outline: none;
+        width: 100%;
+        font-size: 14px;
+        color: #333;
+        padding: 0;
+        background: transparent;
+        line-height: 1;
+    }
+    .tf-input::placeholder { color: #aaa; }
+    .tf-cat-label {
+        color: #aaa;
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        cursor: pointer;
+    }
+    .tf-cat-label.has-value { color: #333; }
+    .tf-caret { color: #aaa; font-size: 11px; flex-shrink: 0; margin-left: 6px; }
+    .tf-search-btn {
+        background: #1a2533;
+        color: #fff;
+        border: none;
+        padding: 0 28px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background 0.2s;
+        border-radius: 0 6px 6px 0;
+    }
+    .tf-search-btn:hover { background: #0f1b26; }
+
+    /* Job Type Chips row — row 2 */
+    .tf-type-chips {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 0;
+        padding: 8px 0 0;
+        background: transparent;
+    }
+    .tf-chip {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        justify-content: center;
-        padding: 10px 14px;
-        border-radius: 22px;
-        background: #f4f8fa;
-        border: 1px solid #dce8ec;
-        color: #566873;
-        font-size: 13px;
-        font-weight: 600;
-        line-height: 1;
-        transition: all 0.2s ease;
-        min-height: 38px;
+        padding: 7px 14px;
         cursor: pointer;
-    }
-    .checkbox-item span::after {
-        content: '+';
-        width: 16px;
-        height: 16px;
-        border-radius: 50%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: #fff;
-        color: #368ba2;
         font-size: 13px;
-        font-weight: 800;
-        line-height: 1;
-        margin-left: 2px;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        color: rgba(255,255,255,0.85);
+        user-select: none;
+        white-space: nowrap;
+        border-bottom: 2px solid transparent;
+        transition: color 0.15s, border-color 0.15s;
     }
-    .checkbox-item span i {
-        color: #7aaebc;
-        font-size: 12px;
+    .tf-chip input[type="checkbox"] {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+        pointer-events: none;
     }
-    .checkbox-item:hover span {
-        border-color: #00b19e;
-        color: #368ba2;
-        background: rgba(0, 177, 158, 0.06);
-    }
-    .checkbox-item input:checked + span {
-        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
-        color: #fff;
-        border-color: transparent;
-        box-shadow: 0 6px 14px rgba(0, 177, 158, 0.22);
-    }
-    .checkbox-item input:checked + span::after {
-        content: '✓';
-        background: #fff;
-        color: #00b19e;
-    }
-    .checkbox-item input:checked + span i {
-        color: #fff;
-    }
-    .filter-box .btn-primary {
-        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
-        border: 0;
-        border-radius: 10px;
-        padding: 12px 15px;
-        font-weight: 700;
-        box-shadow: 0 8px 18px rgba(0, 177, 158, 0.18);
-    }
-    .filter-box .btn-outline-secondary {
-        border-radius: 10px;
-        padding: 11px 15px;
-        font-weight: 600;
-    }
-    .filter-actions {
+    .tf-chip-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.5);
         flex-shrink: 0;
-        background: #fff;
-        padding-top: 16px;
-        margin-top: 16px;
-        border-top: 1px solid #eaf1f4;
-        box-shadow: 0 -10px 18px rgba(255,255,255,0.95);
+        transition: background 0.15s;
     }
-    
+    .tf-chip.active,
+    .tf-chip:hover {
+        color: #fff;
+        border-bottom-color: #fff;
+    }
+    .tf-chip.active .tf-chip-dot {
+        background: #00e5cc;
+    }
+    .tf-clear-link {
+        margin-left: 8px;
+        color: rgba(255,255,255,0.65);
+        font-size: 12px;
+        text-decoration: none;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: color 0.15s;
+    }
+    .tf-clear-link:hover { color: #fff; text-decoration: none; }
+
+    /* ===== JOBS SECTION ===== */
+    .jobs-section {
+        background: #f4f6f8;
+        padding: 20px 0 60px;
+        min-height: 60vh;
+    }
+    .jobs-page-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
     /* Jobs Header Bar */
     .jobs-header-bar {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 20px;
-        padding: 0 4px;
+        margin-bottom: 16px;
+        padding: 0 2px;
     }
     .jobs-header-bar h4 {
-        font-size: 18px;
+        font-size: 17px;
         color: #333;
         margin: 0;
+        font-weight: 600;
     }
     .sort-options select {
         font-size: 14px;
         border: 1px solid #ddd;
         border-radius: 4px;
-        padding: 6px 12px;
+        padding: 5px 10px;
+        background: #fff;
     }
-    
+
     /* Jobs Container */
     .jobs-container {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 10px;
     }
-    
-    /* Job Card - LinkedIn Style */
+
+    /* Job Card */
     .job-card-list {
         background: white;
-        border-radius: 8px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-        transition: all 0.2s ease;
+        border-radius: 6px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+        cursor: pointer;
+        transition: box-shadow 0.2s, transform 0.15s;
+        border-left: 3px solid transparent;
     }
     .job-card-list:hover {
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        transform: translateY(-2px);
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        transform: translateY(-1px);
+    }
+    .job-card-list.active {
+        background: #eaf5f8;
+        border-left-color: #368ba2;
     }
     .job-card-inner {
         display: flex;
-        padding: 16px 20px;
-        gap: 16px;
+        padding: 14px 18px;
+        gap: 14px;
         align-items: flex-start;
     }
-    .company-logo-small {
-        flex-shrink: 0;
-    }
+    .company-logo-small { flex-shrink: 0; }
     .company-logo-small img {
-        width: 56px;
-        height: 56px;
+        width: 48px;
+        height: 48px;
         border-radius: 50%;
         object-fit: cover;
         border: 1px solid #eee;
     }
-    .job-info {
-        flex: 1;
-        min-width: 0;
-    }
+    .job-info { flex: 1; min-width: 0; }
     .job-title-link {
-        margin: 0 0 4px 0;
-        font-size: 16px;
+        margin: 0 0 3px;
+        font-size: 15px;
         font-weight: 600;
+        color: #368ba2;
     }
-    .job-title-link a {
-        color: #0a66c2;
-        text-decoration: none;
-    }
-    .job-title-link a:hover {
-        text-decoration: underline;
-        color: #004182;
-    }
-    .company-text {
-        font-size: 14px;
-        color: #666;
-        margin: 0 0 4px 0;
-    }
-    .location-text {
-        font-size: 13px;
-        color: #888;
-        margin: 0 0 8px 0;
-    }
-    .location-text i {
-        margin-right: 4px;
-    }
-    .salary-separator {
-        margin: 0 8px;
-        color: #ccc;
-    }
-    .job-tags {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-size: 12px;
-    }
+    .company-text { font-size: 13px; color: #666; margin: 0 0 3px; }
+    .location-text { font-size: 12px; color: #999; margin: 0 0 6px; }
+    .location-text i { margin-right: 3px; }
+    .job-tags { display: flex; align-items: center; gap: 10px; font-size: 12px; }
     .badge-job-type {
         background: #e1f5e1;
         color: #137333;
-        padding: 4px 10px;
-        border-radius: 4px;
+        padding: 3px 8px;
+        border-radius: 3px;
         font-weight: 500;
     }
-    .post-time {
-        color: #999;
+    .post-time { color: #999; }
+    .job-type-right {
+        flex-shrink: 0;
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
     }
-    .job-card-list {
-        cursor: pointer;
-    }
-    .job-card-list.active {
+    .jt-label {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 3px;
         background: #e8f4f8;
-        border-left: 3px solid #368ba2;
+        color: #368ba2;
     }
-    
-    /* Split View Layout */
+    .jt-fulltime  { background: #e6f4ea; color: #137333; }
+    .jt-parttime  { background: #fff3e0; color: #e65100; }
+    .jt-contract  { background: #ede7f6; color: #5e35b1; }
+    .jt-internship{ background: #e3f2fd; color: #1565c0; }
+    .jt-remote    { background: #e0f7fa; color: #006064; }
+    .post-time-right { font-size: 11px; color: #aaa; }
+
+    /* Split View */
     .jobs-split-view {
         display: flex;
-        gap: 20px;
-        height: calc(100vh - 280px);
-        min-height: 500px;
-    }
-    .btn-close-detail {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        width: 100%;
-        text-align: left;
-        padding: 15px 24px;
-        background: #f8f9fa;
-        border: none;
-        border-bottom: 1px solid #eee;
-        color: #368ba2;
-        font-weight: 600;
+        gap: 18px;
+        height: calc(100vh - 260px);
+        min-height: 480px;
     }
     .jobs-list-panel {
-        flex: 0 0 45%;
+        flex: 0 0 44%;
         overflow-y: auto;
-        padding-right: 5px;
+        padding-right: 4px;
     }
     .job-detail-panel {
         flex: 1;
@@ -620,272 +529,349 @@
         box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         overflow-y: auto;
     }
-    
-    /* Job Detail Panel Styles */
+    .btn-close-detail {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        width: 100%;
+        text-align: left;
+        padding: 13px 20px;
+        background: #f8f9fa;
+        border: none;
+        border-bottom: 1px solid #eee;
+        color: #368ba2;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    /* Detail Panel */
     .detail-empty {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         height: 100%;
-        color: #999;
+        color: #ccc;
     }
-    .empty-icon {
-        font-size: 64px;
-        color: #ddd;
-        margin-bottom: 16px;
-    }
-    .detail-content {
-        padding: 24px;
-    }
-    .detail-header {
-        display: flex;
-        gap: 16px;
-        margin-bottom: 20px;
-    }
+    .empty-icon { font-size: 56px; margin-bottom: 14px; }
+    .detail-content { padding: 22px; }
+    .detail-header { display: flex; gap: 14px; margin-bottom: 18px; }
     .detail-company-logo img {
-        width: 80px;
-        height: 80px;
+        width: 72px; height: 72px;
         border-radius: 50%;
         object-fit: cover;
         border: 1px solid #eee;
     }
-    .detail-title-section h3 {
-        font-size: 20px;
-        font-weight: 600;
-        margin: 0 0 8px 0;
-        color: #2c3e50;
-    }
-    .detail-company {
-        font-size: 16px;
-        color: #0a66c2;
-        margin: 0 0 4px 0;
-        font-weight: 500;
-    }
-    .detail-location {
-        font-size: 14px;
-        color: #666;
-        margin: 0;
-    }
-    .detail-actions {
-        display: flex;
-        gap: 12px;
-        margin-bottom: 24px;
-    }
-    .btn-apply {
-        flex: 1;
-        padding: 12px 24px;
-        font-weight: 600;
-    }
+    .detail-title-section h3 { font-size: 18px; font-weight: 600; margin: 0 0 6px; color: #2c3e50; }
+    .detail-company { font-size: 14px; color: #0a66c2; margin: 0 0 4px; font-weight: 500; }
+    .detail-location { font-size: 13px; color: #666; margin: 0; }
+    .detail-actions { display: flex; gap: 10px; margin-bottom: 20px; }
+    .btn-apply { flex: 1; padding: 11px 20px; font-weight: 600; }
     .detail-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-bottom: 24px;
-        padding-bottom: 20px;
+        display: flex; flex-wrap: wrap; gap: 10px;
+        margin-bottom: 20px; padding-bottom: 16px;
         border-bottom: 1px solid #eee;
     }
     .meta-tag {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        padding: 8px 14px;
-        background: #f3f2ef;
-        border-radius: 20px;
-        font-size: 13px;
-        color: #555;
+        display: flex; align-items: center; gap: 5px;
+        padding: 6px 12px; background: #f3f2ef;
+        border-radius: 16px; font-size: 12px; color: #555;
     }
-    .meta-tag i {
-        color: #666;
-    }
-    .detail-description h4 {
-        font-size: 16px;
-        font-weight: 600;
-        margin-bottom: 12px;
-        color: #2c3e50;
-    }
-    .detail-description {
-        font-size: 14px;
-        line-height: 1.7;
-        color: #444;
-    }
-    .detail-company-info {
-        margin-top: 24px;
-        padding-top: 20px;
-        border-top: 1px solid #eee;
-    }
-    .detail-company-info h4 {
-        font-size: 16px;
-        font-weight: 600;
-        margin-bottom: 12px;
-        color: #2c3e50;
-    }
-    .company-link {
-        color: #0a66c2;
-        text-decoration: none;
-    }
-    .company-link:hover {
-        text-decoration: underline;
-    }
-    
+    .detail-description { font-size: 14px; line-height: 1.7; color: #444; }
+    .detail-description h4 { font-size: 15px; font-weight: 600; margin-bottom: 10px; color: #2c3e50; }
+    .detail-company-info { margin-top: 20px; padding-top: 16px; border-top: 1px solid #eee; }
+    .detail-company-info h4 { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+    .company-link { color: #0a66c2; text-decoration: none; }
+    .company-link:hover { text-decoration: underline; }
+
     /* Pagination */
-    .pagination-area {
-        margin-top: 20px;
-        display: flex;
-        justify-content: center;
-    }
-    
+    .pagination-area { margin-top: 18px; display: flex; justify-content: center; }
+
     /* No Results */
     .no-results {
-        text-align: center;
-        padding: 60px 20px;
-        background: white;
-        border-radius: 8px;
+        text-align: center; padding: 60px 20px;
+        background: white; border-radius: 8px;
         box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
-    .no-results-icon {
-        font-size: 64px;
-        color: #ddd;
-        margin-bottom: 20px;
+    .no-results-icon { font-size: 56px; color: #ddd; margin-bottom: 16px; }
+    .no-results h3 { font-size: 20px; color: #666; margin-bottom: 8px; }
+    .no-results p { color: #999; margin-bottom: 18px; }
+
+    /* ===== CATEGORY MODAL ===== */
+    .cat-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.35);
+        z-index: 1040;
     }
-    .no-results h3 {
-        font-size: 22px;
-        color: #666;
-        margin-bottom: 10px;
+    .cat-modal-overlay.open { display: block; }
+    .cat-modal {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #fff;
+        border-radius: 10px;
+        width: 480px;
+        max-width: calc(100vw - 32px);
+        max-height: 80vh;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+        z-index: 1050;
+        flex-direction: column;
+        overflow: hidden;
     }
-    .no-results p {
+    .cat-modal.open { display: flex; }
+    .cat-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        border-bottom: 1px solid #eee;
+        font-size: 16px;
+        font-weight: 700;
+        color: #2c3e50;
+        flex-shrink: 0;
+    }
+    .cat-modal-close {
+        background: none;
+        border: none;
         color: #999;
-        margin-bottom: 20px;
+        font-size: 16px;
+        cursor: pointer;
+        padding: 2px 6px;
+        border-radius: 4px;
     }
-    
+    .cat-modal-close:hover { color: #333; background: #f0f0f0; }
+    .cat-modal-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-content: flex-start;
+    }
+    .cat-checkbox-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border: 1.5px solid #dce8ec;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        color: #444;
+        background: #f8fbfc;
+        transition: all 0.15s;
+        user-select: none;
+    }
+    .cat-checkbox-item:hover {
+        border-color: #368ba2;
+        background: #eaf5f8;
+        color: #368ba2;
+    }
+    .cat-checkbox-item.checked {
+        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
+        color: #fff;
+        border-color: transparent;
+        box-shadow: 0 4px 10px rgba(0,177,158,0.2);
+    }
+    .cat-checkbox-item input[type="checkbox"] {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+    }
+    .cat-cb-box {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 1.5px solid #bbb;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        flex-shrink: 0;
+        transition: all 0.15s;
+        background: #fff;
+    }
+    .cat-checkbox-item.checked .cat-cb-box {
+        border-color: rgba(255,255,255,0.6);
+        background: rgba(255,255,255,0.25);
+        color: #fff;
+    }
+    .cat-checkbox-item.checked .cat-cb-box::after { content: '✓'; }
+    .cat-modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 14px 20px;
+        border-top: 1px solid #eee;
+        flex-shrink: 0;
+    }
+    .cat-btn-clear {
+        background: none;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 8px 20px;
+        font-size: 14px;
+        cursor: pointer;
+        color: #666;
+        transition: background 0.15s;
+    }
+    .cat-btn-clear:hover { background: #f5f5f5; }
+    .cat-btn-apply {
+        background: linear-gradient(135deg, #368ba2 0%, #00b19e 100%);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 24px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.15s;
+    }
+    .cat-btn-apply:hover { opacity: 0.9; }
+
     /* Responsive */
     @media (max-width: 991px) {
-        .filter-box {
-            position: relative;
-            top: 0;
-            margin-bottom: 20px;
-            height: 520px;
-        }
-        .page-header h1 {
-            font-size: 32px;
-        }
         .jobs-split-view {
             flex-direction: column;
             height: auto;
         }
-        .jobs-list-panel {
-            flex: 1;
-        }
-        .job-detail-panel {
-            display: none;
-        }
+        .jobs-list-panel { flex: 1; overflow-y: visible; }
+        .job-detail-panel { display: none; }
         .job-detail-panel.active {
             display: block;
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0;
             z-index: 1050;
             border-radius: 0;
         }
     }
-    @media (max-width: 576px) {
-        .job-card-inner {
-            flex-direction: column;
-            gap: 12px;
-        }
-        .page-header {
-            padding: 40px 0;
-        }
-        .page-header h1 {
-            font-size: 28px;
-        }
-        .detail-header {
-            flex-direction: column;
-        }
+    @media (max-width: 768px) {
+        .tf-main-row { flex-wrap: wrap; height: auto; border-radius: 6px; }
+        .tf-field { min-height: 44px; border-bottom: 1px solid #e8e8e8; }
+        .tf-field-cat { border-bottom: 1px solid #e8e8e8; }
+        .tf-divider { display: none; }
+        .tf-search-btn { width: 100%; border-radius: 0 0 6px 6px; padding: 12px; }
+        .job-card-inner { flex-wrap: wrap; }
+        .job-type-right { display: none; }
     }
 </style>
-@endsection
+@endpush
 
-@section('scripts')
+@push('scripts')
 <script>
+    /* ===== Job Detail Panel ===== */
     function showJobDetail(jobId) {
-        // Update active state on job cards
-        document.querySelectorAll('.job-card-list').forEach(card => {
-            card.classList.remove('active');
-        });
-        
-        const clickedCard = document.querySelector(`[data-job-id="${jobId}"]`);
-        if (clickedCard) {
-            clickedCard.classList.add('active');
-        }
-        
-        // Get job data from data attributes
-        const jobData = {
-            id: clickedCard.dataset.jobId,
-            title: clickedCard.dataset.jobTitle,
-            company: clickedCard.dataset.jobCompany,
-            location: clickedCard.dataset.jobLocation,
-            type: clickedCard.dataset.jobType,
-            logo: clickedCard.dataset.jobLogo,
-            salary: clickedCard.dataset.jobSalary,
-            posted: clickedCard.dataset.jobPosted,
-            description: clickedCard.dataset.jobDescription,
-            url: clickedCard.dataset.jobUrl
-        };
-        
-        // Update detail panel content
-        const detailPanel = document.getElementById('jobDetailPanel');
-        
-        // Show detail panel on mobile
-        detailPanel.classList.add('active');
-        document.body.style.overflow = window.innerWidth <= 991 ? 'hidden' : '';
-        
-        // Update content
-        document.getElementById('detailTitle').textContent = jobData.title;
-        document.getElementById('detailCompany').textContent = jobData.company;
-        document.getElementById('detailLocation').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${jobData.location}`;
-        if (jobData.salary) {
-            document.getElementById('detailLocation').innerHTML += `<span class="mx-2">|</span><i class="fas fa-rupee-sign"></i> ${jobData.salary}`;
-        }
-        document.getElementById('detailLogo').src = jobData.logo;
-        document.getElementById('detailLogo').alt = jobData.company;
-        document.getElementById('detailJobType').textContent = jobData.type;
-        document.getElementById('detailPosted').textContent = jobData.posted;
-        document.getElementById('detailDescription').innerHTML = jobData.description;
-        
-        // Update Login/Apply buttons
-        const loginBtn = document.getElementById('detailLoginBtn');
-        if (loginBtn) {
-            loginBtn.href = `{{ url('/login') }}?redirect=${encodeURIComponent(jobData.url)}`;
-        }
+        document.querySelectorAll('.job-card-list').forEach(c => c.classList.remove('active'));
+        const card = document.querySelector(`[data-job-id="${jobId}"]`);
+        if (!card) return;
+        card.classList.add('active');
 
-        // Update Modal Context
+        const d = {
+            id:          card.dataset.jobId,
+            title:       card.dataset.jobTitle,
+            company:     card.dataset.jobCompany,
+            location:    card.dataset.jobLocation,
+            type:        card.dataset.jobType,
+            logo:        card.dataset.jobLogo,
+            salary:      card.dataset.jobSalary,
+            posted:      card.dataset.jobPosted,
+            description: card.dataset.jobDescription,
+            url:         card.dataset.jobUrl
+        };
+
+        const panel = document.getElementById('jobDetailPanel');
+        panel.classList.add('active');
+        document.body.style.overflow = window.innerWidth <= 991 ? 'hidden' : '';
+
+        document.getElementById('detailTitle').textContent       = d.title;
+        document.getElementById('detailCompany').textContent     = d.company;
+        document.getElementById('detailLocation').innerHTML      = `<i class="fas fa-map-marker-alt"></i> ${d.location}` + (d.salary ? ` <span class="mx-2">|</span><i class="fas fa-rupee-sign"></i> ${d.salary}` : '');
+        document.getElementById('detailLogo').src                = d.logo;
+        document.getElementById('detailLogo').alt                = d.company;
+        document.getElementById('detailJobType').textContent     = d.type;
+        document.getElementById('detailPosted').textContent      = d.posted;
+        document.getElementById('detailDescription').innerHTML   = d.description;
+
+        const loginBtn = document.getElementById('detailLoginBtn');
+        if (loginBtn) loginBtn.href = `{{ url('/login') }}?redirect=${encodeURIComponent(d.url)}`;
+
         const modalJobId = document.getElementById('modalJobId');
         if (modalJobId) {
-            modalJobId.value = jobData.id;
+            modalJobId.value = d.id;
             const form = document.getElementById('applyForm');
-            if (form) {
-                form.action = form.action.replace(/\/\d+$/, '/' + jobData.id);
-            }
+            if (form) form.action = form.action.replace(/\/\d+$/, '/' + d.id);
         }
-        
-        // On mobile, scroll to top
-        if (window.innerWidth <= 991) {
-            detailPanel.scrollTop = 0;
-        }
+
+        if (window.innerWidth <= 991) panel.scrollTop = 0;
     }
 
     function closeJobDetail() {
         document.getElementById('jobDetailPanel').classList.remove('active');
         document.body.style.overflow = '';
     }
-    
-    document.addEventListener('DOMContentLoaded', function() {
-        // Add click handlers for job cards
+
+    /* ===== Category Modal ===== */
+    function openCategoryModal() {
+        document.getElementById('catModal').classList.add('open');
+        document.getElementById('catModalOverlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCategoryModal() {
+        document.getElementById('catModal').classList.remove('open');
+        document.getElementById('catModalOverlay').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function updateCategorySelection() {
+        document.querySelectorAll('.cat-cb').forEach(cb => {
+            const label = cb.closest('.cat-checkbox-item');
+            if (label) label.classList.toggle('checked', cb.checked);
+        });
+        const names = [];
+        document.querySelectorAll('.cat-cb:checked').forEach(cb => names.push(cb.dataset.name));
+        document.getElementById('categoryLabel').textContent = names.length ? names.join(', ') : 'Choose a category...';
+    }
+
+    function clearCategories() {
+        document.querySelectorAll('.cat-cb').forEach(cb => { cb.checked = false; });
+        updateCategorySelection();
+    }
+
+    function applyCategoryModal() {
+        const container = document.getElementById('hiddenCategoryInputs');
+        container.innerHTML = '';
+        document.querySelectorAll('.cat-cb:checked').forEach(cb => {
+            const inp = document.createElement('input');
+            inp.type  = 'hidden';
+            inp.name  = 'category[]';
+            inp.value = cb.value;
+            container.appendChild(inp);
+        });
+        closeCategoryModal();
+        document.getElementById('filterForm').submit();
+    }
+
+    /* ===== Update apply modal job ID on card click ===== */
+    document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('.job-card-list').forEach(card => {
-            card.style.cursor = 'pointer';
+            card.addEventListener('click', function () {
+                const jobId = this.dataset.jobId;
+                const modalJobId = document.getElementById('modalJobId');
+                if (modalJobId) {
+                    modalJobId.value = jobId;
+                    const form = document.getElementById('applyForm');
+                    if (form) form.action = form.action.replace(/\/\d+$/, '/' + jobId);
+                }
+            });
         });
     });
 </script>
@@ -920,9 +906,7 @@
                     <div class="mb-3">
                         <label for="cv" class="form-label">Upload CV</label>
                         <input type="file" class="form-control" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
-                        <div class="form-text text-muted">
-                            Upload your CV/resume or any other relevant file. Max. file size: 512 MB.
-                        </div>
+                        <div class="form-text text-muted">Upload your CV/resume. Max. file size: 512 MB.</div>
                     </div>
                     <div class="mb-3 form-check">
                         <input type="checkbox" class="form-check-input" id="terms" name="terms" required>
@@ -933,7 +917,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary" style="background: #368ba2; border-color: #368ba2;">
+                    <button type="submit" class="btn btn-primary" style="background:#368ba2;border-color:#368ba2;">
                         <i class="fas fa-paper-plane me-2"></i>Send application
                     </button>
                 </div>
@@ -941,17 +925,4 @@
         </div>
     </div>
 </div>
-
-<script>
-    // Update modal job ID when job card is clicked
-    document.querySelectorAll('.job-card-list').forEach(card => {
-        card.addEventListener('click', function() {
-            const jobId = this.dataset.jobId;
-            document.getElementById('modalJobId').value = jobId;
-            // Update form action
-            const form = document.getElementById('applyForm');
-            form.action = form.action.replace(/\/\d+$/, '/' + jobId);
-        });
-    });
-</script>
-@endsection
+@endpush

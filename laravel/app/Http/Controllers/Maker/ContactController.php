@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\Maker;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Redirect;
 use App\Http\Controllers\Controller;
+use App\Helpers\Mailer;
 
 class ContactController extends Controller
 {
@@ -55,14 +54,18 @@ class ContactController extends Controller
 
         // Option 2: Send email notification
         try {
-            Mail::send('emails.contact', ['data' => $data], function ($message) use ($data) {
-                $message->to('support@worldmakers.in')
-                    ->subject('New Contact Form Submission: ' . $data['subject'])
-                    ->replyTo($data['email'], $data['name']);
-            });
+            $htmlBody = view('emails.contact', ['data' => $data])->render();
+            Mailer::send(
+                'support@worldmakers.in',
+                'WorldMakers Support',
+                'New Contact Form Submission: ' . $data['subject'],
+                $htmlBody,
+                $data['email']
+            );
 
             return Redirect::back()->with('success', 'Thank you for contacting us! We will get back to you soon.');
         } catch (\Exception $e) {
+            \Log::error('PHPMailer contact form error: ' . $e->getMessage());
             return Redirect::back()->with('error', 'Sorry, there was an error sending your message. Please try again.');
         }
     }

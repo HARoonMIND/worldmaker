@@ -3,10 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
-use App\Mail\SubscriptionConfirmationEmail;
+use App\Helpers\Mailer;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
-use Illuminate\Support\Facades\Mail;
 
 class CheckoutController extends Controller
 {
@@ -142,7 +141,17 @@ class CheckoutController extends Controller
         $order->save();
 
         // Send subscription confirmation email for free plan
-        Mail::to($order->email)->send(new SubscriptionConfirmationEmail($order));
+        try {
+            $htmlBody = view('emails.subscription-confirmation', ['order' => $order])->render();
+            Mailer::send(
+                $order->email,
+                trim($order->first_name . ' ' . $order->last_name),
+                'Subscription Confirmation - WorldMakers.in',
+                $htmlBody
+            );
+        } catch (\Exception $e) {
+            \Log::error('PHPMailer subscription email error: ' . $e->getMessage());
+        }
 
         return redirect('/checkout/success/' . $order->id)->with('success', 'Order placed successfully!');
     }
@@ -223,7 +232,17 @@ class CheckoutController extends Controller
             $order->save();
 
             // Send subscription confirmation email
-            Mail::to($order->email)->send(new SubscriptionConfirmationEmail($order));
+            try {
+                $htmlBody = view('emails.subscription-confirmation', ['order' => $order])->render();
+                Mailer::send(
+                    $order->email,
+                    trim($order->first_name . ' ' . $order->last_name),
+                    'Subscription Confirmation - WorldMakers.in',
+                    $htmlBody
+                );
+            } catch (\Exception $e) {
+                \Log::error('PHPMailer subscription email error: ' . $e->getMessage());
+            }
 
             return redirect('/checkout/success/' . $order->id)->with('success', 'Payment successful.');
         }

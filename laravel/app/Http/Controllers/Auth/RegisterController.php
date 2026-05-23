@@ -4,11 +4,10 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Mail\WelcomeEmail;
+use App\Helpers\Mailer;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
 
 class RegisterController extends Controller
@@ -84,7 +83,17 @@ class RegisterController extends Controller
     {
         // Send welcome email with credentials
         $password = $request->input('password');
-        Mail::to($user->email)->send(new WelcomeEmail($user, $password));
+        try {
+            $htmlBody = view('emails.welcome', ['user' => $user, 'password' => $password])->render();
+            Mailer::send(
+                $user->email,
+                $user->name,
+                'Welcome to WorldMakers.in - Your Account Details',
+                $htmlBody
+            );
+        } catch (\Exception $e) {
+            \Log::error('PHPMailer welcome email error: ' . $e->getMessage());
+        }
 
         return redirect($this->redirectPath());
     }
