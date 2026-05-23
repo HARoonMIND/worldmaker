@@ -477,6 +477,14 @@ class JobController extends Controller
 
             DB::commit();
 
+            // Check if request is AJAX
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Application submitted successfully! You will be notified when the employer reviews your application.'
+                ]);
+            }
+
             return redirect()->back()
                 ->with('success', 'Application submitted successfully! You will be notified when the employer reviews your application.');
 
@@ -484,6 +492,15 @@ class JobController extends Controller
             DB::rollBack();
             \Log::error('Job application failed: ' . $e->getMessage());
             \Log::error('Request data: ' . json_encode($request->all()));
+            
+            // Check if request is AJAX
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Failed to submit application. Please try again.'
+                ], 500);
+            }
+            
             return back()->with('error', 'Failed to submit application. Error: ' . $e->getMessage())->withInput();
         }
     }

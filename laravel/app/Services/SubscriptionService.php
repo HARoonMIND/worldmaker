@@ -13,7 +13,7 @@ class SubscriptionService
     /**
      * Get or create current subscription for user
      */
-    public function getCurrentSubscription(User $user): CurrentSubscription
+    public function getCurrentSubscription($user): CurrentSubscription
     {
         $subscription = CurrentSubscription::firstOrCreate(
             ['user_id' => $user->id],
@@ -40,7 +40,7 @@ class SubscriptionService
     /**
      * Update subscription limits based on plan
      */
-    private function updateSubscriptionLimits(CurrentSubscription $subscription, User $user): void
+    private function updateSubscriptionLimits(CurrentSubscription $subscription, $user): void
     {
         $plan = SubscriptionPlan::where('name', $subscription->plan_name)
                                 ->forUserType($user->type ?? 'student')
@@ -59,7 +59,7 @@ class SubscriptionService
     /**
      * Upgrade or change subscription plan
      */
-    public function changeSubscription(User $user, string $planName, ?float $price = null): bool
+    public function changeSubscription($user, string $planName, ?float $price = null): bool
     {
         try {
             DB::beginTransaction();
@@ -118,7 +118,7 @@ class SubscriptionService
     /**
      * Check if user can apply for job
      */
-    public function canApplyForJob(User $user): bool
+    public function canApplyForJob($user): bool
     {
         $subscription = $this->getCurrentSubscription($user);
         return $subscription->canApplyForJob();
@@ -127,7 +127,7 @@ class SubscriptionService
     /**
      * Use job application quota
      */
-    public function useJobApplication(User $user, int $jobId): bool
+    public function useJobApplication($user, int $jobId): bool
     {
         try {
             DB::beginTransaction();
@@ -172,7 +172,7 @@ class SubscriptionService
     /**
      * Check if user can post job
      */
-    public function canPostJob(User $user): bool
+    public function canPostJob($user): bool
     {
         $subscription = $this->getCurrentSubscription($user);
         return $subscription->canPostJob();
@@ -181,7 +181,7 @@ class SubscriptionService
     /**
      * Use job posting quota
      */
-    public function useJobPosting(User $user, int $jobId): bool
+    public function useJobPosting($user, int $jobId): bool
     {
         try {
             DB::beginTransaction();
@@ -226,7 +226,7 @@ class SubscriptionService
     /**
      * Get subscription statistics for user
      */
-    public function getSubscriptionStats(User $user): array
+    public function getSubscriptionStats($user): array
     {
         $subscription = $this->getCurrentSubscription($user);
         $plan = $subscription->subscriptionPlan;

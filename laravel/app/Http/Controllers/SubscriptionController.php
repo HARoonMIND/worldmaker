@@ -93,8 +93,9 @@ class SubscriptionController extends Controller
         // Calculate totals
         $totalSpent = $orders->sum('amount');
         $completedOrders = $orders->where('status', 'completed')->count();
+        $pendingOrders = $orders->where('status', 'pending')->count();
 
-        return view('subscription.billing', compact('user', 'userType', 'logs', 'orders', 'totalSpent', 'completedOrders'));
+        return view('subscription.billing', compact('user', 'userType', 'logs', 'orders', 'totalSpent', 'completedOrders', 'pendingOrders'));
     }
 
     /**

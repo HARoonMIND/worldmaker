@@ -8,7 +8,7 @@
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="{{ route('jobs.apply', $job) }}" method="POST" enctype="multipart/form-data">
+            <form id="jobApplyForm" action="{{ route('jobs.apply', $job) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-body">
                     @php
@@ -150,14 +150,95 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Handle form submission
-    const applyForm = document.querySelector('#applyModal form');
+    // Handle AJAX form submission
+    const applyForm = document.getElementById('jobApplyForm');
     if (applyForm) {
         applyForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
             const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            // Show loading state
             submitBtn.disabled = true;
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...';
+            
+            // Create FormData for file upload
+            const formData = new FormData(this);
+            
+            // Submit via AJAX
+            fetch(this.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                },
+                credentials: 'same-origin'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Show success message
+                    showAlert('success', data.message || 'Application submitted successfully!');
+                    
+                    // Close modal
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('applyModal'));
+                    if (modal) {
+                        modal.hide();
+                    }
+                    
+                    // Reset form
+                    this.reset();
+                    
+                    // Reload page after a short delay to show updated UI
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1500);
+                } else {
+                    // Show error message
+                    showAlert('error', data.message || 'Failed to submit application. Please try again.');
+                }
+            })
+            .catch(error => {
+                console.error('Application submission error:', error);
+                showAlert('error', 'Failed to submit application. Please try again.');
+            })
+            .finally(() => {
+                // Restore button state
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            });
         });
+    }
+    
+    // Helper function to show alerts
+    function showAlert(type, message) {
+        // Remove existing alerts
+        const existingAlerts = document.querySelectorAll('.alert-dismissible');
+        existingAlerts.forEach(alert => alert.remove());
+        
+        // Create new alert
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+        alertDiv.style.position = 'fixed';
+        alertDiv.style.top = '20px';
+        alertDiv.style.right = '20px';
+        alertDiv.style.zIndex = '9999';
+        alertDiv.style.minWidth = '300px';
+        alertDiv.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        // Auto-remove after 5 seconds
+        setTimeout(() => {
+            if (alertDiv.parentNode) {
+                alertDiv.parentNode.removeChild(alertDiv);
+            }
+        }, 5000);
     }
 });
 </script>

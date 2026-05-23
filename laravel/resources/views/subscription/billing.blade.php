@@ -269,7 +269,7 @@
         <div class="col-md-4">
             <div class="small-box bg-yellow">
                 <div class="inner">
-                    <h3>{{ $pendingOrders }}</h3>
+                    <h3>{{ $pendingOrders ?? 0 }}</h3>
                     <p>Pending Orders</p>
                 </div>
                 <div class="icon">
