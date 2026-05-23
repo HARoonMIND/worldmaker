@@ -102,7 +102,7 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
             </li>
             <li>
                 <a href="{{ url('/blog') }}">
-                    <i class="fa fa-newspaper-o"></i> <span>Blog</span>
+                    <i class="fa fa-newspaper"></i> <span>Blog</span>
                 </a>
             </li>
 
@@ -154,7 +154,7 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                 </li>
                 <li>
                     <a href="{{ url('/admin/blogs') }}">
-                        <i class="fa fa-newspaper-o"></i>
+                        <i class="fa fa-newspaper"></i>
                         <span>Blog Management</span>
                     </a>
                 </li>

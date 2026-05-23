@@ -1584,7 +1584,7 @@ class StudentController extends Controller
         if (!$employee) {
             return redirect('/login');
         }
-        return View('hr.employee.password.change');
+        return View('auth.password.change');
     }
 
     public function changePasswordSubmit(Request $request)

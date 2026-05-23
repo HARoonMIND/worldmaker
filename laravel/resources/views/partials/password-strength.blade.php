@@ -8,8 +8,8 @@
 <style>
 .pwd-wrapper { position: relative; }
 .pwd-toggle {
-    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-    cursor: pointer; color: #888; background: none; border: none; padding: 0; font-size: 15px; z-index: 5;
+    position: absolute; right: 12px;
+    cursor: pointer; color: #888; background: none; border: none; padding: 0; font-size: 15px; z-index: 10;
 }
 .pwd-toggle:hover { color: #333; }
 .pwd-strength-bar {
@@ -45,28 +45,35 @@
         var input = document.getElementById(inputId);
         if (!input) return;
 
-        var wrapper = input.parentElement;
-        if (!wrapper.classList.contains('pwd-wrapper')) {
-            wrapper.style.position = 'relative';
-        }
+        // Find the best container: form-floating > pwd-wrapper > input parent
+        var container = input.closest('.form-floating') || input.closest('.pwd-wrapper') || input.parentElement;
+        container.style.position = 'relative';
 
-        // Eye toggle button
+        // Determine if inside form-floating (has floating label → input has top padding ~26px, height ~58px)
+        var inFloating = input.closest('.form-floating') !== null;
+
+        // Eye toggle button — vertically centred inside the visible input area
         var toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'pwd-toggle';
         toggle.innerHTML = '<i class="fa fa-eye"></i>';
         toggle.setAttribute('tabindex', '-1');
+        // form-floating inputs are ~58px tall; plain inputs ~38px
+        toggle.style.top  = inFloating ? '50%' : '50%';
+        toggle.style.transform = 'translateY(-50%)';
         toggle.onclick = function() {
             var isText = input.type === 'text';
             input.type = isText ? 'password' : 'text';
             toggle.innerHTML = isText ? '<i class="fa fa-eye"></i>' : '<i class="fa fa-eye-slash"></i>';
         };
-        wrapper.appendChild(toggle);
+        container.appendChild(toggle);
 
         // Add right padding so text doesn't overlap eye icon
         input.style.paddingRight = '38px';
 
-        // Strength bar
+        // Strength bar — insert after the outermost container (form-floating or pwd-wrapper)
+        var outerContainer = input.closest('.form-floating') || input.closest('.pwd-wrapper') || input.parentElement;
+
         var bar = document.createElement('div');
         bar.className = 'pwd-strength-bar';
         bar.innerHTML = '<span></span><span></span><span></span>';
@@ -77,7 +84,7 @@
         var rules = document.createElement('div');
         rules.className = 'pwd-rules';
 
-        wrapper.after(bar);
+        outerContainer.after(bar);
         bar.after(label);
         label.after(rules);
 

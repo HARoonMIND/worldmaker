@@ -251,11 +251,12 @@
                             <!-- Password & Confirm Password -->
                             <div class="row mb-3">
                                 <div class="col-md-6">
-                                    <div class="form-floating mb-3">
+                                    <div class="form-floating mb-1">
                                         <input type="password" name="password" class="form-control" id="password"
                                                placeholder="Password" required>
                                         <label for="password">Password <span class="text-danger">*</span></label>
                                     </div>
+                                    @include('partials.password-strength', ['inputId' => 'password'])
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating mb-3">
@@ -302,7 +303,7 @@
     </div>
 @endsection
 
-@section('styles')
+@push('styles')
     <style>
         .card {
             border-radius: 15px;
@@ -319,4 +320,4 @@
             box-shadow: 0 0 0 0.2rem rgba(54, 139, 162, 0.25);
         }
     </style>
-@endsection
+@endpush
