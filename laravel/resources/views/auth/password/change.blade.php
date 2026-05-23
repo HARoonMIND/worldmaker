@@ -161,7 +161,7 @@
         <div class="box-body">
             <div class="row">
                 <div class="col-md-8 col-md-offset-2">
-                    <form method="POST" autocomplete="off" action="{{url('/hr/student/changePasswordSubmit')}}"
+                    <form method="POST" autocomplete="off" action="{{url('/hr/employee/changePasswordSubmit')}}"
                           accept-charset="UTF-8">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         <div class="form-group">
@@ -175,14 +175,17 @@
                                    required="">
                         </div>
                         <div class="form-group">
-                            <label for="password" class="form-control-label">New Password</label>
-                            <input type="password"
-                                   id="new_password"
-                                   placeholder="Enter New Password"
-                                   class="form-control"
-                                   name="new_password"
-                                   value=""
-                                   required="">
+                            <label for="new_password" class="form-control-label">New Password</label>
+                            <div class="pwd-wrapper">
+                                <input type="password"
+                                       id="new_password"
+                                       placeholder="Enter New Password"
+                                       class="form-control"
+                                       name="new_password"
+                                       value=""
+                                       required="">
+                            </div>
+                            @include('partials.password-strength', ['inputId' => 'new_password'])
                         </div>
                         <div class="form-group">
                             <label for="password" class="form-control-label">Confirm Password</label>

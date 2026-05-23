@@ -411,12 +411,15 @@
                             <label for="password" class="form-label">
                                 <i class="fas fa-lock me-2"></i>Password
                             </label>
-                            <input type="password" 
-                                   id="password" 
-                                   name="password" 
-                                   class="form-control" 
-                                   placeholder="Create a password"
-                                   required>
+                            <div class="pwd-wrapper">
+                                <input type="password" 
+                                       id="password" 
+                                       name="password" 
+                                       class="form-control" 
+                                       placeholder="Create a password"
+                                       required>
+                            </div>
+                            @include('partials.password-strength', ['inputId' => 'password'])
                         </div>
                     </div>
                     

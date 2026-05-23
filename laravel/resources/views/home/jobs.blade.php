@@ -105,7 +105,7 @@
                                      data-job-logo="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://placehold.co/48x48/368ba2/ffffff?text=' . urlencode(substr($job->company_name, 0, 2)) }}"
                                      data-job-salary="{{ ($job->salary_min || $job->salary_max) ? '₹'.number_format($job->salary_min).' - ₹'.number_format($job->salary_max) : '' }}"
                                      data-job-posted="{{ $job->published_at?->diffForHumans() ?? 'Recently' }}"
-                                     data-job-description="{{ $job->description ? e($job->description) : 'No description available' }}"
+                                     data-job-description="{{ $job->description ? base64_encode($job->description) : base64_encode('<p>No description available</p>') }}" data-job-desc-encoded="1"
                                      data-job-url="{{ route('home.jobs.show', $job) }}">
                                     <div class="job-card-inner">
                                         <div class="company-logo-small">
@@ -198,7 +198,7 @@
 
                                 <div class="detail-description">
                                     <h4>About the Job</h4>
-                                    <div id="detailDescription">
+                                    <div id="detailDescription" class="detail-description">
                                         {!! $selectedJob->description ?? '<p>No description available</p>' !!}
                                     </div>
                                 </div>
@@ -577,8 +577,27 @@
         padding: 6px 12px; background: #f3f2ef;
         border-radius: 16px; font-size: 12px; color: #555;
     }
-    .detail-description { font-size: 14px; line-height: 1.7; color: #444; }
+    .detail-description { font-size: 14px; line-height: 1.8; color: #444; }
     .detail-description h4 { font-size: 15px; font-weight: 600; margin-bottom: 10px; color: #2c3e50; }
+    .detail-description h1,.detail-description h2,.detail-description h3 { font-size: 15px; font-weight: 700; margin: 14px 0 6px; color: #2c3e50; }
+    .detail-description h5,.detail-description h6 { font-size: 13px; font-weight: 700; margin: 10px 0 4px; color: #555; }
+    .detail-description p { margin: 0 0 10px; }
+    .detail-description p:last-child { margin-bottom: 0; }
+    .detail-description ul,.detail-description ol { padding-left: 20px; margin: 0 0 10px; }
+    .detail-description ul { list-style: disc; }
+    .detail-description ol { list-style: decimal; }
+    .detail-description li { margin-bottom: 4px; }
+    .detail-description strong,.detail-description b { font-weight: 600; color: #333; }
+    .detail-description em,.detail-description i { font-style: italic; }
+    .detail-description a { color: #368ba2; text-decoration: underline; }
+    .detail-description a:hover { color: #00b19e; }
+    .detail-description br { display: block; content: ''; margin-bottom: 4px; }
+    .detail-description table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 13px; }
+    .detail-description th,.detail-description td { border: 1px solid #e0e0e0; padding: 6px 10px; }
+    .detail-description th { background: #f5f5f5; font-weight: 600; }
+    .detail-description blockquote { border-left: 3px solid #368ba2; padding: 8px 14px; margin: 10px 0; background: #f8fbfc; color: #555; font-style: italic; }
+    .detail-description hr { border: none; border-top: 1px solid #eee; margin: 12px 0; }
+    .detail-description img { max-width: 100%; height: auto; border-radius: 4px; }
     .detail-company-info { margin-top: 20px; padding-top: 16px; border-top: 1px solid #eee; }
     .detail-company-info h4 { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
     .company-link { color: #0a66c2; text-decoration: none; }
@@ -798,7 +817,14 @@
         document.getElementById('detailLogo').alt                = d.company;
         document.getElementById('detailJobType').textContent     = d.type;
         document.getElementById('detailPosted').textContent      = d.posted;
-        document.getElementById('detailDescription').innerHTML   = d.description;
+        const descEl = document.getElementById('detailDescription');
+        try {
+            descEl.innerHTML = card.dataset.jobDescEncoded === '1'
+                ? decodeURIComponent(escape(atob(d.description)))
+                : d.description;
+        } catch(e) {
+            descEl.innerHTML = d.description;
+        }
 
         const loginBtn = document.getElementById('detailLoginBtn');
         if (loginBtn) loginBtn.href = `{{ url('/login') }}?redirect=${encodeURIComponent(d.url)}`;

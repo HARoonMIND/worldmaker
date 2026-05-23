@@ -69,12 +69,15 @@
 
                 <div class="mb-3">
                     <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control @error('password', 'is-invalid')" id="password" name="password" required autocomplete="new-password">
+                    <div class="pwd-wrapper">
+                        <input type="password" class="form-control @error('password', 'is-invalid')" id="password" name="password" required autocomplete="new-password">
+                    </div>
                     @error('password')
                         <div class="invalid-feedback d-block">
                             <span>{{ $message }}</span>
                         </div>
                     @enderror
+                    @include('partials.password-strength', ['inputId' => 'password'])
                 </div>
 
                 <div class="mb-3">

@@ -147,11 +147,14 @@
 
                             <div class="row mb-3">
                                 <div class="col-md-6">
-                                    <div class="form-floating mb-3">
-                                        <input type="password" name="password" class="form-control" id="password"
-                                               placeholder="Enter Password" required>
-                                        <label for="password">Password <span class="text-danger">*</span></label>
+                                    <div class="form-floating mb-1">
+                                        <div class="pwd-wrapper">
+                                            <input type="password" name="password" class="form-control" id="password"
+                                                   placeholder="Enter Password" required>
+                                            <label for="password">Password <span class="text-danger">*</span></label>
+                                        </div>
                                     </div>
+                                    @include('partials.password-strength', ['inputId' => 'password'])
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating mb-3">
