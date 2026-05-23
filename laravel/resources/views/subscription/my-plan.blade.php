@@ -589,18 +589,16 @@ window.toggleSidebar = function() {
         // Open sidebar
         sidebar.style.transform = 'translateX(0)';
         contentWrapper.style.marginLeft = '250px';
-        localStorage.setItem('sidebarState', 'open');
         console.log('Sidebar opened via toggleSidebar');
     } else {
         // Close sidebar
         sidebar.style.transform = 'translateX(-100%)';
         contentWrapper.style.marginLeft = '0';
-        localStorage.setItem('sidebarState', 'closed');
         console.log('Sidebar closed via toggleSidebar');
     }
 }
 
-// Initialize AdminLTE properly
+// Initialize sidebar properly
 document.addEventListener('DOMContentLoaded', function() {
     console.log('DOM loaded, initializing sidebar...');
     
@@ -614,18 +612,11 @@ document.addEventListener('DOMContentLoaded', function() {
         preloader.remove();
     });
     
-    // Restore sidebar state from localStorage
-    const savedState = localStorage.getItem('sidebarState');
+    // Initialize sidebar state (without localStorage due to tracking prevention)
     const sidebar = document.querySelector('.main-sidebar');
     const contentWrapper = document.querySelector('.content-wrapper');
     
     if (sidebar && contentWrapper) {
-        if (savedState === 'closed') {
-            sidebar.style.transform = 'translateX(-100%)';
-            contentWrapper.style.marginLeft = '0';
-            console.log('Restored closed state');
-        }
-        
         // Handle mobile sidebar
         if (window.innerWidth <= 768) {
             sidebar.style.transform = 'translateX(-100%)';
@@ -634,14 +625,14 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Handle window resize
         window.addEventListener('resize', function() {
-            const currentState = localStorage.getItem('sidebarState');
             if (window.innerWidth > 768) {
-                if (currentState !== 'closed') {
+                // Default to open on desktop
+                if (sidebar.style.transform === 'translateX(-100%)') {
+                    // Keep closed if manually closed
+                    contentWrapper.style.marginLeft = '0';
+                } else {
                     sidebar.style.transform = 'translateX(0)';
                     contentWrapper.style.marginLeft = '250px';
-                } else {
-                    sidebar.style.transform = 'translateX(-100%)';
-                    contentWrapper.style.marginLeft = '0';
                 }
             } else {
                 sidebar.style.transform = 'translateX(-100%)';

@@ -392,13 +392,17 @@ class JobController extends Controller
      */
     public function apply(Request $request, Job $job)
     {
+        $isAjax = $request->ajax() || $request->wantsJson() || $request->header('X-Requested-With') === 'XMLHttpRequest';
+
         if (!$job->isOpenForApplications()) {
+            if ($isAjax) return response()->json(['success' => false, 'message' => 'This job is no longer accepting applications.'], 422);
             return back()->with('error', 'This job is no longer accepting applications.');
         }
 
         // Get authenticated user from any guard
         $user = $this->getAuthenticatedUser();
         if (!$user) {
+            if ($isAjax) return response()->json(['success' => false, 'message' => 'You must be logged in to apply for this job.'], 401);
             return back()->with('error', 'You must be logged in to apply for this job.');
         }
 
@@ -408,11 +412,13 @@ class JobController extends Controller
             ->first();
 
         if ($existingApplication) {
+            if ($isAjax) return response()->json(['success' => false, 'message' => 'You have already applied for this job.'], 422);
             return back()->with('error', 'You have already applied for this job.');
         }
 
         // Check subscription quota for job applications
         if (!$this->subscriptionService->canApplyForJob($user)) {
+            if ($isAjax) return response()->json(['success' => false, 'message' => 'You have reached your job application limit. Please upgrade your subscription.'], 422);
             return back()->with('error', 'You have reached your job application limit. Please upgrade your subscription to apply for more jobs.');
         }
 
@@ -434,7 +440,13 @@ class JobController extends Controller
             }
             
             $validated = $request->validate($validationRules);
+            \Log::info('Validation passed for user: ' . $user->id . ' job: ' . $job->id);
+            \Log::info('Validated data: ' . json_encode($validated));
         } catch (\Illuminate\Validation\ValidationException $e) {
+            \Log::error('Validation failed: ' . json_encode($e->errors()));
+            if ($isAjax) {
+                return response()->json(['success' => false, 'message' => 'Validation failed: ' . implode(', ', $e->errors()->all())], 422);
+            }
             return back()->withErrors($e->errors())->withInput();
         }
 
@@ -466,19 +478,19 @@ class JobController extends Controller
                 $cvPath = $cv->storeAs('resumes', $cvName, 'public');
                 $application->resume_path = $cvPath;
             } elseif ($studentProfile && $studentProfile->resume) {
-                // Use existing resume from student profile
                 $application->resume_path = $studentProfile->resume;
             }
 
-            $application->save();
+            \Log::info('Saving application: ' . json_encode($application->toArray()));
+            $saved = $application->save();
+            \Log::info('Save result: ' . ($saved ? 'SUCCESS' : 'FAILED') . ' ID: ' . $application->id);
 
             // Use subscription quota
             $this->subscriptionService->useJobApplication($user, $job->id);
 
             DB::commit();
 
-            // Check if request is AJAX
-            if ($request->ajax() || $request->wantsJson()) {
+            if ($isAjax) {
                 return response()->json([
                     'success' => true,
                     'message' => 'Application submitted successfully! You will be notified when the employer reviews your application.'
@@ -491,13 +503,12 @@ class JobController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
             \Log::error('Job application failed: ' . $e->getMessage());
-            \Log::error('Request data: ' . json_encode($request->all()));
+            \Log::error('Trace: ' . $e->getTraceAsString());
             
-            // Check if request is AJAX
-            if ($request->ajax() || $request->wantsJson()) {
+            if ($isAjax) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Failed to submit application. Please try again.'
+                    'message' => 'Failed to submit application: ' . $e->getMessage()
                 ], 500);
             }
             

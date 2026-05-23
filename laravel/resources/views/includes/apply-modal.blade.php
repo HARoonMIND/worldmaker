@@ -176,7 +176,29 @@ document.addEventListener('DOMContentLoaded', function() {
                 },
                 credentials: 'same-origin'
             })
-            .then(response => response.json())
+            .then(response => {
+                // Check if response is JSON
+                const contentType = response.headers.get('content-type');
+                if (contentType && contentType.includes('application/json')) {
+                    return response.json();
+                } else {
+                    // Handle 302 redirect as success
+                    if (response.status === 302 || response.redirected) {
+                        console.log('Detected redirect, treating as success');
+                        return { success: true, message: 'Application submitted successfully!' };
+                    }
+                    // Handle 200 OK as success
+                    else if (response.status === 200) {
+                        return { success: true, message: 'Application submitted successfully!' };
+                    } else {
+                        // Return error response
+                        console.log('Unexpected response status:', response.status);
+                        return response.text().then(text => {
+                            return { success: false, message: 'Failed to submit application. Please try again.' };
+                        });
+                    }
+                }
+            })
             .then(data => {
                 if (data.success) {
                     // Show success message
@@ -202,7 +224,18 @@ document.addEventListener('DOMContentLoaded', function() {
             })
             .catch(error => {
                 console.error('Application submission error:', error);
-                showAlert('error', 'Failed to submit application. Please try again.');
+                console.error('Error details:', error.message);
+                console.error('Error response:', error.response);
+                
+                // Try to get more detailed error message
+                let errorMessage = 'Failed to submit application. Please try again.';
+                if (error.response) {
+                    errorMessage = 'Server error: ' + error.response.status;
+                } else if (error.message) {
+                    errorMessage = 'Network error: ' + error.message;
+                }
+                
+                showAlert('error', errorMessage);
             })
             .finally(() => {
                 // Restore button state
@@ -215,28 +248,64 @@ document.addEventListener('DOMContentLoaded', function() {
     // Helper function to show alerts
     function showAlert(type, message) {
         // Remove existing alerts
-        const existingAlerts = document.querySelectorAll('.alert-dismissible');
+        const existingAlerts = document.querySelectorAll('.apply-toast-alert');
         existingAlerts.forEach(alert => alert.remove());
-        
-        // Create new alert
+
+        // Map type to Bootstrap class and styles
+        const styles = {
+            success: { bg: '#28a745', icon: '&#10004;', border: '#1e7e34' },
+            error:   { bg: '#dc3545', icon: '&#10008;', border: '#bd2130' },
+            warning: { bg: '#ffc107', icon: '&#9888;',  border: '#e0a800' },
+            info:    { bg: '#17a2b8', icon: '&#8505;',  border: '#117a8b' },
+        };
+
+        const style = styles[type] || styles.info;
+
         const alertDiv = document.createElement('div');
-        alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
-        alertDiv.style.position = 'fixed';
-        alertDiv.style.top = '20px';
-        alertDiv.style.right = '20px';
-        alertDiv.style.zIndex = '9999';
-        alertDiv.style.minWidth = '300px';
-        alertDiv.innerHTML = `
-            ${message}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        alertDiv.className = 'apply-toast-alert';
+        alertDiv.style.cssText = `
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 99999;
+            min-width: 320px;
+            max-width: 420px;
+            background: ${style.bg};
+            color: #fff;
+            border: 1px solid ${style.border};
+            border-radius: 8px;
+            padding: 16px 20px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            animation: slideIn 0.3s ease;
         `;
-        
+
+        alertDiv.innerHTML = `
+            <span style="font-size:20px;">${style.icon}</span>
+            <span style="flex:1;">${message}</span>
+            <button onclick="this.parentNode.remove()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;line-height:1;">&times;</button>
+        `;
+
+        // Add slide-in animation
+        if (!document.getElementById('apply-toast-style')) {
+            const styleTag = document.createElement('style');
+            styleTag.id = 'apply-toast-style';
+            styleTag.innerHTML = `@keyframes slideIn { from { opacity:0; transform: translateX(60px); } to { opacity:1; transform: translateX(0); } }`;
+            document.head.appendChild(styleTag);
+        }
+
         document.body.appendChild(alertDiv);
-        
+
         // Auto-remove after 5 seconds
         setTimeout(() => {
             if (alertDiv.parentNode) {
-                alertDiv.parentNode.removeChild(alertDiv);
+                alertDiv.style.animation = 'none';
+                alertDiv.style.opacity = '0';
+                alertDiv.style.transition = 'opacity 0.3s';
+                setTimeout(() => alertDiv.remove(), 300);
             }
         }, 5000);
     }
