@@ -3,241 +3,272 @@
 @section('title', 'Browse All Jobs - WorldMakers.in')
 
 @section('content')
-    <!-- Page Header -->
-    <section class="page-header">
+
+    <!-- ===== TOP FILTER BAR ===== -->
+    <section class="top-filter-section">
         <div class="container">
-            <h1>Browse Jobs</h1>
-            <p>Find your perfect civil engineering opportunity</p>
+            <form method="GET" action="{{ route('jobs.browse') }}" id="filterForm">
+
+                {{-- Hidden category inputs (populated by modal) --}}
+                <div id="hiddenCategoryInputs">
+                    @foreach((array)request('category') as $catId)
+                        @if($catId)
+                            <input type="hidden" name="category[]" value="{{ $catId }}">
+                        @endif
+                    @endforeach
+                </div>
+
+                {{-- Row 1: Keywords + Location --}}
+                <div class="tf-row-1">
+                    <div class="tf-field">
+                        <i class="fas fa-search tf-icon"></i>
+                        <input type="text" name="search" class="tf-input" placeholder="Keywords" value="{{ request('search') }}">
+                    </div>
+                    <div class="tf-field">
+                        <i class="fas fa-map-marker-alt tf-icon"></i>
+                        <input type="text" name="location" class="tf-input" placeholder="Location" value="{{ request('location') }}">
+                    </div>
+                </div>
+
+                {{-- Row 2: Category dropdown trigger --}}
+                <div class="tf-row-2">
+                    <div class="tf-category-trigger" id="categoryTrigger" onclick="openCategoryModal()">
+                        <span id="categoryLabel">
+                            @php
+                                $selectedCatIds = (array)request('category');
+                                $selectedCatIds = array_filter($selectedCatIds);
+                                $selectedCatNames = $categories->whereIn('id', $selectedCatIds)->pluck('title')->toArray();
+                            @endphp
+                            {{ count($selectedCatNames) ? implode(', ', $selectedCatNames) : 'Choose a category...' }}
+                        </span>
+                        <i class="fas fa-chevron-down tf-caret"></i>
+                    </div>
+                </div>
+
+                {{-- Row 3: Search Button --}}
+                <div class="tf-row-3">
+                    <button type="submit" class="tf-search-btn">Search Jobs</button>
+                </div>
+
+                {{-- Row 4: Job Type Chips --}}
+                @php
+                    $jobTypes = [
+                        'Contract Base'   => 'contract',
+                        'Fresher'         => 'fresher',
+                        'Full time'       => 'full-time',
+                        'Intern'          => 'internship',
+                        'other'           => 'other',
+                        'Part time'       => 'part-time',
+                        'Technical'       => 'technical',
+                        'Temporary Base'  => 'temporary',
+                        'Work From Home'  => 'remote',
+                    ];
+                    $activeTypes = (array)request('type');
+                @endphp
+                <div class="tf-type-chips">
+                    @foreach($jobTypes as $label => $value)
+                        <label class="tf-chip {{ in_array($value, $activeTypes) ? 'active' : '' }}">
+                            <input type="checkbox" name="type[]" value="{{ $value }}" {{ in_array($value, $activeTypes) ? 'checked' : '' }} onchange="this.form.submit()">
+                            <span class="tf-chip-dot"></span>
+                            {{ $label }}
+                        </label>
+                    @endforeach
+                    @if(count($activeTypes) || count($selectedCatIds) || request('search') || request('location'))
+                        <a href="{{ route('jobs.browse') }}" class="tf-clear-link">
+                            <i class="fas fa-times-circle"></i> Clear
+                        </a>
+                    @endif
+                </div>
+
+            </form>
         </div>
     </section>
 
-    <!-- Main Content -->
-    <section class="content-section">
+    <!-- ===== JOBS LIST ===== -->
+    <section class="jobs-section">
         <div class="container">
-            <div class="row">
-                <!-- Search & Filter Sidebar -->
-                <div class="col-lg-3 col-md-4">
-                    <div class="filter-box">
-                        <h3><i class="fas fa-filter me-2"></i>Filters</h3>
-                        
-                        <form method="GET" action="{{ route('jobs.browse') }}">
-                            <div class="filter-scroll-area">
-                                <!-- Search -->
-                                <div class="filter-group">
-                                    <label>Search</label>
-                                    <input type="text" name="search" class="form-control" placeholder="Job title or keyword" value="{{ request('search') }}">
-                                </div>
-                                
-                                <!-- Location -->
-                                <div class="filter-group">
-                                    <label>Location</label>
-                                    <input type="text" name="location" class="form-control" placeholder="City or state" value="{{ request('location') }}">
-                                </div>
 
-                                <!-- Job Type -->
-                                <div class="filter-group">
-                                    <label>Job Type</label>
-                                    <div class="checkbox-list checkbox-chip-list">
-                                        <label class="checkbox-item">
-                                            <input type="checkbox" name="type[]" value="full-time" {{ in_array('full-time', (array)request('type')) ? 'checked' : '' }}>
-                                            <span><i class="fas fa-briefcase"></i>Full-time</span>
-                                        </label>
-                                        <label class="checkbox-item">
-                                            <input type="checkbox" name="type[]" value="part-time" {{ in_array('part-time', (array)request('type')) ? 'checked' : '' }}>
-                                            <span><i class="fas fa-clock"></i>Part-time</span>
-                                        </label>
-                                        <label class="checkbox-item">
-                                            <input type="checkbox" name="type[]" value="contract" {{ in_array('contract', (array)request('type')) ? 'checked' : '' }}>
-                                            <span><i class="fas fa-file-contract"></i>Contract</span>
-                                        </label>
-                                        <label class="checkbox-item">
-                                            <input type="checkbox" name="type[]" value="internship" {{ in_array('internship', (array)request('type')) ? 'checked' : '' }}>
-                                            <span><i class="fas fa-user-graduate"></i>Internship</span>
-                                        </label>
+            <div class="jobs-header-bar">
+                <h4>{{ $jobs->total() ?? 0 }} Jobs Found</h4>
+                <div class="sort-options">
+                    <select onchange="window.location.href=this.value">
+                        <option value="{{ request()->fullUrlWithQuery(['sort' => 'latest']) }}" {{ request('sort','latest') == 'latest' ? 'selected' : '' }}>Latest First</option>
+                        <option value="{{ request()->fullUrlWithQuery(['sort' => 'oldest']) }}" {{ request('sort') == 'oldest' ? 'selected' : '' }}>Oldest First</option>
+                    </select>
+                </div>
+            </div>
+
+            @if($jobs->count() > 0)
+                <div class="jobs-split-view">
+                    <!-- Left: Jobs List -->
+                    <div class="jobs-list-panel">
+                        <div class="jobs-container">
+                            @foreach($jobs as $job)
+                                <div class="job-card-list {{ $selectedJob && $selectedJob->id == $job->id ? 'active' : '' }}"
+                                     onclick="showJobDetail({{ $job->id }})"
+                                     data-job-id="{{ $job->id }}"
+                                     data-job-title="{{ $job->title }}"
+                                     data-job-company="{{ $job->company_name }}"
+                                     data-job-location="{{ $job->location ?? 'Not specified' }}"
+                                     data-job-type="{{ ucwords(str_replace('-', ' ', $job->job_type)) }}"
+                                     data-job-logo="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://placehold.co/48x48/368ba2/ffffff?text=' . urlencode(substr($job->company_name, 0, 2)) }}"
+                                     data-job-salary="{{ ($job->salary_min || $job->salary_max) ? '₹'.number_format($job->salary_min).' - ₹'.number_format($job->salary_max) : '' }}"
+                                     data-job-posted="{{ $job->published_at?->diffForHumans() ?? 'Recently' }}"
+                                     data-job-description="{{ $job->description ? e($job->description) : 'No description available' }}"
+                                     data-job-url="{{ route('home.jobs.show', $job) }}">
+                                    <div class="job-card-inner">
+                                        <div class="company-logo-small">
+                                            <img src="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://placehold.co/48x48/368ba2/ffffff?text=' . urlencode(substr($job->company_name, 0, 2)) }}"
+                                                 alt="{{ $job->company_name }}">
+                                        </div>
+                                        <div class="job-info">
+                                            <h5 class="job-title-link">{{ $job->title }}</h5>
+                                            <p class="company-text">{{ $job->company_name }}</p>
+                                            <p class="location-text">
+                                                <i class="fas fa-map-marker-alt"></i> {{ $job->location ?? 'Not specified' }}
+                                            </p>
+                                            <div class="job-tags">
+                                                <span class="badge-job-type">{{ ucwords(str_replace('-', ' ', $job->job_type)) }}</span>
+                                                <span class="post-time">Posted {{ $job->published_at?->diffForHumans() ?? 'Recently' }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="job-type-right">
+                                            <span class="jt-label jt-{{ strtolower(str_replace([' ','-'], '', $job->job_type)) }}">
+                                                {{ ucwords(str_replace('-', ' ', $job->job_type)) }}
+                                            </span>
+                                            <small class="post-time-right">Posted {{ $job->published_at?->diffForHumans() ?? 'Recently' }}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <div class="pagination-area">
+                            {{ $jobs->links() }}
+                        </div>
+                    </div>
+
+                    <!-- Right: Job Detail Panel -->
+                    <div class="job-detail-panel" id="jobDetailPanel">
+                        <button class="btn-close-detail d-lg-none" onclick="closeJobDetail()">
+                            <i class="fas fa-arrow-left"></i> Back to Jobs
+                        </button>
+                        @if($selectedJob)
+                            <div class="detail-content" id="detailContent">
+                                <div class="detail-header">
+                                    <div class="detail-company-logo">
+                                        <img src="{{ $selectedJob->company_logo ? asset('storage/' . $selectedJob->company_logo) : 'https://placehold.co/80x80/368ba2/ffffff?text=' . urlencode(substr($selectedJob->company_name, 0, 2)) }}"
+                                             alt="{{ $selectedJob->company_name }}" id="detailLogo">
+                                    </div>
+                                    <div class="detail-title-section">
+                                        <h3 id="detailTitle">{{ $selectedJob->title }}</h3>
+                                        <p class="detail-company" id="detailCompany">{{ $selectedJob->company_name }}</p>
+                                        <p class="detail-location" id="detailLocation">
+                                            <i class="fas fa-map-marker-alt"></i> {{ $selectedJob->location ?? 'Not specified' }}
+                                            @if($selectedJob->salary_min || $selectedJob->salary_max)
+                                                <span class="mx-2">|</span>
+                                                <i class="fas fa-rupee-sign"></i> {{ number_format($selectedJob->salary_min) }} - {{ number_format($selectedJob->salary_max) }}
+                                            @endif
+                                        </p>
                                     </div>
                                 </div>
 
-                                @if($categories->count() > 0)
-                                <div class="filter-group">
-                                    <label>Category</label>
-                                    <div class="checkbox-list checkbox-chip-list category-chip-list">
-                                        @foreach($categories as $category)
-                                            <label class="checkbox-item">
-                                                <input type="checkbox" name="category[]" value="{{ $category->id }}" {{ in_array($category->id, (array)request('category')) ? 'checked' : '' }}>
-                                                <span><i class="fas fa-layer-group"></i>{{ $category->title ?? $category->name ?? 'Unnamed' }}</span>
-                                            </label>
-                                        @endforeach
+                                <div class="detail-actions">
+                                    @if(Auth::check() || Auth::guard('student')->check())
+                                        <button type="button" class="btn btn-primary btn-apply" id="detailApplyBtn" data-bs-toggle="modal" data-bs-target="#applyModal">
+                                            <i class="fas fa-paper-plane me-2"></i>Apply Now
+                                        </button>
+                                    @else
+                                        <a href="{{ url('/login') }}?redirect={{ urlencode(request()->url()) }}" class="btn btn-primary btn-apply" id="detailLoginBtn">
+                                            <i class="fas fa-sign-in-alt me-2"></i>Login to Apply
+                                        </a>
+                                    @endif
+                                    <button class="btn btn-outline-secondary">
+                                        <i class="far fa-bookmark me-2"></i>Save
+                                    </button>
+                                </div>
+
+                                <div class="detail-meta">
+                                    <div class="meta-tag">
+                                        <i class="fas fa-briefcase"></i>
+                                        <span id="detailJobType">{{ ucwords(str_replace('-', ' ', $selectedJob->job_type)) }}</span>
                                     </div>
+                                    @if($selectedJob->salary_min || $selectedJob->salary_max)
+                                    <div class="meta-tag">
+                                        <i class="fas fa-rupee-sign"></i>
+                                        <span>₹{{ number_format($selectedJob->salary_min) }} - ₹{{ number_format($selectedJob->salary_max) }}</span>
+                                    </div>
+                                    @endif
+                                    <div class="meta-tag">
+                                        <i class="fas fa-clock"></i>
+                                        <span id="detailPosted">{{ $selectedJob->published_at?->diffForHumans() ?? 'Recently' }}</span>
+                                    </div>
+                                </div>
+
+                                <div class="detail-description">
+                                    <h4>About the Job</h4>
+                                    <div id="detailDescription">
+                                        {!! $selectedJob->description ?? '<p>No description available</p>' !!}
+                                    </div>
+                                </div>
+
+                                @if($selectedJob->company_website)
+                                <div class="detail-company-info">
+                                    <h4>Company Website</h4>
+                                    <a href="{{ $selectedJob->company_website }}" target="_blank" class="company-link">
+                                        <i class="fas fa-globe me-2"></i>{{ $selectedJob->company_website }}
+                                    </a>
                                 </div>
                                 @endif
                             </div>
-
-                            <div class="filter-actions">
-                                <button type="submit" class="btn btn-primary w-100">
-                                    <i class="fas fa-search me-2"></i>Apply Filters
-                                </button>
-                                <a href="{{ route('jobs.browse') }}" class="btn btn-outline-secondary w-100 mt-2">
-                                    <i class="fas fa-times me-2"></i>Clear
-                                </a>
+                        @else
+                            <div class="detail-empty">
+                                <div class="empty-icon"><i class="fas fa-briefcase"></i></div>
+                                <p>Select a job to view details</p>
                             </div>
-                        </form>
+                        @endif
                     </div>
                 </div>
-
-                <!-- Jobs List & Details -->
-                <div class="col-lg-9 col-md-8">
-                    <div class="jobs-split-view">
-                        <!-- Left: Jobs List -->
-                        <div class="jobs-list-panel">
-                            <div class="jobs-header-bar">
-                                <h4>{{ $jobs->total() ?? 0 }} Jobs Found</h4>
-                                <div class="sort-options">
-                                    <select class="form-select form-select-sm" onchange="window.location.href=this.value">
-                                        <option value="{{ request()->fullUrlWithQuery(['sort' => 'latest']) }}">Latest First</option>
-                                        <option value="{{ request()->fullUrlWithQuery(['sort' => 'oldest']) }}">Oldest First</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            @if($jobs->count() > 0)
-                                <div class="jobs-container">
-                                    @foreach($jobs as $job)
-                                        <div class="job-card-list {{ $selectedJob && $selectedJob->id == $job->id ? 'active' : '' }}" 
-                                             onclick="showJobDetail({{ $job->id }})" 
-                                             data-job-id="{{ $job->id }}"
-                                             data-job-title="{{ $job->title }}"
-                                             data-job-company="{{ $job->company_name }}"
-                                             data-job-location="{{ $job->location ?? 'Not specified' }}"
-                                             data-job-type="{{ ucwords(str_replace('-', ' ', $job->job_type)) }}"
-                                             data-job-logo="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://placehold.co/48x48/368ba2/ffffff?text=' . urlencode(substr($job->company_name, 0, 2)) }}"
-                                             data-job-salary="{{ ($job->salary_min || $job->salary_max) ? '₹'.number_format($job->salary_min).' - ₹'.number_format($job->salary_max) : '' }}"
-                                             data-job-posted="{{ $job->published_at?->diffForHumans() ?? 'Recently' }}"
-                                             data-job-description="{{ $job->description ? e($job->description) : 'No description available' }}"
-                                             data-job-url="{{ route('home.jobs.show', $job) }}">
-                                            <div class="job-card-inner">
-                                                <div class="company-logo-small">
-                                                    <img src="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://placehold.co/48x48/368ba2/ffffff?text=' . urlencode(substr($job->company_name, 0, 2)) }}" 
-                                                         alt="{{ $job->company_name }}">
-                                                </div>
-                                                <div class="job-info">
-                                                    <h5 class="job-title-link">{{ $job->title }}</h5>
-                                                    <p class="company-text">{{ $job->company_name }}</p>
-                                                    <p class="location-text">
-                                                        <i class="fas fa-map-marker-alt"></i> {{ $job->location ?? 'Not specified' }}
-                                                    </p>
-                                                    <div class="job-tags">
-                                                        <span class="badge badge-job-type">{{ ucwords(str_replace('-', ' ', $job->job_type)) }}</span>
-                                                        <span class="post-time">{{ $job->published_at?->diffForHumans() ?? 'Recently' }}</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    @endforeach
-                                </div>
-
-                                <!-- Pagination -->
-                                <div class="pagination-area">
-                                    {{ $jobs->links() }}
-                                </div>
-                            @else
-                                <div class="no-results">
-                                    <div class="no-results-icon">
-                                        <i class="fas fa-search"></i>
-                                    </div>
-                                    <h3>No jobs found</h3>
-                                    <p>Try adjusting your search criteria or check back later.</p>
-                                    <a href="{{ route('jobs.browse') }}" class="btn btn-primary">Clear All Filters</a>
-                                </div>
-                            @endif
-                        </div>
-
-                        <!-- Right: Job Details Panel -->
-                        <div class="job-detail-panel" id="jobDetailPanel">
-                            <button class="btn-close-detail d-lg-none" onclick="closeJobDetail()">
-                                <i class="fas fa-arrow-left"></i> Back to Jobs
-                            </button>
-                            @if($selectedJob)
-                                <div class="detail-content" id="detailContent">
-                                    <div class="detail-header">
-                                        <div class="detail-company-logo">
-                                            <img src="{{ $selectedJob->company_logo ? asset('storage/' . $selectedJob->company_logo) : 'https://placehold.co/80x80/368ba2/ffffff?text=' . urlencode(substr($selectedJob->company_name, 0, 2)) }}" 
-                                                 alt="{{ $selectedJob->company_name }}" id="detailLogo">
-                                        </div>
-                                        <div class="detail-title-section">
-                                            <h3 id="detailTitle">{{ $selectedJob->title }}</h3>
-                                            <p class="detail-company" id="detailCompany">{{ $selectedJob->company_name }}</p>
-                                            <p class="detail-location" id="detailLocation">
-                                                <i class="fas fa-map-marker-alt"></i> {{ $selectedJob->location ?? 'Not specified' }}
-                                                @if($selectedJob->salary_min || $selectedJob->salary_max)
-                                                    <span class="mx-2">|</span>
-                                                    <i class="fas fa-rupee-sign"></i> {{ number_format($selectedJob->salary_min) }} - {{ number_format($selectedJob->salary_max) }}
-                                                @endif
-                                            </p>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="detail-actions">
-                                        @if(Auth::check() || Auth::guard('student')->check())
-                                            <button type="button" class="btn btn-primary btn-apply" id="detailApplyBtn" data-bs-toggle="modal" data-bs-target="#applyModal">
-                                                <i class="fas fa-paper-plane me-2"></i>Apply Now
-                                            </button>
-                                        @else
-                                            <a href="{{ url('/login') }}?redirect={{ urlencode(request()->url()) }}" class="btn btn-primary btn-apply" id="detailLoginBtn">
-                                                <i class="fas fa-sign-in-alt me-2"></i>Login to Apply
-                                            </a>
-                                        @endif
-                                        <button class="btn btn-outline-secondary">
-                                            <i class="far fa-bookmark me-2"></i>Save
-                                        </button>
-                                    </div>
-
-                                    <div class="detail-meta">
-                                        <div class="meta-tag">
-                                            <i class="fas fa-briefcase"></i>
-                                            <span id="detailJobType">{{ ucwords(str_replace('-', ' ', $selectedJob->job_type)) }}</span>
-                                        </div>
-                                        @if($selectedJob->salary_min || $selectedJob->salary_max)
-                                        <div class="meta-tag">
-                                            <i class="fas fa-rupee-sign"></i>
-                                            <span>₹{{ number_format($selectedJob->salary_min) }} - ₹{{ number_format($selectedJob->salary_max) }}</span>
-                                        </div>
-                                        @endif
-                                        <div class="meta-tag">
-                                            <i class="fas fa-clock"></i>
-                                            <span id="detailPosted">{{ $selectedJob->published_at?->diffForHumans() ?? 'Recently' }}</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="detail-description">
-                                        <h4>About the Job</h4>
-                                        <div id="detailDescription">
-                                            {!! $selectedJob->description ?? '<p>No description available</p>' !!}
-                                        </div>
-                                    </div>
-
-                                    @if($selectedJob->company_website)
-                                    <div class="detail-company-info">
-                                        <h4>Company Website</h4>
-                                        <a href="{{ $selectedJob->company_website }}" target="_blank" class="company-link">
-                                            <i class="fas fa-globe me-2"></i>{{ $selectedJob->company_website }}
-                                        </a>
-                                    </div>
-                                    @endif
-                                </div>
-                            @else
-                                <div class="detail-empty">
-                                    <div class="empty-icon">
-                                        <i class="fas fa-briefcase"></i>
-                                    </div>
-                                    <p>Select a job to view details</p>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
+            @else
+                <div class="no-results">
+                    <div class="no-results-icon"><i class="fas fa-search"></i></div>
+                    <h3>No jobs found</h3>
+                    <p>Try adjusting your search criteria or check back later.</p>
+                    <a href="{{ route('jobs.browse') }}" class="btn btn-primary">Clear All Filters</a>
                 </div>
-            </div>
+            @endif
         </div>
     </section>
+
+    <!-- ===== CATEGORY MODAL ===== -->
+    @if($categories->count() > 0)
+    <div class="cat-modal-overlay" id="catModalOverlay" onclick="closeCategoryModal()"></div>
+    <div class="cat-modal" id="catModal">
+        <div class="cat-modal-header">
+            <span>Select Category</span>
+            <button type="button" class="cat-modal-close" onclick="closeCategoryModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cat-modal-body">
+            @foreach($categories as $category)
+                <label class="cat-checkbox-item {{ in_array($category->id, $selectedCatIds) ? 'checked' : '' }}" id="catLabel_{{ $category->id }}">
+                    <input type="checkbox"
+                           class="cat-cb"
+                           value="{{ $category->id }}"
+                           data-name="{{ $category->title ?? $category->name ?? 'Unnamed' }}"
+                           {{ in_array($category->id, $selectedCatIds) ? 'checked' : '' }}
+                           onchange="updateCategorySelection()">
+                    <span class="cat-cb-box"></span>
+                    {{ $category->title ?? $category->name ?? 'Unnamed' }}
+                </label>
+            @endforeach
+        </div>
+        <div class="cat-modal-footer">
+            <button type="button" class="cat-btn-clear" onclick="clearCategories()">Clear</button>
+            <button type="button" class="cat-btn-apply" onclick="applyCategoryModal()">Apply</button>
+        </div>
+    </div>
+    @endif
+
 @endsection
 
 @section('styles')

@@ -297,28 +297,37 @@
                     <!-- Apply Button -->
                     @if(Auth::check() || Auth::guard('student')->check())
                         @if($hasApplied)
-                            <button class="btn-applied" disabled>
+                            <button class="btn-applied" disabled style="background:#6c757d;color:#fff;border:none;padding:12px 24px;border-radius:6px;font-size:15px;width:100%;cursor:not-allowed;">
                                 <i class="fas fa-check"></i> Already Applied
                             </button>
                             <div class="mt-2">
                                 <span class="status-badge status-applied">Status: {{ $userApplication->status ?? 'Pending' }}</span>
                             </div>
-                        @else
-                            @if($job->is_active ?? true)
-                                <button type="button" class="btn-apply" data-bs-toggle="modal" data-bs-target="#applyModal">
-                                    <i class="fas fa-paper-plane"></i> Apply for Job
-                                </button>
-                            @else
-                                <button class="btn-applied" disabled>
-                                    <i class="fas fa-ban"></i> Applications Closed
-                                </button>
+                        @elseif(!$job->isOpenForApplications())
+                            <button class="btn-not-accepted" disabled style="background:#dc3545;color:#fff;border:none;padding:12px 24px;border-radius:6px;font-size:15px;width:100%;cursor:not-allowed;opacity:0.85;">
+                                <i class="fas fa-ban me-2"></i> No Longer Accepting Applications
+                            </button>
+                            @if($job->closing_date && $job->closing_date->isPast())
+                                <div class="mt-2 text-muted small text-center">
+                                    <i class="fas fa-calendar-times me-1"></i> Closed on {{ $job->closing_date->format('M d, Y') }}
+                                </div>
                             @endif
+                        @else
+                            <button type="button" class="btn-apply" data-bs-toggle="modal" data-bs-target="#applyModal">
+                                <i class="fas fa-paper-plane"></i> Apply for Job
+                            </button>
                         @endif
                     @else
-                        <a href="{{ url('/login') }}?redirect={{ urlencode(request()->url()) }}"
-                           class="btn-apply d-inline-block text-decoration-none">
-                            <i class="fas fa-sign-in-alt"></i> Login to Apply
-                        </a>
+                        @if(!$job->isOpenForApplications())
+                            <button class="btn-not-accepted" disabled style="background:#dc3545;color:#fff;border:none;padding:12px 24px;border-radius:6px;font-size:15px;width:100%;cursor:not-allowed;opacity:0.85;">
+                                <i class="fas fa-ban me-2"></i> No Longer Accepting Applications
+                            </button>
+                        @else
+                            <a href="{{ url('/login') }}?redirect={{ urlencode(request()->url()) }}"
+                               class="btn-apply d-inline-block text-decoration-none">
+                                <i class="fas fa-sign-in-alt"></i> Login to Apply
+                            </a>
+                        @endif
                     @endif
 
                     <!-- Back Link -->

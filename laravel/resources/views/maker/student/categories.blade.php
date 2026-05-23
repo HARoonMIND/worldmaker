@@ -4,117 +4,138 @@
     Student Categories
 @endsection
 
-@section("main-content")
-    <div class="row">
-        <div class="col-md-12">
-            <div class="section-title">STUDENTS</div>
-            
-            @if($categories->count() > 0)
-                <div class="row">
-                    @foreach($categories as $category)
-                        <div class="col-md-2 col-sm-4 col-xs-6">
-                            <a href="{{ url('/admin/students/category/' . urlencode($category)) }}" class="dashboard-card">
-                                <div class="icon-box">
-                                    <i class="bi bi-mortarboard"></i>
-                                </div>
-                                <p class="card-name">{{ $category }}</p>
-                            </a>
-                        </div>
-                    @endforeach
-                </div>
-            @else
-                <div class="alert alert-info">
-                    <i class="fa fa-info-circle"></i> No student categories found.
-                </div>
-            @endif
-
-            <div class="back-button-container">
-                <a href="{{ url('/admin-dashboard') }}" class="btn btn-default">
-                    <i class="fa fa-arrow-left"></i> Back to Dashboard
-                </a>
-            </div>
-        </div>
-    </div>
-@endsection
-
-@section('styles')
+@push('styles')
 <style>
-.section-title {
-    text-align: center;
-    font-size: 24px;
-    font-weight: 600;
-    color: #3c8dbc;
-    margin: 0 0 40px 0;
-    letter-spacing: 1px;
+.sc-page {
+    padding: 10px 5px;
 }
-
-.dashboard-card {
+.sc-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #3c8dbc;
+    letter-spacing: 1px;
+    margin: 10px 0 35px 0;
+    text-transform: uppercase;
+}
+.sc-cards-row {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    margin: 0 -10px;
+}
+.sc-card-wrap {
+    padding: 0 10px;
+    margin-bottom: 22px;
+    width: 160px;
+}
+.sc-card {
     display: block;
     background: #fff;
     border: 2px solid #eef2f5;
     border-radius: 10px;
-    padding: 26px 18px;
+    padding: 24px 14px 18px;
     text-align: center;
     color: #2c3e50;
     text-decoration: none;
-    margin-bottom: 20px;
-    transition: all 0.3s ease;
+    -webkit-transition: all 0.25s ease;
+    transition: all 0.25s ease;
+    height: 100%;
 }
-
-.dashboard-card:hover {
+.sc-card:hover,
+.sc-card:focus {
+    -webkit-transform: translateY(-5px);
     transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    -webkit-box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
     border-color: #3c8dbc;
     color: #3c8dbc;
+    text-decoration: none;
 }
-
-.icon-box {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 15px;
+.sc-icon-box {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 14px;
+    background: -webkit-linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     border-radius: 50%;
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
     align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
     justify-content: center;
-    transition: all 0.3s ease;
+    -webkit-transition: background 0.25s ease;
+    transition: background 0.25s ease;
 }
-
-.dashboard-card:hover .icon-box {
+.sc-card:hover .sc-icon-box {
+    background: -webkit-linear-gradient(135deg, #3c8dbc 0%, #2c3e50 100%);
     background: linear-gradient(135deg, #3c8dbc 0%, #2c3e50 100%);
 }
-
-.icon-box i {
-    font-size: 32px;
-    color: white;
+.sc-icon-box i {
+    font-size: 28px;
+    color: #fff;
 }
-
-.card-name {
-    font-size: 14px;
+.sc-card-name {
+    font-size: 13px;
     font-weight: 600;
     margin: 0;
     line-height: 1.4;
+    word-break: break-word;
 }
-
-.back-button-container {
+.sc-back {
     text-align: center;
-    margin-top: 40px;
+    margin-top: 30px;
 }
-
-.btn-default {
-    background: #f8f9fa;
-    border: 1px solid #dee2e6;
-    color: #6c757d;
-    padding: 10px 20px;
-    border-radius: 5px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.btn-default:hover {
-    background: #e9ecef;
-    color: #495057;
-    text-decoration: none;
+@media (max-width: 480px) {
+    .sc-card-wrap {
+        width: 140px;
+    }
 }
 </style>
+@endpush
+
+@section("main-content")
+<div class="sc-page">
+
+    <div class="sc-title">Students</div>
+
+    @if($categories->count() > 0)
+        <div class="sc-cards-row">
+            @foreach($categories as $category)
+                <div class="sc-card-wrap">
+                    <a href="{{ url('/admin/students/category/' . urlencode($category)) }}" class="sc-card">
+                        <div class="sc-icon-box">
+                            <i class="fa fa-graduation-cap"></i>
+                        </div>
+                        <p class="sc-card-name">{{ $category }}</p>
+                    </a>
+                </div>
+            @endforeach
+        </div>
+    @else
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="alert alert-info text-center">
+                    <i class="fa fa-info-circle"></i> No student categories found.
+                </div>
+            </div>
+        </div>
+    @endif
+
+    <div class="sc-back">
+        <a href="{{ url('/admin-dashboard') }}" class="btn btn-default">
+            <i class="fa fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+</div>
 @endsection
