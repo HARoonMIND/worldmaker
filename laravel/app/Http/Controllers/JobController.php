@@ -408,9 +408,15 @@ class JobController extends Controller
     /**
      * Apply for a job
      */
-    public function apply(Request $request, Job $job)
+    public function apply(Request $request, $jobId)
     {
         $isAjax = $request->ajax() || $request->wantsJson() || $request->header('X-Requested-With') === 'XMLHttpRequest';
+
+        $job = Job::find($jobId);
+        if (!$job) {
+            if ($isAjax) return response()->json(['success' => false, 'message' => 'Job not found.'], 404);
+            return back()->with('error', 'Job not found.');
+        }
 
         if (!$job->isOpenForApplications()) {
             if ($isAjax) return response()->json(['success' => false, 'message' => 'This job is no longer accepting applications.'], 422);

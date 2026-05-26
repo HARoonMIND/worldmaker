@@ -161,7 +161,7 @@
         <div class="box-body">
             <div class="row">
                 <div class="col-md-8 col-md-offset-2">
-                    <form method="POST" autocomplete="off" action="{{url('/hr/employee/changePasswordSubmit')}}"
+                    <form method="POST" autocomplete="off" action="{{ route('changePasswordSubmit') }}"
                           accept-charset="UTF-8">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         <div class="form-group">
@@ -199,7 +199,7 @@
                         </div>
                         <br>
                         <div class="form-group">
-                            {!! Form::submit( 'Submit', ['class'=>'btn btn-success']) !!}
+                            <button type="submit" class="btn btn-success">Submit</button>
                         </div>
                     </form>
                 </div>

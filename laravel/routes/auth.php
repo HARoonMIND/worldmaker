@@ -46,7 +46,13 @@ Route::middleware('auth:student,web')->group(function () {
     
     // Main dashboard route - middleware will handle redirection based on user type
     Route::get('/dashboard', function () {
-        return view('dashboard');
+        $user = auth()->guard('student')->user() ?? auth()->guard('web')->user() ?? auth()->user();
+        $subscriptionStats = null;
+        if ($user) {
+            $subscriptionService = app(\App\Services\SubscriptionService::class);
+            $subscriptionStats = $subscriptionService->getSubscriptionStats($user);
+        }
+        return view('dashboard', compact('subscriptionStats'));
     })->name('dashboard')->middleware('check.user.type');
     
     // Separate routes for each dashboard type

@@ -89,7 +89,7 @@
                     </li>
                     
                     <li class="nav-item">
-                        <a href="{{ url('/hr/student/changePassword') }}" class="nav-link">
+                        <a href="{{ route('changePassword') }}" class="nav-link">
                             <i class="nav-icon fas fa-key"></i>
                             <p>Change Password</p>
                         </a>
@@ -350,11 +350,16 @@
                         <div class="col-md-4">
                             <div class="small-box bg-purple">
                                 <div class="inner">
-                                    <h3>{{ $stats['points_balance'] }}</h3>
-                                    <p>Points Balance</p>
+                                    @if($userType === 'student')
+                                        <h3>{{ $stats['job_applications_remaining'] }}</h3>
+                                        <p>Applications Remaining</p>
+                                    @else
+                                        <h3>{{ $stats['job_postings_remaining'] }}</h3>
+                                        <p>Postings Remaining</p>
+                                    @endif
                                 </div>
                                 <div class="icon">
-                                    <i class="bi bi-coin"></i>
+                                    <i class="bi bi-hourglass-split"></i>
                                 </div>
                             </div>
                         </div>

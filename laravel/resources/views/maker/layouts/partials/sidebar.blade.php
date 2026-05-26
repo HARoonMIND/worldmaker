@@ -247,8 +247,8 @@ if (strpos(Request::url(), '/hr/employee/performance') !== false) {
                 </li>
             @endif
 
-            <li <?php if (strpos(Request::url(), '/hr/employee/changePassword') !== false): ?> class="active" <?php endif; ?>>
-                <a href="{{ url('/hr/employee/changePassword') }}">
+            <li <?php if (strpos(Request::url(), '/changePassword') !== false): ?> class="active" <?php endif; ?>>
+                <a href="{{ route('changePassword') }}">
                     <i class="fa fa-key"></i>
                     <span>Change Password</span>
                 </a>

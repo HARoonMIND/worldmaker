@@ -1597,15 +1597,15 @@ class StudentController extends Controller
         $newPassword = $request->get('new_password');
         $confirmPassword = $request->get('confirm_password');
         if (!Hash::check($oldPassword, $employee->password)) {
-            return redirect('/hr/employee/changePassword')->with('error', 'Wrong old password.');
+            return redirect()->route('changePassword')->with('error', 'Wrong old password.');
         }
         if ($newPassword != $confirmPassword) {
-            return redirect('/hr/employee/changePassword')->with('error', 'Confirmation password wrong.');
+            return redirect()->route('changePassword')->with('error', 'Confirmation password wrong.');
         }
         $employeeObject = Employee::find($employee->id);
         $employeeObject->password = $newPassword;
         $employeeObject->save();
-        return redirect('/hr/employee/changePassword')->with('success', 'Password has been changed successfully.');
+        return redirect()->route('changePassword')->with('success', 'Password has been changed successfully.');
     }
 
     public function forgotPassword()

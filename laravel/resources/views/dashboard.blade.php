@@ -347,6 +347,58 @@
         </div>
     </div>
 
+    <!-- Subscription & Job Limits Section -->
+    @if($subscriptionStats)
+    <div class="box box-info">
+        <div class="box-header with-border" style="background:#f8f9fa;padding:15px 20px;border-bottom:1px solid #e9ecef;">
+            <h3 class="box-title" style="font-size:16px;font-weight:600;">
+                <i class="bi bi-credit-card me-2"></i>Subscription &amp; Job Limits
+                <a href="{{ route('subscription.my-plan') }}" class="btn btn-sm btn-outline-primary ms-3" style="font-size:12px;">View Full Plan</a>
+            </h3>
+        </div>
+        <div class="box-body" style="padding:20px;">
+            <div class="row">
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="small-box bg-aqua" style="border-radius:8px;padding:15px;background:#00c0ef!important;color:#fff;position:relative;overflow:hidden;">
+                        <div class="inner">
+                            <h3 style="font-size:28px;font-weight:700;margin:0 0 5px;">{{ $subscriptionStats['plan_display_name'] }}</h3>
+                            <p style="margin:0;font-size:14px;">Current Plan</p>
+                        </div>
+                        <div style="position:absolute;top:10px;right:10px;font-size:36px;opacity:0.3;"><i class="bi bi-award"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="small-box bg-green" style="border-radius:8px;padding:15px;background:#00a65a!important;color:#fff;position:relative;overflow:hidden;">
+                        <div class="inner">
+                            <h3 style="font-size:28px;font-weight:700;margin:0 0 5px;">{{ $subscriptionStats['job_applications_limit'] }}</h3>
+                            <p style="margin:0;font-size:14px;">Total Applications</p>
+                        </div>
+                        <div style="position:absolute;top:10px;right:10px;font-size:36px;opacity:0.3;"><i class="bi bi-send"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="small-box bg-yellow" style="border-radius:8px;padding:15px;background:#f39c12!important;color:#fff;position:relative;overflow:hidden;">
+                        <div class="inner">
+                            <h3 style="font-size:28px;font-weight:700;margin:0 0 5px;">{{ $subscriptionStats['job_applications_used'] }}</h3>
+                            <p style="margin:0;font-size:14px;">Applications Used</p>
+                        </div>
+                        <div style="position:absolute;top:10px;right:10px;font-size:36px;opacity:0.3;"><i class="bi bi-check-circle"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="small-box bg-purple" style="border-radius:8px;padding:15px;background:#9b59b6!important;color:#fff;position:relative;overflow:hidden;">
+                        <div class="inner">
+                            <h3 style="font-size:28px;font-weight:700;margin:0 0 5px;">{{ $subscriptionStats['job_applications_remaining'] }}</h3>
+                            <p style="margin:0;font-size:14px;">Applications Remaining</p>
+                        </div>
+                        <div style="position:absolute;top:10px;right:10px;font-size:36px;opacity:0.3;"><i class="bi bi-hourglass-split"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
+
     <!-- Companies Section -->
     <div class="box">
         <div class="box-header text-center" style="display: flex; justify-content: space-between; align-items: center;">

@@ -240,33 +240,7 @@
             }
         }
         
-        // Get subscription/order info if available
-        $latestOrder = null;
-        if ($user) {
-            $latestOrder = \App\Models\Order::where('email', $user->email)
-                ->where('status', 'completed')
-                ->orderBy('created_at', 'desc')
-                ->first();
-        }
         
-        // Job limits based on plan
-        $jobLimits = [
-            'FREE' => 2,
-            'SILVER' => 10,
-            'GOLD' => 25,
-            'DIAMOND' => 50
-        ];
-        
-        $currentPlan = $latestOrder ? $latestOrder->plan_name : 'FREE';
-        $jobLimit = $jobLimits[$currentPlan] ?? 2;
-        
-        // Count jobs posted by user
-        $jobsPosted = 0;
-        if ($user && in_array($userType, ['supplier', 'company'])) {
-            $jobsPosted = \App\Models\Job::where('user_id', $user->id)->count();
-        }
-        
-        $jobsRemaining = max(0, $jobLimit - $jobsPosted);
     @endphp
 
     @if($user)

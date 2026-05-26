@@ -68,6 +68,8 @@ Route::middleware('auth:student')->group(function () {
     Route::get('/dashboard', [StudentController::class, 'viewDashboard']);
     Route::get('hr/employee/changePassword', [StudentController::class, 'changePassword']);
     Route::post('hr/employee/changePasswordSubmit', [StudentController::class, 'changePasswordSubmit']);
+    Route::get('/changePassword', [StudentController::class, 'changePassword'])->name('changePassword');
+    Route::post('/changePasswordSubmit', [StudentController::class, 'changePasswordSubmit'])->name('changePasswordSubmit');
     Route::get('hr/employee/forgotPassword', [StudentController::class, 'forgotPassword']);
     Route::post('hr/employee/forgotPasswordSubmit', [StudentController::class, 'forgotPasswordSubmit']);
     Route::get('hr/employee/resetPassword/{token}', [StudentController::class, 'resetPassword']);

@@ -56,7 +56,7 @@ Route::middleware(['auth:web'])->group(function () {
 });
 
 // Job applications (for students) - temporarily without authentication for testing
-Route::post('/jobs/{job}/apply', [JobController::class, 'apply'])->name('jobs.apply');
+Route::post('/jobs/{jobId}/apply', [JobController::class, 'apply'])->name('jobs.apply');
 
 // My applications (for students) - keep authentication
 Route::middleware(['auth:web,student'])->group(function () {
