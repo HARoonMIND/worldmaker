@@ -106,7 +106,7 @@
                                      data-job-salary="{{ ($job->salary_min || $job->salary_max) ? '₹'.number_format($job->salary_min).' - ₹'.number_format($job->salary_max) : '' }}"
                                      data-job-posted="{{ $job->published_at?->diffForHumans() ?? 'Recently' }}"
                                      data-job-description="{{ $job->description ? base64_encode($job->description) : base64_encode('<p>No description available</p>') }}" data-job-desc-encoded="1"
-                                     data-job-url="{{ route('home.jobs.show', $job) }}">
+                                     data-job-url="{{ route('jobs.show', $job) }}">
                                     <div class="job-card-inner">
                                         <div class="company-logo-small">
                                             <img src="{{ $job->company_logo ? asset('storage/' . $job->company_logo) : 'https://placehold.co/48x48/368ba2/ffffff?text=' . urlencode(substr($job->company_name, 0, 2)) }}"

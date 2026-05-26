@@ -7,6 +7,7 @@ use App\Models\JobApplication;
 use App\Models\SupplierCategory;
 use App\Models\Supplier;
 use App\Models\StudentProfile;
+use App\Models\CurrentSubscription;
 use App\Services\SubscriptionService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -178,6 +179,8 @@ class JobController extends Controller
             $job->user_id = Auth::id();
             $job->published_at = now();
             $job->is_active = true;
+            $job->application_limit = 5000;
+            $job->closing_date = now()->addMonths(6)->toDateString();
 
             $job->save();
 
@@ -228,19 +231,34 @@ class JobController extends Controller
                 }
             }
 
-            // Get student's application limits
+            // Get student's application limits from active subscription
             $applicationLimit = 10;
             $userApplicationCount = 0;
             if ($user) {
                 try {
-                    $userApplicationCount = JobApplication::where('user_id', $user->id)->count();
+                    $subscription = CurrentSubscription::where('user_id', $user->id)
+                        ->active()
+                        ->first();
+
+                    if ($subscription) {
+                        $applicationLimit = $subscription->job_applications_limit;
+                        $userApplicationCount = $subscription->job_applications_used;
+                    } else {
+                        $userApplicationCount = JobApplication::where('user_id', $user->id)->count();
+                    }
                 } catch (\Exception $e) {
-                    // JobApplication table might not exist
+                    // Subscription table might not exist, fall back to counting applications
+                    try {
+                        $userApplicationCount = JobApplication::where('user_id', $user->id)->count();
+                    } catch (\Exception $e2) {
+                        // JobApplication table might not exist
+                    }
                 }
             }
             $remainingApplications = max(0, $applicationLimit - $userApplicationCount);
+            $currentUser = $user;
 
-            return view('jobs.show', compact('job', 'hasApplied', 'userApplication', 'applicationLimit', 'userApplicationCount', 'remainingApplications'));
+            return view('home.job-detail', compact('job', 'hasApplied', 'userApplication', 'applicationLimit', 'userApplicationCount', 'remainingApplications', 'currentUser'));
             
         } catch (\Exception $e) {
             \Log::error('Error showing job: ' . $e->getMessage());

@@ -44,7 +44,9 @@ Route::get('/subscription', function () {
 
 Route::get('/browse-jobs', [HomepageController::class, 'browseJobs'])->name('jobs.browse');
 
-Route::get('/position/{job}', [HomepageController::class, 'showJobDetail'])->name('home.jobs.show');
+Route::get('/position/{job}', function ($job) {
+    return redirect()->route('jobs.show', $job, 301);
+})->name('home.jobs.show');
 
 // Blog routes
 Route::get('/blog', [App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');

@@ -117,15 +117,20 @@ class Job extends Model
 
     public function isOpenForApplications(): bool
     {
+        \Log::debug('isOpenForApplications job#' . $this->id . ' is_active=' . var_export($this->is_active, true) . ' closing_date=' . var_export($this->closing_date, true) . ' application_limit=' . $this->application_limit . ' application_count=' . $this->application_count);
+
         if (!$this->is_active) {
+            \Log::debug('isOpenForApplications: blocked by is_active');
             return false;
         }
 
         if ($this->closing_date && $this->closing_date->isPast()) {
+            \Log::debug('isOpenForApplications: blocked by closing_date');
             return false;
         }
 
         if ($this->application_limit > 0 && $this->application_count >= $this->application_limit) {
+            \Log::debug('isOpenForApplications: blocked by application_limit');
             return false;
         }
 
