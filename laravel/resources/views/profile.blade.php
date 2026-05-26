@@ -225,7 +225,7 @@
         // Get photo
         $photo = 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
         if ($user && $user->photo) {
-            $photo = \Illuminate\Support\Facades\Storage::url($user->photo);
+            $photo = \Illuminate\Support\Facades\Storage::disk('public')->url($user->photo);
         }
         
         // Get profile based on type
@@ -461,7 +461,7 @@
                         <input type="file" name="photo" class="form-control" accept="image/*">
                         <small class="text-muted">Max size: 2MB</small>
                         @if($profile && $profile->photo)
-                            <br><small>Current: <a href="{{ \Illuminate\Support\Facades\Storage::url($profile->photo) }}" target="_blank">View Photo</a></small>
+                            <br><small>Current: <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($profile->photo) }}" target="_blank">View Photo</a></small>
                         @endif
                     </div>
                     <div class="col-md-6">
@@ -469,7 +469,7 @@
                         <input type="file" name="resume" class="form-control" accept=".pdf,.doc,.docx">
                         <small class="text-muted">Max size: 5MB</small>
                         @if($profile && $profile->resume)
-                            <br><small>Current: <a href="{{ \Illuminate\Support\Facades\Storage::url($profile->resume) }}" target="_blank">View Resume</a></small>
+                            <br><small>Current: <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($profile->resume) }}" target="_blank">View Resume</a></small>
                         @endif
                     </div>
                 </div>
@@ -576,7 +576,7 @@
                         <input type="file" name="logo" class="form-control" accept="image/*">
                         <small class="text-muted">Max size: 2MB</small>
                         @if($profile && $profile->logo)
-                            <br><small>Current: <a href="{{ \Illuminate\Support\Facades\Storage::url($profile->logo) }}" target="_blank">View Logo</a></small>
+                            <br><small>Current: <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($profile->logo) }}" target="_blank">View Logo</a></small>
                         @endif
                     </div>
                 </div>

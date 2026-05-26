@@ -3,7 +3,7 @@
 @section('htmlheader')
     @include('maker.layouts.partials.htmlheader')
 @show
-<body class="skin-white fixed" bsurl="{{ url('') }}">
+<body class="sidebar-mini layout-fixed" bsurl="{{ url('') }}">
 <div class="wrapper">
 
     @include('maker.layouts.partials.mainheader')

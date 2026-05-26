@@ -120,8 +120,15 @@ class StudentController extends Controller
         $logMessage = "Showing student dashboard at " . date('Y-m-d H:i:s') . "\n";
         file_put_contents(storage_path('logs/middleware_test.log'), $logMessage, FILE_APPEND);
 
+        $subscriptionStats = null;
+        try {
+            $subscriptionService = app(\App\Services\SubscriptionService::class);
+            $subscriptionStats = $subscriptionService->getSubscriptionStats($student);
+        } catch (\Exception $e) {}
+
         return view('dashboard', [
-            'student' => $student
+            'student' => $student,
+            'subscriptionStats' => $subscriptionStats,
         ]);
     }
 

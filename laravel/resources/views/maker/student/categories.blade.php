@@ -117,6 +117,9 @@
                             <i class="fa fa-graduation-cap"></i>
                         </div>
                         <p class="sc-card-name">{{ $category }}</p>
+                        <span style="display:inline-block;margin-top:8px;background:#3c8dbc;color:#fff;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:600;">
+                            {{ $categoryCounts[$category] ?? 0 }} Students
+                        </span>
                     </a>
                 </div>
             @endforeach

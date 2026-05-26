@@ -214,7 +214,7 @@
                         <div class="student-card">
                             <div class="student-icon-box">
                                 @if($student['photo'])
-                                    <img src="{{ asset($student['photo']) }}"
+                                    <img src="{{ $student['photo'] }}"
                                          onerror="this.src='{{ asset('la-assets/img/default-avatar.png') }}'"
                                          alt="{{ $student['name'] ?? 'Student' }}">
                                 @else
@@ -269,7 +269,7 @@
                                     data-city="{{ strtolower($student['city'] ?? '') }}">
                                     <td>
                                         @if($student['photo'])
-                                            <img src="{{ asset($student['photo']) }}"
+                                            <img src="{{ $student['photo'] }}"
                                                  onerror="this.src='{{ asset('la-assets/img/default-avatar.png') }}'"
                                                  alt="{{ $student['name'] ?? 'Student' }}"
                                                  style="width:38px;height:38px;object-fit:cover;border-radius:50%;">

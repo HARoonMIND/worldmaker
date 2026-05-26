@@ -15,15 +15,17 @@ class StudentManagementController extends Controller
 {
     public function index()
     {
-        // Get unique courses from student profiles
-        $categories = StudentProfile::whereNotNull('course')
-                                    ->where('course', '!=', '')
-                                    ->distinct('course')
-                                    ->pluck('course')
-                                    ->sort()
-                                    ->values();
-        
-        return view('maker.student.categories', compact('categories'));
+        // Get unique courses with counts from student profiles
+        $categoryCounts = StudentProfile::whereNotNull('course')
+                                        ->where('course', '!=', '')
+                                        ->selectRaw('course, COUNT(*) as total')
+                                        ->groupBy('course')
+                                        ->orderBy('course')
+                                        ->pluck('total', 'course');
+
+        $categories = $categoryCounts->keys();
+
+        return view('maker.student.categories', compact('categories', 'categoryCounts'));
     }
 
     public function studentsByCategory($category)
@@ -41,7 +43,7 @@ class StudentManagementController extends Controller
                                           'mobile' => $student->mobile ?? 'N/A',
                                           'course' => $student->course ?? 'N/A',
                                           'city' => $student->city ?? 'N/A',
-                                          'photo' => $student->photo ?? null,
+                                          'photo' => $student->photo ? Storage::disk('public')->url($student->photo) : null,
                                       ];
                                   });
         
