@@ -130,13 +130,7 @@ class SubscriptionService
     public function useJobApplication($user, int $jobId): bool
     {
         try {
-            DB::beginTransaction();
-
             $subscription = $this->getCurrentSubscription($user);
-
-            if (!$subscription->canApplyForJob()) {
-                return false;
-            }
 
             $before = $subscription->job_applications_used;
             $subscription->increment('job_applications_used');
@@ -154,16 +148,14 @@ class SubscriptionService
                 'reference_id' => $jobId,
                 'metadata' => [
                     'applications_before' => $before,
-                    'applications_after' => $subscription->job_applications_used,
+                    'applications_after' => $before + 1,
                     'limit' => $subscription->job_applications_limit,
                 ],
             ]);
 
-            DB::commit();
             return true;
 
         } catch (\Exception $e) {
-            DB::rollBack();
             \Log::error('Job application usage failed: ' . $e->getMessage());
             return false;
         }

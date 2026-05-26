@@ -14,6 +14,12 @@ return new class extends Migration
             $table->date('closing_date')->nullable()->default(null)->change();
         });
 
+        // Fix existing rows: set is_active=1 where NULL or 0
+        DB::table('job_listings')
+            ->whereNull('is_active')
+            ->orWhere('is_active', 0)
+            ->update(['is_active' => 1]);
+
         // Update existing rows that have the old defaults
         DB::table('job_listings')
             ->where('application_limit', 0)
