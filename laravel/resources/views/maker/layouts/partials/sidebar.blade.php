@@ -85,7 +85,7 @@ $sidebarUrl = Request::url();
                 @if($sidebarUserType !== 'admin')
                 <li class="nav-header">SUBSCRIPTION</li>
                 <li class="nav-item">
-                    <a href="{{ route('subscription.plans') }}" class="nav-link {{ strpos($sidebarUrl, '/subscription/plans') !== false ? 'active' : '' }}">
+                    <a href="{{ route('subscription.plans') }}" class="nav-link {{ (strpos($sidebarUrl, '/subscription') !== false && strpos($sidebarUrl, '/my-plan') === false && strpos($sidebarUrl, '/billing') === false) ? 'active' : '' }}">
                         <i class="nav-icon fas fa-star"></i><p>Subscription Plans</p>
                     </a>
                 </li>

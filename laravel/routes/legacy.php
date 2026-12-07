@@ -90,8 +90,6 @@ Route::get('/suppliers/category/{categoryId}', [SupplierController::class, 'inde
 Route::get('/api/suppliers/{supplierId}', [SupplierController::class, 'getSupplierDetails']);
 Route::get('/api/supplier-categories', [SupplierController::class, 'getCategories']);
 
-// Subscription Routes
-Route::get('/subscription/plans', [App\Http\Controllers\SubscriptionController::class, 'plans'])->name('subscription.plans');
 
 // Checkout Routes
 Route::get('/checkout', [CheckoutController::class, 'index']);

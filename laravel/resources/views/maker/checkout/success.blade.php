@@ -55,7 +55,7 @@
         <p class="confirmation-email">A confirmation email has been sent to <strong>{{ $order->email }}</strong></p>
 
         <div class="action-buttons">
-            <a href="/subscription/plans" class="btn-continue">Continue Shopping</a>
+            <a href="{{ url('/subscription') }}" class="btn-continue">Continue Shopping</a>
             <a href="/dashboard" class="btn-dashboard">Go to Dashboard</a>
         </div>
     </div>

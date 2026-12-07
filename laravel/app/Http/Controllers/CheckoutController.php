@@ -44,7 +44,7 @@ class CheckoutController extends Controller
 
         // Validate plan
         if (!isset($plans[$plan_name]) || $amount != floatval($plans[$plan_name]['amount'])) {
-            return redirect('/subscription/plans')->with('error', 'Invalid plan selected');
+            return redirect('/subscription')->with('error', 'Invalid plan selected');
         }
 
         return view('maker.checkout.index', [
@@ -216,12 +216,12 @@ class CheckoutController extends Controller
         // Attempt to identify order from udf1
         $orderId = $request->input('udf1');
         if (!$orderId) {
-            return redirect('/subscription/plans')->with('error', 'Invalid payment callback.');
+            return redirect('/subscription')->with('error', 'Invalid payment callback.');
         }
 
         $order = Order::find($orderId);
         if (!$order) {
-            return redirect('/subscription/plans')->with('error', 'Order not found.');
+            return redirect('/subscription')->with('error', 'Order not found.');
         }
 
         $verified = $payu->verifyHash($params);
